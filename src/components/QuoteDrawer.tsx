@@ -1,0 +1,95 @@
+'use client';
+
+import { useRouter } from 'next/navigation';
+import { useEffect, useRef } from 'react';
+import { useEnquiry } from '@/context/EnquiryContext';
+
+export function QuoteDrawer() {
+  const router = useRouter();
+  const { cart, isQuoteDrawerOpen, closeQuoteDrawer, updateQty, removeFromCart } = useEnquiry();
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+
+  useEffect(() => {
+    if (!isQuoteDrawerOpen) return;
+    closeBtnRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeQuoteDrawer();
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [isQuoteDrawerOpen, closeQuoteDrawer]);
+
+  return (
+    <aside
+      id="quote-panel"
+      className={`quote-panel${isQuoteDrawerOpen ? ' open' : ''}`}
+      aria-label="Quote List Drawer"
+    >
+      <div className="quote-panel-header">
+        <h3>Your Commercial Quote List</h3>
+        <button
+          ref={closeBtnRef}
+          id="quote-panel-close"
+          type="button"
+          className="quote-panel-close"
+          aria-label="Close Quote Panel"
+          onClick={closeQuoteDrawer}
+        >
+          &times;
+        </button>
+      </div>
+
+      <div id="quote-panel-items" className="quote-panel-body">
+        {cart.length === 0 ? (
+          <div className="quote-empty">
+            Your quote list is empty.
+            <br />
+            Browse products and add items to request pricing.
+          </div>
+        ) : (
+          cart.map((item) => (
+            <div key={item.id} className="quote-item" data-id={item.id}>
+              <div className="quote-item-name">
+                {item.name}
+                <div style={{ fontSize: '0.75rem', color: 'rgba(59,31,43,0.6)' }}>{item.pack}</div>
+              </div>
+              <input
+                type="number"
+                className="quote-item-qty"
+                value={item.qty}
+                min={1}
+                max={999}
+                aria-label={`Quantity for ${item.name}`}
+                onChange={(e) => updateQty(item.id, parseInt(e.target.value, 10) || 1)}
+              />
+              <button
+                type="button"
+                className="quote-item-remove"
+                aria-label={`Remove ${item.name}`}
+                onClick={() => removeFromCart(item.id)}
+              >
+                &times;
+              </button>
+            </div>
+          ))
+        )}
+      </div>
+
+      <div className="quote-panel-footer">
+        <button
+          id="quote-checkout-btn"
+          type="button"
+          className="btn btn-primary"
+          style={{ width: '100%', justifyContent: 'center' }}
+          onClick={() => {
+            closeQuoteDrawer();
+            router.push('/contact#rfq-form');
+          }}
+        >
+          Proceed to RFQ Form &rarr;
+        </button>
+      </div>
+    </aside>
+  );
+}

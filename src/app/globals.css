@@ -121,26 +121,30 @@ p  { max-width: 68ch; }
   display: inline-flex;
   align-items: center;
   gap: .4rem;
-  padding: .5rem 1rem;
+  padding: .4rem .75rem;
   background: var(--butter);
   color: var(--cocoa);
   border: 2px solid var(--cocoa);
   border-radius: var(--radius);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: .9rem;
+  font-size: clamp(.8rem, .85vw, .88rem);
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
   box-shadow: 3px 3px 0 var(--cocoa);
   transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
-  min-height: 44px;
+  min-height: 40px;
 }
 #quote-badge:hover { transform: translate(-1px,-1px); box-shadow: 5px 5px 0 var(--cocoa); }
 .badge-count {
   background: var(--pink-ink);
   color: #fff;
   border-radius: 50%;
-  width: 22px; height: 22px;
-  font-size: .8rem;
+  width: 20px; height: 20px;
+  font-size: .75rem;
   display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
 }
 
 .site-header {
@@ -154,25 +158,30 @@ p  { max-width: 68ch; }
 .site-header.shrunk {
   box-shadow: 0 4px 0 var(--cocoa);
 }
+.site-header .container {
+  padding-inline: clamp(1rem, 2vw, 2.25rem);
+}
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  padding-block: .9rem;
+  gap: clamp(.5rem, 1.2vw, 1.25rem);
+  padding-block: .85rem;
 }
-.site-header.shrunk .header-inner { padding-block: .5rem; }
+.site-header.shrunk .header-inner { padding-block: .55rem; }
 
 .logo {
   font-family: var(--font-display);
   font-weight: 800;
-  font-size: 1.4rem;
+  font-size: clamp(1.05rem, 1.3vw, 1.35rem);
+  line-height: 1;
   color: var(--cocoa);
   letter-spacing: -0.03em;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: .4rem;
   flex-shrink: 0;
+  white-space: nowrap;
 }
 .logo-dot {
   width: 14px; height: 14px;
@@ -182,45 +191,75 @@ p  { max-width: 68ch; }
   flex-shrink: 0;
 }
 
-.site-nav { display: none; }
+.site-nav {
+  display: none;
+  flex: 0 0 auto;
+  justify-content: center;
+  margin-inline: auto;
+}
 .nav-list {
   display: flex;
   align-items: center;
-  gap: .25rem;
+  justify-content: center;
+  gap: clamp(.1rem, .4vw, .4rem);
+}
+.nav-list li {
+  display: flex;
+  align-items: center;
 }
 .nav-list a {
+  display: inline-flex;
+  align-items: center;
   font-family: var(--font-display);
   font-weight: 600;
-  font-size: .95rem;
+  font-size: clamp(.78rem, .86vw, .94rem);
+  line-height: 1;
   color: var(--cocoa);
-  padding: .4rem .75rem;
+  padding: .5rem clamp(.4rem, .6vw, .75rem);
   border-radius: var(--radius);
   transition: background 150ms;
   position: relative;
+  white-space: nowrap;
 }
 .nav-list a:hover, .nav-list a.active { background: var(--blush); }
 .nav-list a.active::after {
   content: '';
   position: absolute;
-  bottom: 2px; left: .75rem; right: .75rem;
+  bottom: 4px; left: clamp(.4rem, .6vw, .75rem); right: clamp(.4rem, .6vw, .75rem);
   height: 2px;
   background: var(--pink-ink);
   border-radius: 1px;
 }
 
-.header-actions { display: flex; align-items: center; gap: .75rem; }
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  flex-shrink: 0;
+}
+.header-actions .btn-sm {
+  display: none;
+  min-height: 40px;
+  padding: .4rem clamp(.75rem, 1vw, 1.05rem);
+  font-size: clamp(.8rem, .85vw, .88rem);
+  box-shadow: 3px 3px 0 var(--cocoa);
+}
+.header-actions .btn-sm:hover {
+  box-shadow: 5px 5px 0 var(--cocoa);
+}
 
 .menu-toggle {
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 44px; height: 44px;
+  width: 40px; height: 40px;
   border: 2px solid var(--cocoa);
   border-radius: var(--radius);
-  padding: 8px;
+  padding: 7px;
   background: transparent;
   transition: background 150ms;
+  flex-shrink: 0;
 }
 .menu-toggle:hover { background: var(--blush); }
 .menu-toggle span {
@@ -253,9 +292,14 @@ p  { max-width: 68ch; }
 .mobile-nav a:hover { background: var(--blush); padding-left: calc(clamp(1.25rem,5vw,3rem) + .5rem); }
 .mobile-nav .btn { margin: 1rem clamp(1.25rem,5vw,3rem) 0; align-self: flex-start; }
 
-@media (min-width: 900px) {
-  .site-nav { display: block; }
+@media (min-width: 640px) {
+  .header-actions .btn-sm { display: inline-flex; }
+}
+
+@media (min-width: 1024px) {
+  .site-nav { display: flex; }
   .menu-toggle { display: none; }
+  .mobile-nav.open { display: none; }
 }
 
 .wave-divider {

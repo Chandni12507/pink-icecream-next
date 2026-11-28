@@ -1,0 +1,30 @@
+import type { SiteConfig } from '@/types';
+
+export const BRAND_NAME = 'Pink Ice Cream';
+
+export const CONFIG: SiteConfig = {
+  brandName: BRAND_NAME,
+  tagline: 'Bulk ice cream, delivered cold.',
+  phone: '+91 XXXXX XXXXX',
+  email: 'supply@pinkicecream.in',
+  address: 'Plot 42, Food Park Phase II, Industrial Area, Gujarat 390001, India',
+  whatsappNumber: '',
+  hours: 'Mon – Sat: 08:00 – 20:00 IST',
+  capacity: {
+    monthlyLitres: 600000,
+    dailyLitres: 20000,
+    coldStoragePallets: 1200,
+    fleetVehicles: 48,
+    citiesCovered: 35,
+    truckLitres: 3000,
+    leadDays: {
+      local: 1,
+      state: 2,
+      other: 4,
+    },
+  },
+  moq: '500 Litres',
+  fssaiNumber: '100XXXXXXXXXXX',
+  isoCert: 'ISO 22000:2018 Certified',
+  haccpCert: 'HACCP Food Safety Certified',
+};

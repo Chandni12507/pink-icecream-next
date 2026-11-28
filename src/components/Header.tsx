@@ -1,0 +1,151 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname, useRouter } from 'next/navigation';
+import { useEffect, useRef, useState } from 'react';
+import { BRAND_NAME } from '@/data/config';
+import { useEnquiry } from '@/context/EnquiryContext';
+
+export function Header() {
+  const pathname = usePathname();
+  const router = useRouter();
+  const { totalCount } = useEnquiry();
+  const [shrunk, setShrunk] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement | null>(null);
+  const firstMobileLinkRef = useRef<HTMLAnchorElement | null>(null);
+
+  useEffect(() => {
+    const onScroll = () => {
+      setShrunk(window.scrollY > 30);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    firstMobileLinkRef.current?.focus();
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setMobileOpen(false);
+        toggleRef.current?.focus();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [mobileOpen]);
+
+  const navLinks = [
+    { href: '/', label: 'Home' },
+    { href: '/products', label: 'Products' },
+    { href: '/capacity', label: 'Capacity & Logistics' },
+    { href: '/about', label: 'About & Quality' },
+    { href: '/contact', label: 'Contact & RFQ' },
+  ];
+
+  const bulkQuoteHref = pathname === '/contact' ? '#rfq-form' : '/contact#rfq-form';
+
+  return (
+    <header className={`site-header${shrunk ? ' shrunk' : ''}`}>
+      <div className="container header-inner">
+        <Link href="/" className="logo" aria-label="Pink Ice Cream Home">
+          <span className="logo-dot"></span>
+          <span data-brand-name>{BRAND_NAME}</span>
+        </Link>
+
+        <nav className="site-nav" aria-label="Primary Navigation">
+          <ul className="nav-list">
+            {navLinks.map((link) => {
+              const isActive =
+                link.href === '/'
+                  ? pathname === '/'
+                  : pathname.startsWith(link.href);
+              return (
+                <li key={link.href}>
+                  <Link href={link.href} className={isActive ? 'active' : undefined}>
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div className="header-actions">
+          <button
+            id="quote-badge"
+            type="button"
+            aria-label={`View Enquiry Cart (${totalCount} items)`}
+            onClick={() => router.push('/cart')}
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <path d="M16 10a4 4 0 0 1-8 0"></path>
+            </svg>
+            Quote List <span className="badge-count">{totalCount}</span>
+          </button>
+
+          <Link href={bulkQuoteHref} className="btn btn-primary btn-sm">
+            Get a Bulk Quote
+          </Link>
+
+          <button
+            ref={toggleRef}
+            type="button"
+            className="menu-toggle"
+            aria-expanded={mobileOpen}
+            aria-label="Toggle Navigation Menu"
+            onClick={() => setMobileOpen((prev) => !prev)}
+          >
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <nav className={`mobile-nav${mobileOpen ? ' open' : ''}`} aria-label="Mobile Navigation">
+        <Link ref={firstMobileLinkRef} href="/" onClick={() => setMobileOpen(false)}>
+          Home
+        </Link>
+        <Link href="/products" onClick={() => setMobileOpen(false)}>
+          Products &amp; Catalogue
+        </Link>
+        <Link href="/capacity" onClick={() => setMobileOpen(false)}>
+          Capacity &amp; Logistics
+        </Link>
+        <Link href="/about" onClick={() => setMobileOpen(false)}>
+          About &amp; Quality Certifications
+        </Link>
+        <Link href="/contact" onClick={() => setMobileOpen(false)}>
+          Contact &amp; RFQ
+        </Link>
+        <Link
+          href={bulkQuoteHref}
+          className="btn btn-primary"
+          onClick={() => setMobileOpen(false)}
+        >
+          Request Bulk Quote
+        </Link>
+      </nav>
+    </header>
+  );
+}
