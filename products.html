@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Commercial Product Range — Pink Ice Cream B2B</title>
+  <meta name="description" content="Explore our complete B2B ice cream catalogue: 5L &amp; 10L institutional bulk tubs, retail pints, crispy crown cones, hygienic sealed cups, and royal kulfi sticks.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/script.js"></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Pink Ice Cream Home">
+        <span class="logo-dot"></span>
+        <span data-brand-name>Pink Ice Cream</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html" class="active">Products</a></li>
+          <li><a href="capacity.html">Capacity &amp; Logistics</a></li>
+          <li><a href="about.html">About &amp; Quality</a></li>
+          <li><a href="contact.html">Contact &amp; RFQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button id="quote-badge" aria-label="Open Quote List">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          Quote List <span class="badge-count">0</span>
+        </button>
+
+        <a href="contact.html#rfq-form" class="btn btn-primary btn-sm">Get a Bulk Quote</a>
+
+        <button class="menu-toggle" aria-expanded="false" aria-label="Toggle Navigation Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" aria-label="Mobile Navigation">
+      <a href="index.html">Home</a>
+      <a href="products.html">Products &amp; Catalogue</a>
+      <a href="capacity.html">Capacity &amp; Logistics</a>
+      <a href="about.html">About &amp; Quality Certifications</a>
+      <a href="contact.html">Contact &amp; RFQ</a>
+      <a href="contact.html#rfq-form" class="btn btn-primary">Request Bulk Quote</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+
+    <section class="page-hero" aria-label="Products Introduction">
+      <div class="container">
+        <span class="section-label section-label-light">Our Product Range</span>
+        <h1>Retail &amp; HORECA Collections</h1>
+        <p>Premium ice cream crafted for retail partners and hospitality professionals. Select your category below to explore products and add to your enquiry list.</p>
+      </div>
+    </section>
+
+    <div class="container" style="padding-top:2.5rem; padding-bottom:0;">
+      <div class="cat-switcher" role="tablist" aria-label="Product Categories">
+        <button class="cat-btn active-retail" id="btn-retail" role="tab" aria-selected="true" aria-controls="panel-retail" data-cat="retail">
+          🛍️ Retail Products
+        </button>
+        <button class="cat-btn" id="btn-horeca" role="tab" aria-selected="false" aria-controls="panel-horeca" data-cat="horeca">
+          ✨ HORECA Premium
+        </button>
+      </div>
+    </div>
+
+    <div id="panel-retail" class="cat-panel active" role="tabpanel" aria-labelledby="btn-retail">
+      <section class="section-pad bg-cream" aria-label="Retail Products">
+        <div class="container">
+          <div class="mb-3">
+            <span class="section-label">Retail Range</span>
+            <h2>Packaged for Modern Retail</h2>
+            <p>Pre-packaged ice cream formats designed for supermarkets, distributor networks, and retail parlours. Each product is barcoded, sealed, and cold-chain compliant for retail shelves.</p>
+          </div>
+
+          <div class="retail-grid">
+
+            <div class="retail-card reveal">
+              <div class="retail-card-img">
+                <img src="assets/images/product-cones.jpg" width="400" height="260" alt="Classic Ice Cream Cones" loading="lazy">
+              </div>
+              <div class="retail-card-body">
+                <span class="retail-card-tag">🍦 Retail</span>
+                <h3 class="retail-card-name">Cones</h3>
+                <p class="retail-card-desc">Crispy waffle cones filled with rich, high-butterfat ice cream. Available in a variety of flavours. Foil-wrapped for freshness, designed for impulse purchase displays.</p>
+                <div class="retail-card-actions">
+                  <button class="btn btn-outline btn-sm" onclick="openProductModal('r-cones')">View Details</button>
+                  <button class="btn btn-primary btn-sm add-to-cart-btn" data-id="r-cones" data-name="Cones" data-category="Retail" data-pack="Case of 48" data-img="assets/images/product-cones.jpg">Add to Enquiry</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="retail-card reveal">
+              <div class="retail-card-img">
+                <img src="assets/images/pink-sundae-rolls.jpg" width="400" height="260" alt="Sundae Ice Cream Cups" loading="lazy">
+              </div>
+              <div class="retail-card-body">
+                <span class="retail-card-tag">🍧 Retail</span>
+                <h3 class="retail-card-name">Sundaes</h3>
+                <p class="retail-card-desc">Layered sundae cups with premium fruit ripples, fudge swirls, and crunch toppings. Perfect for modern retail freezers and quick-service counters.</p>
+                <div class="retail-card-actions">
+                  <button class="btn btn-outline btn-sm" onclick="openProductModal('r-sundaes')">View Details</button>
+                  <button class="btn btn-primary btn-sm add-to-cart-btn" data-id="r-sundaes" data-name="Sundaes" data-category="Retail" data-pack="Case of 36" data-img="assets/images/pink-sundae-rolls.jpg">Add to Enquiry</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="retail-card reveal">
+              <div class="retail-card-img">
+                <img src="assets/images/parlour-display.jpg" width="400" height="260" alt="Black Forest Ice Cream" loading="lazy">
+              </div>
+              <div class="retail-card-body">
+                <span class="retail-card-tag">🍫 Retail</span>
+                <h3 class="retail-card-name">Black Forest</h3>
+                <p class="retail-card-desc">Rich chocolate sponge crumbles and dark cherry ripple folded into dense premium cream. A beloved classic format for retail freezers and parlour displays.</p>
+                <div class="retail-card-actions">
+                  <button class="btn btn-outline btn-sm" onclick="openProductModal('r-blackforest')">View Details</button>
+                  <button class="btn btn-primary btn-sm add-to-cart-btn" data-id="r-blackforest" data-name="Black Forest" data-category="Retail" data-pack="Case of 24" data-img="assets/images/parlour-display.jpg">Add to Enquiry</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="text-center" style="margin-top:3rem; padding:2rem; background:var(--blush); border:2px solid var(--cocoa); border-radius:var(--radius-lg);">
+            <h3 style="margin-bottom:.5rem;">Ready to stock our retail range?</h3>
+            <p style="font-size:.95rem; opacity:.75; margin-bottom:1.5rem;">Add products to your enquiry list, then submit a Retail Enquiry. Our sales team will respond within 24 hours.</p>
+            <a href="cart.html" class="btn btn-primary">View Enquiry Cart →</a>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <div id="panel-horeca" class="cat-panel horeca-panel" role="tabpanel" aria-labelledby="btn-horeca">
+
+      <section class="horeca-hero" aria-label="HORECA Premium Collection">
+        <div class="horeca-hero-visual" aria-hidden="true">
+          <img src="assets/images/hotel-buffet.webp" width="1200" height="800" alt="" loading="lazy">
+        </div>
+        <div class="container horeca-hero-content">
+          <span class="horeca-eyebrow">HORECA • Premium Collection</span>
+          <h2>Crafted for <em>Exceptional</em><br>Dining Experiences</h2>
+          <p class="horeca-hero-sub">A curated selection of premium ice cream flavours developed for hotels, fine dining restaurants, boutique cafes, and exclusive catering events.</p>
+          <a href="#horeca-collection" class="btn-horeca-cta" style="display:inline-flex; align-items:center; gap:.5rem; text-decoration:none; font-family:var(--font-display); font-weight:800; padding:1rem 2.25rem; border-radius:var(--radius); background:linear-gradient(135deg,#c8973d,#e8b85c); color:#0d0608; box-shadow:5px 5px 0 rgba(200,151,61,.4); transition:200ms;">
+            Explore Premium Collection ↓
+          </a>
+        </div>
+      </section>
+
+      <section id="horeca-collection" class="section-pad-horeca" aria-label="HORECA Flavour Collection">
+        <div class="container">
+
+          <div class="horeca-tier-nav" role="tablist">
+            <button class="horeca-tier-btn active" data-tier="premium" role="tab" aria-selected="true">★ Premium Flavours</button>
+            <button class="horeca-tier-btn" data-tier="demand" role="tab" aria-selected="false">Flavours in Demand</button>
+            <button class="horeca-tier-btn" data-tier="additional" role="tab" aria-selected="false">Additional Flavours</button>
+          </div>
+
+          <div id="tier-premium" class="horeca-tier-panel active">
+            <div class="premium-flavour-list">
+
+              <div class="premium-flavour-card reveal">
+                <div class="pf-visual">
+                  <img src="assets/images/cup-caramel.jpg" width="800" height="600" alt="Anjeer Badam premium ice cream" loading="lazy">
+                </div>
+                <div class="pf-content">
+                  <span class="pf-tier-badge">★ Premium Collection</span>
+                  <h3 class="pf-name">Anjeer Badam</h3>
+                  <p class="pf-desc">Sun-dried royal figs and slow-roasted almonds blended into rich, slow-churned dairy cream. A timeless Indian artisan flavour elevated to fine-dining standard.</p>
+                  <div class="pf-notes">
+                    <span class="pf-note">Ideal for dessert menus and banquet buffets</span>
+                    <span class="pf-note">Available in 5L HORECA tubs and 100ml cups</span>
+                    <span class="pf-note">Pairs beautifully with warm gulab jamun</span>
+                  </div>
+                  <div class="pf-actions">
+                    <button class="btn-pf-view btn btn-sm" onclick="openProductModal('h-anjeer-badam')">View Details</button>
+                    <button class="btn-pf-add add-to-cart-btn" data-id="h-anjeer-badam" data-name="Anjeer Badam" data-category="HORECA Premium" data-pack="5L HORECA Tub" data-img="assets/images/cup-caramel.jpg">+ Add to Enquiry</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="premium-flavour-card reverse reveal">
+                <div class="pf-content">
+                  <span class="pf-tier-badge">★ Premium Collection</span>
+                  <h3 class="pf-name">Honey Almond</h3>
+                  <p class="pf-desc">Wild-harvest honey swirled through toasted almond praline in smooth, high-overrun dairy cream. A sophisticated balance of floral sweetness and nutty richness.</p>
+                  <div class="pf-notes">
+                    <span class="pf-note">Perfect for plated desserts and affogato service</span>
+                    <span class="pf-note">Available in 5L HORECA tubs</span>
+                    <span class="pf-note">Pairs with warm honey drizzle and nut crumble</span>
+                  </div>
+                  <div class="pf-actions">
+                    <button class="btn-pf-view btn btn-sm" onclick="openProductModal('h-honey-almond')">View Details</button>
+                    <button class="btn-pf-add add-to-cart-btn" data-id="h-honey-almond" data-name="Honey Almond" data-category="HORECA Premium" data-pack="5L HORECA Tub" data-img="assets/images/cup-pistachio.jpg">+ Add to Enquiry</button>
+                  </div>
+                </div>
+                <div class="pf-visual">
+                  <img src="assets/images/cup-pistachio.jpg" width="800" height="600" alt="Honey Almond premium ice cream" loading="lazy">
+                </div>
+              </div>
+
+              <div class="premium-flavour-card reveal">
+                <div class="pf-visual">
+                  <img src="assets/images/parlour-tubs.jpg" width="800" height="600" alt="Black Current premium ice cream" loading="lazy">
+                </div>
+                <div class="pf-content">
+                  <span class="pf-tier-badge">★ Premium Collection</span>
+                  <h3 class="pf-name">Black Current</h3>
+                  <p class="pf-desc">Bold, tart black currant fruit folded into dense slow-churned cream, creating a dramatic deep-purple indulgence with a distinctive European character.</p>
+                  <div class="pf-notes">
+                    <span class="pf-note">Eye-catching colour for dessert presentations</span>
+                    <span class="pf-note">Available in 5L HORECA tubs and 500ml retail</span>
+                    <span class="pf-note">Pairs with fresh cream and mint garnish</span>
+                  </div>
+                  <div class="pf-actions">
+                    <button class="btn-pf-view btn btn-sm" onclick="openProductModal('h-black-current')">View Details</button>
+                    <button class="btn-pf-add add-to-cart-btn" data-id="h-black-current" data-name="Black Current" data-category="HORECA Premium" data-pack="5L HORECA Tub" data-img="assets/images/parlour-tubs.jpg">+ Add to Enquiry</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="premium-flavour-card reverse reveal">
+                <div class="pf-content">
+                  <span class="pf-tier-badge">★ Premium Collection</span>
+                  <h3 class="pf-name">Caramel Nuts</h3>
+                  <p class="pf-desc">Slow-cooked golden butter caramel ribboned through premium cream with crunchy roasted cashew and almond pieces. A decadent, crowd-pleasing luxury flavour.</p>
+                  <div class="pf-notes">
+                    <span class="pf-note">Top choice for hotel buffet stations</span>
+                    <span class="pf-note">Available in 5L and 10L HORECA formats</span>
+                    <span class="pf-note">Pairs with waffles, crepes, and warm brownies</span>
+                  </div>
+                  <div class="pf-actions">
+                    <button class="btn-pf-view btn btn-sm" onclick="openProductModal('h-caramel-nuts')">View Details</button>
+                    <button class="btn-pf-add add-to-cart-btn" data-id="h-caramel-nuts" data-name="Caramel Nuts" data-category="HORECA Premium" data-pack="5L HORECA Tub" data-img="assets/images/cone-chocolate.jpg">+ Add to Enquiry</button>
+                  </div>
+                </div>
+                <div class="pf-visual">
+                  <img src="assets/images/cone-chocolate.jpg" width="800" height="600" alt="Caramel Nuts premium ice cream" loading="lazy">
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div id="tier-demand" class="horeca-tier-panel">
+            <div style="margin-bottom:2rem;">
+              <span class="horeca-section-label">High Volume HORECA Staples</span>
+              <h3 class="horeca-section-title">Flavours in Demand</h3>
+              <p class="horeca-section-sub">Our highest-volume commercial flavours trusted by hotels, restaurant chains, and institutional caterers across India.</p>
+            </div>
+            <div class="demand-grid">
+
+              <div class="demand-card reveal">
+                <div class="demand-card-img"><img src="assets/images/product-cups.jpg" width="400" height="220" alt="Vanilla" loading="lazy"></div>
+                <div class="demand-card-body">
+                  <h4 class="demand-card-name">Vanilla</h4>
+                  <p class="demand-card-desc">Classic vanilla bean with clean dairy cream. The essential base for all plated desserts and à la carte service.</p>
+                  <div class="demand-card-actions">
+                    <button class="btn-pf-add add-to-cart-btn" data-id="h-vanilla" data-name="Vanilla" data-category="HORECA" data-pack="5L HORECA Tub" data-img="assets/images/product-cups.jpg">+ Add to Enquiry</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="demand-card reveal">
+                <div class="demand-card-img"><img src="assets/images/pink-sundae-rolls.jpg" width="400" height="220" alt="Strawberry" loading="lazy"></div>
+                <div class="demand-card-body">
+                  <h4 class="demand-card-name">Strawberry</h4>
+                  <p class="demand-card-desc">Fresh strawberry swirl in smooth cream — consistently a top-performing buffet and banquet flavour.</p>
+                  <div class="demand-card-actions">
+                    <button class="btn-pf-add add-to-cart-btn" data-id="h-strawberry" data-name="Strawberry" data-category="HORECA" data-pack="5L HORECA Tub" data-img="assets/images/pink-sundae-rolls.jpg">+ Add to Enquiry</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="demand-card reveal">
+                <div class="demand-card-img"><img src="assets/images/cone-chocolate.jpg" width="400" height="220" alt="Chocolate" loading="lazy"></div>
+                <div class="demand-card-body">
+                  <h4 class="demand-card-name">Chocolate</h4>
+                  <p class="demand-card-desc">Rich cocoa-dark chocolate blend. Essential for dessert counters, hotel buffets, and high-volume service.</p>
+                  <div class="demand-card-actions">
+                    <button class="btn-pf-add add-to-cart-btn" data-id="h-chocolate" data-name="Chocolate" data-category="HORECA" data-pack="5L HORECA Tub" data-img="assets/images/cone-chocolate.jpg">+ Add to Enquiry</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="demand-card reveal">
+                <div class="demand-card-img"><img src="assets/images/cup-caramel.jpg" width="400" height="220" alt="Butterscotch" loading="lazy"></div>
+                <div class="demand-card-body">
+                  <h4 class="demand-card-name">Butterscotch</h4>
+                  <p class="demand-card-desc">Golden toffee swirl in smooth vanilla cream. A universally loved crowd-pleaser for all hospitality segments.</p>
+                  <div class="demand-card-actions">
+                    <button class="btn-pf-add add-to-cart-btn" data-id="h-butterscotch" data-name="Butterscotch" data-category="HORECA" data-pack="5L HORECA Tub" data-img="assets/images/cup-caramel.jpg">+ Add to Enquiry</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="demand-card reveal">
+                <div class="demand-card-img"><img src="assets/images/product-cups.jpg" width="400" height="220" alt="Mango" loading="lazy"></div>
+                <div class="demand-card-body">
+                  <h4 class="demand-card-name">Mango</h4>
+                  <p class="demand-card-desc">Tropical Alphonso mango ripple in premium cream. A seasonal favourite with year-round demand across India.</p>
+                  <div class="demand-card-actions">
+                    <button class="btn-pf-add add-to-cart-btn" data-id="h-mango" data-name="Mango" data-category="HORECA" data-pack="5L HORECA Tub" data-img="assets/images/product-cups.jpg">+ Add to Enquiry</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="demand-card reveal">
+                <div class="demand-card-img"><img src="assets/images/cup-pistachio.jpg" width="400" height="220" alt="Pista" loading="lazy"></div>
+                <div class="demand-card-body">
+                  <h4 class="demand-card-name">Pista</h4>
+                  <p class="demand-card-desc">Premium pistachio cream with whole nut pieces. A premium staple for Indian wedding catering and hotel dessert buffets.</p>
+                  <div class="demand-card-actions">
+                    <button class="btn-pf-add add-to-cart-btn" data-id="h-pista" data-name="Pista" data-category="HORECA" data-pack="5L HORECA Tub" data-img="assets/images/cup-pistachio.jpg">+ Add to Enquiry</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="tier-additional" class="horeca-tier-panel">
+            <div style="margin-bottom:2rem;">
+              <span class="horeca-section-label">Specialty &amp; Novelty Range</span>
+              <h3 class="horeca-section-title">Additional Flavours</h3>
+              <p class="horeca-section-sub">Specialty flavours for bespoke menus, themed events, and restaurants seeking distinctive dessert offerings.</p>
+            </div>
+            <div class="additional-grid">
+
+              <div class="additional-card reveal">
+                <div class="additional-card-icon"><img src="assets/images/product-cups.jpg" width="60" height="60" alt="Coffee Chips" loading="lazy"></div>
+                <div>
+                  <div class="additional-card-name">Coffee Chips</div>
+                  <div class="additional-card-desc">Espresso cream with chocolate chip pieces</div>
+                </div>
+                <button class="additional-card-btn add-to-cart-btn" data-id="h-coffee-chips" data-name="Coffee Chips" data-category="HORECA" data-pack="5L HORECA Tub" data-img="assets/images/product-cups.jpg">+ Enquire</button>
+              </div>
+
+              <div class="additional-card reveal">
+                <div class="additional-card-icon"><img src="assets/images/pink-sundae-rolls.jpg" width="60" height="60" alt="Tutti Fruity" loading="lazy"></div>
+                <div>
+                  <div class="additional-card-name">Tutti Fruity</div>
+                  <div class="additional-card-desc">Colourful mixed fruit pieces in vanilla cream</div>
+                </div>
+                <button class="additional-card-btn add-to-cart-btn" data-id="h-tutti-fruity" data-name="Tutti Fruity" data-category="HORECA" data-pack="5L HORECA Tub" data-img="assets/images/pink-sundae-rolls.jpg">+ Enquire</button>
+              </div>
+
+              <div class="additional-card reveal">
+                <div class="additional-card-icon"><img src="assets/images/parlour-tubs.jpg" width="60" height="60" alt="Lychee" loading="lazy"></div>
+                <div>
+                  <div class="additional-card-name">Lychee</div>
+                  <div class="additional-card-desc">Delicate lychee floral notes in light cream</div>
+                </div>
+                <button class="additional-card-btn add-to-cart-btn" data-id="h-lychee" data-name="Lychee" data-category="HORECA" data-pack="5L HORECA Tub" data-img="assets/images/parlour-tubs.jpg">+ Enquire</button>
+              </div>
+
+              <div class="additional-card reveal">
+                <div class="additional-card-icon"><img src="assets/images/cone-chocolate.jpg" width="60" height="60" alt="Choco Chips" loading="lazy"></div>
+                <div>
+                  <div class="additional-card-name">Choco Chips</div>
+                  <div class="additional-card-desc">Vanilla cream studded with chocolate chips</div>
+                </div>
+                <button class="additional-card-btn add-to-cart-btn" data-id="h-choco-chips" data-name="Choco Chips" data-category="HORECA" data-pack="5L HORECA Tub" data-img="assets/images/cone-chocolate.jpg">+ Enquire</button>
+              </div>
+
+              <div class="additional-card reveal">
+                <div class="additional-card-icon"><img src="assets/images/parlour-display.jpg" width="60" height="60" alt="Mello Jello" loading="lazy"></div>
+                <div>
+                  <div class="additional-card-name">Mello Jello</div>
+                  <div class="additional-card-desc">Smooth mellow fruit jelly swirl dessert</div>
+                </div>
+                <button class="additional-card-btn add-to-cart-btn" data-id="h-mello-jello" data-name="Mello Jello" data-category="HORECA" data-pack="5L HORECA Tub" data-img="assets/images/parlour-display.jpg">+ Enquire</button>
+              </div>
+
+              <div class="additional-card reveal">
+                <div class="additional-card-icon"><img src="assets/images/product-tubs.webp" width="60" height="60" alt="Honeymoon Delight" loading="lazy"></div>
+                <div>
+                  <div class="additional-card-name">Honeymoon Delight</div>
+                  <div class="additional-card-desc">Honey-kissed cream with mixed nut crunch</div>
+                </div>
+                <button class="additional-card-btn add-to-cart-btn" data-id="h-honeymoon-delight" data-name="Honeymoon Delight" data-category="HORECA" data-pack="5L HORECA Tub" data-img="assets/images/product-tubs.webp">+ Enquire</button>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:4rem; background:rgba(200,151,61,.08); border:1px solid rgba(200,151,61,.3); border-radius:var(--radius-lg); padding:2.5rem; text-align:center;">
+            <span style="font-size:.8rem; text-transform:uppercase; letter-spacing:.15em; color:#c8973d; display:block; margin-bottom:.75rem;">Bulk HORECA Supply</span>
+            <h3 style="color:#f8f0e3; margin-bottom:.75rem; font-size:clamp(1.4rem,3vw,2rem);">Ready to place a Bulk Enquiry?</h3>
+            <p style="color:rgba(248,240,227,.65); font-size:.95rem; margin-bottom:1.75rem;">Add flavours to your cart, then submit a HORECA Bulk Enquiry. Our commercial team responds within 24 hours with customised logistics and volume feasibility.</p>
+            <a href="cart.html" style="display:inline-flex; align-items:center; gap:.5rem; font-family:var(--font-display); font-weight:800; padding:1rem 2.25rem; border-radius:var(--radius); background:linear-gradient(135deg,#c8973d,#e8b85c); color:#0d0608; text-decoration:none; box-shadow:5px 5px 0 rgba(200,151,61,.35); transition:200ms;">
+              View Enquiry Cart →
+            </a>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-dot"></span>
+            <span data-brand-name>Pink Ice Cream</span>
+          </a>
+          <p>
+            Industrial ice cream manufacturer &amp; cold-chain distribution network. Delivering consistency, volume security, and premium dairy quality to commercial partners across India.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Pages</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Product Range</a></li>
+            <li><a href="capacity.html">Capacity &amp; Fleet</a></li>
+            <li><a href="about.html">About &amp; Certifications</a></li>
+            <li><a href="contact.html">RFQ &amp; Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Commercial</h4>
+          <ul>
+            <li><a href="products.html#bulk">Bulk Catering 5L &amp; 10L</a></li>
+            <li><a href="capacity.html#coverage">Distribution Hubs</a></li>
+            <li><a href="about.html#quality">Quality &amp; Lab Standards</a></li>
+            <li><a href="contact.html#sample-request">Request Tasting Kit</a></li>
+            <li><a href="contact.html#dealer">Become a Distributor</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Headquarters</h4>
+          <p style="font-size: 0.88rem; line-height: 1.5; margin-bottom: 0.5rem;" data-config-address>
+            Plot 42, Food Park Phase II, Industrial Area, Gujarat 390001, India
+            <span class="review-tag">[sample – client to confirm]</span>
+          </p>
+          <p style="font-size: 0.85rem; margin-bottom: 0.3rem;">Phone: <span data-config-phone>+91 XXXXX XXXXX</span> <span class="review-tag">[sample]</span></p>
+          <p style="font-size: 0.85rem; margin-bottom: 0.3rem;">Email: <span data-config-email>supply@pinkicecream.in</span> <span class="review-tag">[sample]</span></p>
+          <p style="font-size: 0.85rem;" data-config-hours>Mon – Sat: 08:00 – 20:00 IST</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; 2026 <span data-brand-name>Pink Ice Cream</span> Ltd. Commercial Supply Division. All rights reserved.</div>
+        <div class="concept-note">Images are concept visuals for design preview. Replace with real photos before launch.</div>
+      </div>
+    </div>
+  </footer>
+
+  <button id="whatsapp-float-btn" class="whatsapp-float" aria-label="Contact us on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2zm0 18.08c-1.49 0-2.95-.4-4.22-1.16l-.3-.18-3.13.82.84-3.05-.2-.31a8.13 8.13 0 0 1-1.25-4.29c0-4.51 3.67-8.18 8.18-8.18 2.19 0 4.24.85 5.79 2.4 1.54 1.55 2.4 3.6 2.4 5.79 0 4.51-3.67 8.18-8.18 8.18zm4.49-6.13c-.25-.12-1.46-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.65.81-.8 1-.15.19-.3.21-.55.08-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.48-1.39-1.73-.15-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.12-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.08 0 1.23.9 2.42 1.02 2.59.12.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.6.19 1.15.16 1.59.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.11-.23-.17-.48-.29z"/>
+    </svg>
+  </button>
+  <div id="wa-dialog" class="wa-dialog" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title">
+    <div class="wa-dialog-box">
+      <button id="wa-dialog-close" class="wa-dialog-close" aria-label="Close dialog">&times;</button>
+      <h3 id="wa-modal-title">WhatsApp Commercial Desk</h3>
+      <p style="font-size:0.9rem; margin-bottom: 0.75rem; color: rgba(59,31,43,0.7);">
+        Direct WhatsApp message prepared with your selected products:
+      </p>
+      <div id="wa-message-text" class="wa-message-box"></div>
+      <div class="wa-dialog-actions">
+        <button id="wa-copy-btn" class="btn btn-primary btn-sm">Copy Message</button>
+        <a href="contact.html#rfq-form" class="btn btn-outline btn-sm">Open Full RFQ Form</a>
+      </div>
+      <div class="wa-note">
+        Set client sales WhatsApp number in <code>CONFIG.whatsappNumber</code>.
+      </div>
+    </div>
+  </div>
+
+  <aside id="quote-panel" class="quote-panel" aria-label="Quote List Drawer">
+    <div class="quote-panel-header">
+      <h3>Your Commercial Quote List</h3>
+      <button id="quote-panel-close" class="quote-panel-close" aria-label="Close Quote Panel">&times;</button>
+    </div>
+    <div id="quote-panel-items" class="quote-panel-body"></div>
+    <div class="quote-panel-footer">
+      <button id="quote-checkout-btn" class="btn btn-primary" style="width:100%; justify-content:center;">
+        Proceed to RFQ Form &rarr;
+      </button>
+    </div>
+  </aside>
+
+  <div id="product-modal-overlay" class="product-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-product-name">
+    <div class="product-modal" id="product-modal-box">
+      <button class="modal-close" id="modal-close-btn" aria-label="Close product details">×</button>
+      <div class="modal-img-side">
+        <img id="modal-img" src="" alt="" width="460" height="460">
+      </div>
+      <div class="modal-content-side">
+        <span class="modal-category-badge section-label" id="modal-category"></span>
+        <h2 class="modal-product-name" id="modal-product-name"></h2>
+        <p class="modal-desc" id="modal-desc"></p>
+        <div class="modal-qty-row">
+          <span class="modal-qty-label">Quantity:</span>
+          <div class="qty-stepper">
+            <button class="qty-btn" id="qty-minus" aria-label="Decrease quantity">−</button>
+            <input class="qty-input" type="number" id="qty-input" value="1" min="1" max="99" aria-label="Quantity">
+            <button class="qty-btn" id="qty-plus" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-primary" id="modal-add-btn">Add to Enquiry</button>
+          <button class="btn btn-outline" id="modal-close-btn2">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
