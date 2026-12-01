@@ -137,6 +137,7 @@ export interface RfqSubmission {
   email: string;
   city: string;
   state: string;
+  deliveryAddress?: string;
   volume: string;
   frequency: string;
   gst: string;

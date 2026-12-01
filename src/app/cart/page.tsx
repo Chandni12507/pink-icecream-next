@@ -177,7 +177,7 @@ export default function CartPage() {
                     >
                       <div>
                         <span className="section-label" style={{ marginBottom: '0.2rem' }}>
-                          Retail Channel · Supermarket &amp; Parlour Packs
+                          Retail · Direct Consumer Orders (No Business Details Required)
                         </span>
                         <h2 style={{ fontSize: '1.35rem' }}>
                           Retail Ice Creams ({retailItems.length})
@@ -273,13 +273,15 @@ export default function CartPage() {
                       fontSize: '.93rem',
                       opacity: 0.78,
                       marginBottom: '1.5rem',
-                      maxWidth: '54ch',
+                      maxWidth: '56ch',
                       marginInline: 'auto',
                     }}
                   >
                     {hasBoth
-                      ? 'Your Retail and Bulk ice creams are separated above. Continue to our Contact RFQ form with all items, or use the channel buttons above to submit Retail and Bulk buys separately.'
-                      : 'Continue straight to our Contact RFQ form with your selected products pre-loaded. Our commercial desk responds within 1 working day.'}
+                      ? 'Retail ice creams are for direct consumer orders (no company or GST details needed), while Bulk HORECA tubs use our business RFQ form. Proceed below or submit each group separately.'
+                      : hasBulk
+                        ? 'Continue to our Contact RFQ form with your Bulk / HORECA tubs pre-loaded. Our commercial team responds within 1 working day.'
+                        : 'Continue straight to our Consumer Order form with your retail ice creams pre-loaded — only your name, contact, and delivery location are required.'}
                   </p>
                   <div className="cart-actions">
                     <Link
