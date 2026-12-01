@@ -1,12 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { FormEvent, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
+import { FormEvent, Suspense, useEffect, useRef, useState } from 'react';
 import { useEnquiry } from '@/context/EnquiryContext';
 import { CONFIG } from '@/data/config';
 import { RFQ_PRODUCT_OPTIONS } from '@/data/content';
+import { splitCartByChannel } from '@/lib/quoteChannels';
 import { launchSprinkles } from '@/lib/sprinkles';
-import type { RfqSubmission } from '@/types';
+import type { CartItem, RfqSubmission } from '@/types';
 
 const BUYER_TYPES = [
   { value: 'Distributor/Dealer', label: 'Distributor / Dealer' },
@@ -18,9 +20,20 @@ const BUYER_TYPES = [
   { value: 'Other', label: 'Other Commercial Buyer' },
 ];
 
-export default function ContactPage() {
-  const { cart } = useEnquiry();
+type ChannelSelection = 'all' | 'retail' | 'bulk';
+
+function ContactContent() {
+  const searchParams = useSearchParams();
+  const { cart, removeFromCart, removeManyFromCart } = useEnquiry();
+  const { retailItems, bulkItems } = splitCartByChannel(cart);
+  const hasRetail = retailItems.length > 0;
+  const hasBulk = bulkItems.length > 0;
+  const hasBoth = hasRetail && hasBulk;
+
+  const [channelSelection, setChannelSelection] = useState<ChannelSelection>('all');
   const [buyerType, setBuyerType] = useState('Distributor/Dealer');
+  const hasManualBuyerType = useRef(false);
+
   const [company, setCompany] = useState('');
   const [contact, setContact] = useState('');
   const [phone, setPhone] = useState('');
@@ -36,6 +49,49 @@ export default function ContactPage() {
   );
   const [errors, setErrors] = useState<Record<string, boolean>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [lastSubmittedChannel, setLastSubmittedChannel] = useState<ChannelSelection>('all');
+
+  useEffect(() => {
+    const param = searchParams.get('channel');
+    if (param === 'retail' && hasRetail) {
+      setChannelSelection('retail');
+    } else if (param === 'bulk' && hasBulk) {
+      setChannelSelection('bulk');
+    } else if (hasRetail && !hasBulk) {
+      setChannelSelection('retail');
+    } else if (hasBulk && !hasRetail) {
+      setChannelSelection('bulk');
+    } else {
+      setChannelSelection('all');
+    }
+  }, [searchParams, hasRetail, hasBulk]);
+
+  const effectiveChannel: ChannelSelection =
+    channelSelection === 'retail' && hasRetail
+      ? 'retail'
+      : channelSelection === 'bulk' && hasBulk
+        ? 'bulk'
+        : hasRetail && !hasBulk
+          ? 'retail'
+          : hasBulk && !hasRetail
+            ? 'bulk'
+            : 'all';
+
+  const activeQuoteItems: CartItem[] =
+    effectiveChannel === 'retail'
+      ? retailItems
+      : effectiveChannel === 'bulk'
+        ? bulkItems
+        : cart;
+
+  useEffect(() => {
+    if (hasManualBuyerType.current) return;
+    if (effectiveChannel === 'retail') {
+      setBuyerType('Retail Chain');
+    } else if (effectiveChannel === 'bulk') {
+      setBuyerType('HoReCa');
+    }
+  }, [effectiveChannel]);
 
   useEffect(() => {
     try {
@@ -60,11 +116,23 @@ export default function ContactPage() {
   }, []);
 
   useEffect(() => {
-    if (cart.length > 0) {
-      const cartIds = cart.map((i) => i.id);
-      setSelectedProducts((prev) => Array.from(new Set([...prev, ...cartIds])));
+    if (activeQuoteItems.length === 0) return;
+
+    const inferredFormats: string[] = [];
+    const showBulk = effectiveChannel === 'bulk' || (effectiveChannel === 'all' && hasBulk);
+    const showRetail = effectiveChannel === 'retail' || (effectiveChannel === 'all' && hasRetail);
+
+    if (showBulk) {
+      inferredFormats.push('p-bulk-10l', 'p-bulk-5l');
     }
-  }, [cart]);
+    if (showRetail) {
+      inferredFormats.push('p-tub-1000', 'p-cone-crown', 'p-cup-100');
+    }
+
+    if (inferredFormats.length > 0) {
+      setSelectedProducts((prev) => Array.from(new Set([...prev, ...inferredFormats])));
+    }
+  }, [activeQuoteItems.length, effectiveChannel, hasBulk, hasRetail]);
 
   const toggleProduct = (val: string) => {
     setSelectedProducts((prev) =>
@@ -87,8 +155,10 @@ export default function ContactPage() {
     setErrors(nextErrors);
     if (Object.values(nextErrors).some(Boolean)) return;
 
+    const quoteProductIds = activeQuoteItems.map((i) => i.id);
     const formData: RfqSubmission = {
       buyerType,
+      channel: effectiveChannel,
       company: company.trim(),
       contact: contact.trim(),
       phone: phone.trim(),
@@ -98,7 +168,8 @@ export default function ContactPage() {
       volume,
       frequency,
       gst: gst.trim(),
-      products: selectedProducts,
+      products: Array.from(new Set([...selectedProducts, ...quoteProductIds])),
+      quoteItems: activeQuoteItems,
       message: message.trim(),
       timestamp: new Date().toISOString(),
     };
@@ -113,20 +184,84 @@ export default function ContactPage() {
       // Ignore storage errors
     }
 
+    setLastSubmittedChannel(effectiveChannel);
+    if (activeQuoteItems.length > 0) {
+      removeManyFromCart(quoteProductIds);
+    }
+
     setSubmitted(true);
     launchSprinkles();
   };
+
+  const renderQuoteGroup = (title: string, badge: string, items: CartItem[]) => (
+    <div
+      style={{
+        background: '#fff',
+        border: '1.5px solid rgba(59, 31, 43, 0.22)',
+        borderRadius: 'var(--radius)',
+        padding: '0.85rem',
+      }}
+    >
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '0.5rem',
+          marginBottom: '0.6rem',
+        }}
+      >
+        <strong style={{ fontSize: '0.86rem', color: 'var(--cocoa)' }}>{title}</strong>
+        <span
+          style={{
+            fontSize: '0.72rem',
+            fontWeight: 700,
+            textTransform: 'uppercase',
+            letterSpacing: '0.06em',
+            color: 'var(--pink-ink)',
+          }}
+        >
+          {badge}
+        </span>
+      </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
+        {items.map((item) => (
+          <span
+            key={item.id}
+            className="enquiry-item-pill"
+            style={{
+              margin: 0,
+              padding: '0.25rem 0.6rem 0.25rem 0.35rem',
+              fontSize: '0.82rem',
+            }}
+          >
+            <button
+              type="button"
+              suppressHydrationWarning
+              aria-label={`Remove ${item.name}`}
+              onClick={() => removeFromCart(item.id)}
+            >
+              &times;
+            </button>
+            <span>
+              <strong>{item.name}</strong> ({item.pack} × {item.qty})
+            </span>
+          </span>
+        ))}
+      </div>
+    </div>
+  );
 
   return (
     <>
       <section className="page-hero" aria-label="Contact Introduction">
         <div className="container">
           <span className="section-label section-label-light">Direct Commercial Procurement</span>
-          <h1>Request for Bulk Quote (RFQ)</h1>
+          <h1>Request for Commercial Quote (RFQ)</h1>
           <p>
-            Tell us your target volume, product formats, and regional delivery points. An operations
-            procurement manager reviews every submission and responds with tiered pricing within 1
-            working day. <span className="review-tag">[sample – client to confirm]</span>
+            Tell us your target volume, product formats, and regional delivery points. Retail and
+            Bulk HORECA selections are separated automatically so the right commercial team responds
+            within 1 working day.
           </p>
         </div>
       </section>
@@ -151,8 +286,12 @@ export default function ContactPage() {
                   <button
                     key={type.value}
                     type="button"
+                    suppressHydrationWarning
                     className={`chip-btn${buyerType === type.value ? ' selected' : ''}`}
-                    onClick={() => setBuyerType(type.value)}
+                    onClick={() => {
+                      hasManualBuyerType.current = true;
+                      setBuyerType(type.value);
+                    }}
                   >
                     {type.label}
                   </button>
@@ -163,6 +302,7 @@ export default function ContactPage() {
                 <form
                   id="rfq-form"
                   noValidate
+                  suppressHydrationWarning
                   onSubmit={handleSubmit}
                   style={{
                     background: '#fff',
@@ -172,13 +312,133 @@ export default function ContactPage() {
                     boxShadow: 'var(--shadow-hard)',
                   }}
                 >
-                  <input type="hidden" id="buyer-type-input" value={buyerType} />
+                  <input type="hidden" id="buyer-type-input" value={buyerType} suppressHydrationWarning />
+
+                  {cart.length > 0 && (
+                    <div
+                      style={{
+                        background: 'var(--blush)',
+                        border: '2px solid var(--cocoa)',
+                        borderRadius: 'var(--radius)',
+                        padding: '1rem 1.15rem',
+                        marginBottom: '1.5rem',
+                      }}
+                    >
+                      <div
+                        style={{
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'space-between',
+                          flexWrap: 'wrap',
+                          gap: '0.65rem',
+                          marginBottom: '0.75rem',
+                        }}
+                      >
+                        <div>
+                          <div
+                            style={{
+                              fontFamily: 'var(--font-display)',
+                              fontWeight: 800,
+                              fontSize: '0.98rem',
+                              color: 'var(--cocoa)',
+                            }}
+                          >
+                            Quote List Attached ({activeQuoteItems.length}{' '}
+                            {activeQuoteItems.length === 1 ? 'SKU' : 'SKUs'})
+                          </div>
+                          <div style={{ fontSize: '0.8rem', opacity: 0.78 }}>
+                            {hasBoth
+                              ? 'Retail and Bulk ice creams are separated by order channel. Submit together or one buy at a time.'
+                              : effectiveChannel === 'bulk'
+                                ? 'Bulk / HORECA channel items from your Quote List.'
+                                : 'Retail channel items from your Quote List.'}
+                          </div>
+                        </div>
+                        <Link
+                          href="/cart"
+                          style={{
+                            fontSize: '0.82rem',
+                            fontWeight: 700,
+                            color: 'var(--pink-ink)',
+                            textDecoration: 'underline',
+                          }}
+                        >
+                          Edit Quote List
+                        </Link>
+                      </div>
+
+                      {hasBoth && (
+                        <div
+                          style={{
+                            display: 'flex',
+                            flexWrap: 'wrap',
+                            gap: '0.45rem',
+                            marginBottom: '0.85rem',
+                          }}
+                          role="group"
+                          aria-label="Separate Retail and Bulk Buys"
+                        >
+                          <button
+                            type="button"
+                            suppressHydrationWarning
+                            className={`chip-btn${effectiveChannel === 'all' ? ' selected' : ''}`}
+                            style={{ padding: '0.35rem 0.85rem', fontSize: '0.8rem' }}
+                            onClick={() => setChannelSelection('all')}
+                          >
+                            Both ({cart.length})
+                          </button>
+                          <button
+                            type="button"
+                            suppressHydrationWarning
+                            className={`chip-btn${effectiveChannel === 'retail' ? ' selected' : ''}`}
+                            style={{ padding: '0.35rem 0.85rem', fontSize: '0.8rem' }}
+                            onClick={() => {
+                              hasManualBuyerType.current = false;
+                              setChannelSelection('retail');
+                            }}
+                          >
+                            Retail Only ({retailItems.length})
+                          </button>
+                          <button
+                            type="button"
+                            suppressHydrationWarning
+                            className={`chip-btn${effectiveChannel === 'bulk' ? ' selected' : ''}`}
+                            style={{ padding: '0.35rem 0.85rem', fontSize: '0.8rem' }}
+                            onClick={() => {
+                              hasManualBuyerType.current = false;
+                              setChannelSelection('bulk');
+                            }}
+                          >
+                            Bulk / HORECA Only ({bulkItems.length})
+                          </button>
+                        </div>
+                      )}
+
+                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+                        {hasRetail &&
+                          (effectiveChannel === 'all' || effectiveChannel === 'retail') &&
+                          renderQuoteGroup(
+                            'Retail Ice Creams',
+                            'Retail Only',
+                            retailItems
+                          )}
+                        {hasBulk &&
+                          (effectiveChannel === 'all' || effectiveChannel === 'bulk') &&
+                          renderQuoteGroup(
+                            'Bulk / HORECA Ice Creams',
+                            'Bulk Only',
+                            bulkItems
+                          )}
+                      </div>
+                    </div>
+                  )}
 
                   <div className="form-grid">
                     <div className="form-field">
                       <label htmlFor="rfq-company">Company / Business Name *</label>
                       <input
                         type="text"
+                        suppressHydrationWarning
                         id="rfq-company"
                         name="company"
                         placeholder="e.g. Apex Hospitality Group"
@@ -199,6 +459,7 @@ export default function ContactPage() {
                       <label htmlFor="rfq-contact">Contact Person *</label>
                       <input
                         type="text"
+                        suppressHydrationWarning
                         id="rfq-contact"
                         name="contact"
                         placeholder="e.g. Rahul Sharma"
@@ -219,6 +480,7 @@ export default function ContactPage() {
                       <label htmlFor="rfq-phone">Phone / WhatsApp Number *</label>
                       <input
                         type="tel"
+                        suppressHydrationWarning
                         id="rfq-phone"
                         name="phone"
                         placeholder="e.g. +91 98765 43210"
@@ -239,6 +501,7 @@ export default function ContactPage() {
                       <label htmlFor="rfq-email">Business Email *</label>
                       <input
                         type="email"
+                        suppressHydrationWarning
                         id="rfq-email"
                         name="email"
                         placeholder="e.g. procurement@company.com"
@@ -259,6 +522,7 @@ export default function ContactPage() {
                       <label htmlFor="rfq-city">Destination City *</label>
                       <input
                         type="text"
+                        suppressHydrationWarning
                         id="rfq-city"
                         name="city"
                         placeholder="e.g. Mumbai"
@@ -279,6 +543,7 @@ export default function ContactPage() {
                       <label htmlFor="rfq-state">State / Province *</label>
                       <input
                         type="text"
+                        suppressHydrationWarning
                         id="rfq-state"
                         name="state"
                         placeholder="e.g. Maharashtra"
@@ -299,6 +564,7 @@ export default function ContactPage() {
                       <label htmlFor="rfq-volume">Estimated Monthly Volume</label>
                       <select
                         id="rfq-volume"
+                        suppressHydrationWarning
                         name="volume"
                         value={volume}
                         onChange={(e) => setVolume(e.target.value)}
@@ -315,6 +581,7 @@ export default function ContactPage() {
                       <label htmlFor="rfq-frequency">Preferred Delivery Cadence</label>
                       <select
                         id="rfq-frequency"
+                        suppressHydrationWarning
                         name="frequency"
                         value={frequency}
                         onChange={(e) => setFrequency(e.target.value)}
@@ -342,6 +609,7 @@ export default function ContactPage() {
                           <label key={opt.value} className="checkbox-label">
                             <input
                               type="checkbox"
+                              suppressHydrationWarning
                               name="products"
                               value={opt.value}
                               checked={selectedProducts.includes(opt.value)}
@@ -357,6 +625,7 @@ export default function ContactPage() {
                       <label htmlFor="rfq-gst">GSTIN Number (Optional)</label>
                       <input
                         type="text"
+                        suppressHydrationWarning
                         id="rfq-gst"
                         name="gst"
                         placeholder="e.g. 24AAAAA0000A1Z5"
@@ -371,6 +640,7 @@ export default function ContactPage() {
                       </label>
                       <textarea
                         id="rfq-message"
+                        suppressHydrationWarning
                         name="message"
                         rows={3}
                         placeholder="Include any custom fat percentage requirements, event delivery windows, or special packing instructions..."
@@ -383,10 +653,15 @@ export default function ContactPage() {
                   <div className="mt-3">
                     <button
                       type="submit"
+                      suppressHydrationWarning
                       className="btn btn-primary btn-lg"
                       style={{ width: '100%', justifyContent: 'center' }}
                     >
-                      Submit Commercial RFQ &rarr;
+                      {effectiveChannel === 'retail'
+                        ? 'Submit Retail Enquiry →'
+                        : effectiveChannel === 'bulk'
+                          ? 'Submit Bulk / HORECA RFQ →'
+                          : 'Submit Commercial RFQ →'}
                     </button>
                     <div
                       style={{
@@ -414,7 +689,11 @@ export default function ContactPage() {
                 >
                   <div className="success-icon">🎉</div>
                   <h3 style={{ color: 'var(--cocoa)', marginBottom: '0.5rem' }}>
-                    Commercial RFQ Received Successfully!
+                    {lastSubmittedChannel === 'retail'
+                      ? 'Retail Enquiry Received Successfully!'
+                      : lastSubmittedChannel === 'bulk'
+                        ? 'Bulk / HORECA RFQ Received Successfully!'
+                        : 'Commercial RFQ Received Successfully!'}
                   </h3>
                   <p
                     style={{
@@ -426,8 +705,7 @@ export default function ContactPage() {
                   >
                     Thank you. Your enquiry has been registered in our commercial operations ledger. A
                     dedicated sales manager will reach out via WhatsApp/Email within 1 working day
-                    with tiered pricing and sample dispatch details.{' '}
-                    <span className="review-tag">[sample – client to confirm]</span>
+                    with tiered pricing and sample dispatch details.
                   </p>
                   <div
                     style={{
@@ -437,7 +715,20 @@ export default function ContactPage() {
                       flexWrap: 'wrap',
                     }}
                   >
-                    <Link href="/" className="btn btn-primary">
+                    {cart.length > 0 && (
+                      <button
+                        type="button"
+                        suppressHydrationWarning
+                        className="btn btn-primary"
+                        onClick={() => {
+                          hasManualBuyerType.current = false;
+                          setSubmitted(false);
+                        }}
+                      >
+                        Submit Remaining ({cart.length}) Quote Items →
+                      </button>
+                    )}
+                    <Link href="/" className={cart.length > 0 ? 'btn btn-outline' : 'btn btn-primary'}>
                       Return to Home
                     </Link>
                     <Link href="/products" className="btn btn-outline">
@@ -528,5 +819,13 @@ export default function ContactPage() {
         </div>
       </section>
     </>
+  );
+}
+
+export default function ContactPage() {
+  return (
+    <Suspense fallback={null}>
+      <ContactContent />
+    </Suspense>
   );
 }

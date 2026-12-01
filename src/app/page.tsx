@@ -400,6 +400,7 @@ export default function HomePage() {
               <button
                 key={tab.id}
                 type="button"
+                suppressHydrationWarning
                 className={`tab-btn${activeTab === tab.cat ? ' active' : ''}`}
                 role="tab"
                 aria-selected={activeTab === tab.cat}
@@ -430,6 +431,7 @@ export default function HomePage() {
                     <div className="product-card-sizes">{product.sizes}</div>
                     <button
                       type="button"
+                      suppressHydrationWarning
                       className="btn btn-outline btn-sm add-quote-btn"
                       style={
                         isAdded
@@ -730,9 +732,10 @@ export default function HomePage() {
             {FAQS.map((faq, idx) => {
               const isOpen = openFaqIdx === idx;
               return (
-                <div key={faq.q} className="faq-item" {...(isOpen ? { open: true } : {})}>
+                <div key={faq.q} className="faq-item" data-open={isOpen ? 'true' : undefined}>
                   <button
                     type="button"
+                    suppressHydrationWarning
                     className="faq-question"
                     aria-expanded={isOpen}
                     onClick={() => setOpenFaqIdx(isOpen ? null : idx)}

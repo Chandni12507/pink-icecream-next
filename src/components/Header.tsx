@@ -82,6 +82,7 @@ export function Header() {
           <button
             id="quote-badge"
             type="button"
+            suppressHydrationWarning
             aria-label={`View Enquiry Cart (${totalCount} items)`}
             onClick={() => router.push('/cart')}
           >
@@ -110,6 +111,7 @@ export function Header() {
           <button
             ref={toggleRef}
             type="button"
+            suppressHydrationWarning
             className="menu-toggle"
             aria-expanded={mobileOpen}
             aria-label="Toggle Navigation Menu"

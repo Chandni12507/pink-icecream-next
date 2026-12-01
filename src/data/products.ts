@@ -286,6 +286,25 @@ export const PRODUCT_MODAL_DATA: Record<string, ProductModalData> = {
     img: '/assets/images/cup-caramel.jpg',
     desc: 'Sun-dried royal figs and slow-roasted almonds blended into rich, slow-churned dairy cream. A timeless Indian artisan flavour elevated to fine-dining standard. Ideal for hotel dessert menus and banquet buffets.',
     horeca: true,
+    horecaSpecs: {
+      tierLabel: 'Artisan Reserve',
+      flavourProfile: 'Sun-Dried Fig · Roasted Almond',
+      butterfat: '12.5% Pure Dairy',
+      overrun: '45% Slow-Churn',
+      storageTemp: '-18°C Cold Chain',
+      shelfLife: '12 Months Sealed',
+      moq: '4 Tubs / Dispatch',
+      pairings: [
+        'Warm gulab jamun or malpua plated banquet service',
+        'Saffron-infused pistachio crumble & rose-water tuile',
+        'High-turn wedding dessert stations & tasting flights',
+      ],
+      packOptions: [
+        { slug: '5l-tub', label: '5L HORECA Tub', yieldLabel: '55 Scoops (90 ml)', caseNote: 'Tamper-sealed gastro pan' },
+        { slug: '10l-tub', label: '10L Banquet Tub', yieldLabel: '110 Scoops (90 ml)', caseNote: 'High-volume catering sleeve' },
+        { slug: '100ml-cup', label: '100ml Cups (Case of 72)', yieldLabel: '72 Portions', caseNote: 'Pre-portioned room service' },
+      ],
+    },
   },
   'h-honey-almond': {
     id: 'h-honey-almond',
@@ -293,8 +312,26 @@ export const PRODUCT_MODAL_DATA: Record<string, ProductModalData> = {
     category: 'HORECA Premium',
     pack: '5L HORECA Tub',
     img: '/assets/images/cup-pistachio.jpg',
-    desc: 'Wild-harvest honey swirled through toasted almond praline in smooth, high-overrun dairy cream. A sophisticated balance of floral sweetness and nutty richness. Perfect for plated desserts and affogato service.',
+    desc: 'Wild-harvest honey swirled through toasted almond praline in smooth, slow-churned dairy cream. A sophisticated balance of floral sweetness and nutty richness. Perfect for plated desserts and affogato service.',
     horeca: true,
+    horecaSpecs: {
+      tierLabel: 'Artisan Reserve',
+      flavourProfile: 'Wildflower Honey · Almond Praline',
+      butterfat: '12.5% Pure Dairy',
+      overrun: '45% Slow-Churn',
+      storageTemp: '-18°C Cold Chain',
+      shelfLife: '12 Months Sealed',
+      moq: '4 Tubs / Dispatch',
+      pairings: [
+        'Single-origin espresso affogato & boutique cafe service',
+        'Poached pear tartlet with toasted almond brittle',
+        'A la carte fine-dining cheese & honey dessert pairings',
+      ],
+      packOptions: [
+        { slug: '5l-tub', label: '5L HORECA Tub', yieldLabel: '55 Scoops (90 ml)', caseNote: 'Tamper-sealed gastro pan' },
+        { slug: '10l-tub', label: '10L Banquet Tub', yieldLabel: '110 Scoops (90 ml)', caseNote: 'High-volume catering sleeve' },
+      ],
+    },
   },
   'h-black-current': {
     id: 'h-black-current',
@@ -304,6 +341,24 @@ export const PRODUCT_MODAL_DATA: Record<string, ProductModalData> = {
     img: '/assets/images/parlour-tubs.jpg',
     desc: 'Bold, tart black currant fruit folded into dense slow-churned cream, creating a dramatic deep-purple indulgence with a distinctive European character. Eye-catching presentation for restaurant dessert counters.',
     horeca: true,
+    horecaSpecs: {
+      tierLabel: 'Artisan Reserve',
+      flavourProfile: 'Tart Black Currant · Sweet Cream',
+      butterfat: '11.8% Pure Dairy',
+      overrun: '48% Dense Churn',
+      storageTemp: '-18°C Cold Chain',
+      shelfLife: '12 Months Sealed',
+      moq: '4 Tubs / Dispatch',
+      pairings: [
+        'Dark chocolate fondant & berry coulis quenelles',
+        'Fresh Chantilly cream, mint leaf & crisp meringues',
+        'Buffet island colour contrast alongside vanilla bean',
+      ],
+      packOptions: [
+        { slug: '5l-tub', label: '5L HORECA Tub', yieldLabel: '55 Scoops (90 ml)', caseNote: 'Tamper-sealed gastro pan' },
+        { slug: '10l-tub', label: '10L Banquet Tub', yieldLabel: '110 Scoops (90 ml)', caseNote: 'High-volume catering sleeve' },
+      ],
+    },
   },
   'h-caramel-nuts': {
     id: 'h-caramel-nuts',
@@ -313,6 +368,24 @@ export const PRODUCT_MODAL_DATA: Record<string, ProductModalData> = {
     img: '/assets/images/cone-chocolate.jpg',
     desc: 'Slow-cooked golden butter caramel ribboned through premium cream with crunchy roasted cashew and almond pieces. A decadent, crowd-pleasing luxury flavour. Top choice for hotel buffet stations.',
     horeca: true,
+    horecaSpecs: {
+      tierLabel: 'Artisan Reserve',
+      flavourProfile: 'Burnt Butter Caramel · Roasted Nuts',
+      butterfat: '13.0% Pure Dairy',
+      overrun: '45% Slow-Churn',
+      storageTemp: '-18°C Cold Chain',
+      shelfLife: '12 Months Sealed',
+      moq: '4 Tubs / Dispatch',
+      pairings: [
+        'Belgian Liege waffles, crepes & sizzling skillet brownies',
+        'Salted caramel drizzle with crisp Florentine shards',
+        'Executive lounge & all-day dining dessert buffets',
+      ],
+      packOptions: [
+        { slug: '5l-tub', label: '5L HORECA Tub', yieldLabel: '55 Scoops (90 ml)', caseNote: 'Tamper-sealed gastro pan' },
+        { slug: '10l-tub', label: '10L Banquet Tub', yieldLabel: '110 Scoops (90 ml)', caseNote: 'High-volume catering sleeve' },
+      ],
+    },
   },
   'h-vanilla': {
     id: 'h-vanilla',
@@ -322,6 +395,24 @@ export const PRODUCT_MODAL_DATA: Record<string, ProductModalData> = {
     img: '/assets/images/product-cups.jpg',
     desc: 'Classic vanilla bean with clean dairy cream. The essential base for all plated desserts and à la carte service. High-volume staple for hotels and restaurants.',
     horeca: true,
+    horecaSpecs: {
+      tierLabel: 'High-Volume Staple',
+      flavourProfile: 'Pure Vanilla Bean · Fresh Cream',
+      butterfat: '11.5% Pure Dairy',
+      overrun: '55% Smooth Scoop',
+      storageTemp: '-18°C Cold Chain',
+      shelfLife: '12 Months Sealed',
+      moq: '6 Tubs / Dispatch',
+      pairings: [
+        'Warm apple crumble, brownies & sticky toffee pudding',
+        'Thick milkshakes, cold coffee & float beverages',
+        'Base quenelle for multi-course plated banquet desserts',
+      ],
+      packOptions: [
+        { slug: '5l-tub', label: '5L HORECA Tub', yieldLabel: '55 Scoops (90 ml)', caseNote: 'Standard kitchen tub' },
+        { slug: '10l-tub', label: '10L Banquet Tub', yieldLabel: '110 Scoops (90 ml)', caseNote: 'Bulk catering format' },
+      ],
+    },
   },
   'h-strawberry': {
     id: 'h-strawberry',
@@ -331,6 +422,24 @@ export const PRODUCT_MODAL_DATA: Record<string, ProductModalData> = {
     img: '/assets/images/pink-sundae-rolls.jpg',
     desc: 'Fresh strawberry swirl in smooth cream — consistently a top-performing buffet and banquet flavour. Available in 5L HORECA format.',
     horeca: true,
+    horecaSpecs: {
+      tierLabel: 'High-Volume Staple',
+      flavourProfile: 'Orchard Strawberry · Silky Dairy',
+      butterfat: '11.0% Pure Dairy',
+      overrun: '55% Smooth Scoop',
+      storageTemp: '-18°C Cold Chain',
+      shelfLife: '12 Months Sealed',
+      moq: '6 Tubs / Dispatch',
+      pairings: [
+        'Classic sundae towers & Neapolitan buffet platters',
+        'Strawberry shortcake & meringue pavlova accompaniment',
+        'Banquet shakes & resort poolside dessert bars',
+      ],
+      packOptions: [
+        { slug: '5l-tub', label: '5L HORECA Tub', yieldLabel: '55 Scoops (90 ml)', caseNote: 'Standard kitchen tub' },
+        { slug: '10l-tub', label: '10L Banquet Tub', yieldLabel: '110 Scoops (90 ml)', caseNote: 'Bulk catering format' },
+      ],
+    },
   },
   'h-chocolate': {
     id: 'h-chocolate',
@@ -340,6 +449,24 @@ export const PRODUCT_MODAL_DATA: Record<string, ProductModalData> = {
     img: '/assets/images/cone-chocolate.jpg',
     desc: 'Rich cocoa-dark chocolate blend. Essential for dessert counters, hotel buffets, and high-volume service. Deep, intense chocolate character.',
     horeca: true,
+    horecaSpecs: {
+      tierLabel: 'High-Volume Staple',
+      flavourProfile: 'Dark Dutch Cocoa · Velvety Cream',
+      butterfat: '12.0% Pure Dairy',
+      overrun: '50% Rich Scoop',
+      storageTemp: '-18°C Cold Chain',
+      shelfLife: '12 Months Sealed',
+      moq: '6 Tubs / Dispatch',
+      pairings: [
+        'Profiteroles, Belgian waffles & espresso brownie sundaes',
+        'Signature dark chocolate thickshakes & cafe mochas',
+        'Contrast scoop paired with mint or vanilla bean',
+      ],
+      packOptions: [
+        { slug: '5l-tub', label: '5L HORECA Tub', yieldLabel: '55 Scoops (90 ml)', caseNote: 'Standard kitchen tub' },
+        { slug: '10l-tub', label: '10L Banquet Tub', yieldLabel: '110 Scoops (90 ml)', caseNote: 'Bulk catering format' },
+      ],
+    },
   },
   'h-butterscotch': {
     id: 'h-butterscotch',
@@ -349,6 +476,24 @@ export const PRODUCT_MODAL_DATA: Record<string, ProductModalData> = {
     img: '/assets/images/cup-caramel.jpg',
     desc: 'Golden toffee swirl in smooth vanilla cream. A universally loved crowd-pleaser for all hospitality segments. Available in 5L HORECA format.',
     horeca: true,
+    horecaSpecs: {
+      tierLabel: 'High-Volume Staple',
+      flavourProfile: 'Golden Praline · Butter Toffee',
+      butterfat: '11.5% Pure Dairy',
+      overrun: '52% Crisp Crunch',
+      storageTemp: '-18°C Cold Chain',
+      shelfLife: '12 Months Sealed',
+      moq: '6 Tubs / Dispatch',
+      pairings: [
+        'Caramelized banana pancakes & butterscotch sundaes',
+        'Family dining & corporate institutional dessert service',
+        'High-turn buffet scoop stations with wafer rolls',
+      ],
+      packOptions: [
+        { slug: '5l-tub', label: '5L HORECA Tub', yieldLabel: '55 Scoops (90 ml)', caseNote: 'Standard kitchen tub' },
+        { slug: '10l-tub', label: '10L Banquet Tub', yieldLabel: '110 Scoops (90 ml)', caseNote: 'Bulk catering format' },
+      ],
+    },
   },
   'h-mango': {
     id: 'h-mango',
@@ -358,6 +503,24 @@ export const PRODUCT_MODAL_DATA: Record<string, ProductModalData> = {
     img: '/assets/images/product-cups.jpg',
     desc: 'Tropical Alphonso mango ripple in premium cream. A seasonal favourite with year-round demand across India. Ideal for hotel buffets and restaurant dessert menus.',
     horeca: true,
+    horecaSpecs: {
+      tierLabel: 'High-Volume Staple',
+      flavourProfile: 'Alphonso Pulp · Sweet Dairy',
+      butterfat: '11.2% Pure Dairy',
+      overrun: '52% Tropical Cream',
+      storageTemp: '-18°C Cold Chain',
+      shelfLife: '12 Months Sealed',
+      moq: '6 Tubs / Dispatch',
+      pairings: [
+        'Mango mastani parfaits, falooda & summer tasting menus',
+        'Coconut panna cotta & passionfruit coulis plates',
+        'All-season banquet buffets & resort dessert counters',
+      ],
+      packOptions: [
+        { slug: '5l-tub', label: '5L HORECA Tub', yieldLabel: '55 Scoops (90 ml)', caseNote: 'Standard kitchen tub' },
+        { slug: '10l-tub', label: '10L Banquet Tub', yieldLabel: '110 Scoops (90 ml)', caseNote: 'Bulk catering format' },
+      ],
+    },
   },
   'h-pista': {
     id: 'h-pista',
@@ -367,6 +530,24 @@ export const PRODUCT_MODAL_DATA: Record<string, ProductModalData> = {
     img: '/assets/images/cup-pistachio.jpg',
     desc: 'Premium pistachio cream with whole nut pieces. A premium staple for Indian wedding catering and hotel dessert buffets. Rich, authentic pistachio flavour.',
     horeca: true,
+    horecaSpecs: {
+      tierLabel: 'High-Volume Staple',
+      flavourProfile: 'Roasted Pistachio · Cardamom Note',
+      butterfat: '12.2% Pure Dairy',
+      overrun: '48% Nut-Studded',
+      storageTemp: '-18°C Cold Chain',
+      shelfLife: '12 Months Sealed',
+      moq: '4 Tubs / Dispatch',
+      pairings: [
+        'Royal kulfi platters, gajar halwa & warm jalebi counters',
+        'Crushed saffron pistachio garnish & silver varq plating',
+        'Wedding sangeet & luxury banquet dessert islands',
+      ],
+      packOptions: [
+        { slug: '5l-tub', label: '5L HORECA Tub', yieldLabel: '55 Scoops (90 ml)', caseNote: 'Standard kitchen tub' },
+        { slug: '10l-tub', label: '10L Banquet Tub', yieldLabel: '110 Scoops (90 ml)', caseNote: 'Bulk catering format' },
+      ],
+    },
   },
   'h-coffee-chips': {
     id: 'h-coffee-chips',
@@ -376,6 +557,23 @@ export const PRODUCT_MODAL_DATA: Record<string, ProductModalData> = {
     img: '/assets/images/product-cups.jpg',
     desc: 'Espresso cream with chocolate chip pieces. A specialty flavour for cafes and bespoke menus.',
     horeca: true,
+    horecaSpecs: {
+      tierLabel: 'Specialty Menu',
+      flavourProfile: 'Roasted Espresso · Dark Choco Chips',
+      butterfat: '11.8% Pure Dairy',
+      overrun: '50% Smooth Churn',
+      storageTemp: '-18°C Cold Chain',
+      shelfLife: '12 Months Sealed',
+      moq: '4 Tubs / Dispatch',
+      pairings: [
+        'Tiramisu deconstructions & dark chocolate tartlets',
+        'Signature cafe cold-brew floats & dessert cocktails',
+        'Executive lounge after-dinner dessert service',
+      ],
+      packOptions: [
+        { slug: '5l-tub', label: '5L HORECA Tub', yieldLabel: '55 Scoops (90 ml)', caseNote: 'Tamper-sealed gastro pan' },
+      ],
+    },
   },
   'h-tutti-fruity': {
     id: 'h-tutti-fruity',
@@ -383,8 +581,25 @@ export const PRODUCT_MODAL_DATA: Record<string, ProductModalData> = {
     category: 'HORECA',
     pack: '5L HORECA Tub',
     img: '/assets/images/pink-sundae-rolls.jpg',
-    desc: 'Colourful mixed fruit pieces in vanilla cream. A cheerful, vibrant option for themed events and children\'s menus.',
+    desc: "Colourful mixed fruit pieces in vanilla cream. A cheerful, vibrant option for themed events and children's menus.",
     horeca: true,
+    horecaSpecs: {
+      tierLabel: 'Specialty Menu',
+      flavourProfile: 'Candied Fruit · Classic Vanilla',
+      butterfat: '11.0% Pure Dairy',
+      overrun: '55% Classic Scoop',
+      storageTemp: '-18°C Cold Chain',
+      shelfLife: '12 Months Sealed',
+      moq: '4 Tubs / Dispatch',
+      pairings: [
+        'Cassata slices, family resort buffets & kids menus',
+        'Retro ice cream parlour sodas & banana splits',
+        'Themed corporate family days & celebration banquets',
+      ],
+      packOptions: [
+        { slug: '5l-tub', label: '5L HORECA Tub', yieldLabel: '55 Scoops (90 ml)', caseNote: 'Tamper-sealed gastro pan' },
+      ],
+    },
   },
   'h-lychee': {
     id: 'h-lychee',
@@ -394,6 +609,23 @@ export const PRODUCT_MODAL_DATA: Record<string, ProductModalData> = {
     img: '/assets/images/parlour-tubs.jpg',
     desc: 'Delicate lychee floral notes in light cream. An exotic, refreshing option for contemporary restaurant menus.',
     horeca: true,
+    horecaSpecs: {
+      tierLabel: 'Specialty Menu',
+      flavourProfile: 'Floral Lychee · Light Sweet Cream',
+      butterfat: '10.8% Pure Dairy',
+      overrun: '50% Delicate Churn',
+      storageTemp: '-18°C Cold Chain',
+      shelfLife: '12 Months Sealed',
+      moq: '4 Tubs / Dispatch',
+      pairings: [
+        'Pan-Asian tasting menus & ginger-lime granitas',
+        'Rose-petal & raspberry sorbet palate cleansers',
+        'Contemporary fine-dining tropical dessert courses',
+      ],
+      packOptions: [
+        { slug: '5l-tub', label: '5L HORECA Tub', yieldLabel: '55 Scoops (90 ml)', caseNote: 'Tamper-sealed gastro pan' },
+      ],
+    },
   },
   'h-choco-chips': {
     id: 'h-choco-chips',
@@ -403,6 +635,23 @@ export const PRODUCT_MODAL_DATA: Record<string, ProductModalData> = {
     img: '/assets/images/cone-chocolate.jpg',
     desc: 'Smooth vanilla cream studded with generous chocolate chip pieces. A universal favourite for all age groups.',
     horeca: true,
+    horecaSpecs: {
+      tierLabel: 'Specialty Menu',
+      flavourProfile: 'Vanilla Cream · Crisp Cocoa Nib Chips',
+      butterfat: '11.8% Pure Dairy',
+      overrun: '52% Textured Scoop',
+      storageTemp: '-18°C Cold Chain',
+      shelfLife: '12 Months Sealed',
+      moq: '4 Tubs / Dispatch',
+      pairings: [
+        'Freshly baked chocolate chip cookies & waffle bowls',
+        'Casual dining dessert menus & sundae bars',
+        'Event catering & corporate cafeteria service',
+      ],
+      packOptions: [
+        { slug: '5l-tub', label: '5L HORECA Tub', yieldLabel: '55 Scoops (90 ml)', caseNote: 'Tamper-sealed gastro pan' },
+      ],
+    },
   },
   'h-mello-jello': {
     id: 'h-mello-jello',
@@ -412,6 +661,23 @@ export const PRODUCT_MODAL_DATA: Record<string, ProductModalData> = {
     img: '/assets/images/parlour-display.jpg',
     desc: 'Smooth mellow fruit jelly swirl dessert. A light, refreshing novelty flavour for specialty dessert menus.',
     horeca: true,
+    horecaSpecs: {
+      tierLabel: 'Specialty Menu',
+      flavourProfile: 'Fruit Jelly Swirl · Light Dairy',
+      butterfat: '10.8% Pure Dairy',
+      overrun: '55% Silky Scoop',
+      storageTemp: '-18°C Cold Chain',
+      shelfLife: '12 Months Sealed',
+      moq: '4 Tubs / Dispatch',
+      pairings: [
+        'Resort kids clubs, birthday banquets & themed dessert stations',
+        'Layered fruit trifles & summer sundae parfaits',
+        'Ice cream bar toppings & wafer cone service',
+      ],
+      packOptions: [
+        { slug: '5l-tub', label: '5L HORECA Tub', yieldLabel: '55 Scoops (90 ml)', caseNote: 'Tamper-sealed gastro pan' },
+      ],
+    },
   },
   'h-honeymoon-delight': {
     id: 'h-honeymoon-delight',
@@ -421,5 +687,22 @@ export const PRODUCT_MODAL_DATA: Record<string, ProductModalData> = {
     img: '/assets/images/product-tubs.webp',
     desc: 'Honey-kissed cream with mixed nut crunch. A romantic, premium novelty flavour ideal for weddings and celebrations.',
     horeca: true,
+    horecaSpecs: {
+      tierLabel: 'Specialty Menu',
+      flavourProfile: 'Golden Honey · Mixed Nut Crunch',
+      butterfat: '12.2% Pure Dairy',
+      overrun: '48% Rich Churn',
+      storageTemp: '-18°C Cold Chain',
+      shelfLife: '12 Months Sealed',
+      moq: '4 Tubs / Dispatch',
+      pairings: [
+        'Wedding reception dessert buffets & plated celebratory cakes',
+        'Warm fig tartlets & toasted brioche French toast',
+        'Luxury banquet tasting flights with saffron garnish',
+      ],
+      packOptions: [
+        { slug: '5l-tub', label: '5L HORECA Tub', yieldLabel: '55 Scoops (90 ml)', caseNote: 'Tamper-sealed gastro pan' },
+      ],
+    },
   },
 };

@@ -83,6 +83,7 @@ export function VolumeCalculator({
           <input
             type="range"
             id="vol-range"
+            suppressHydrationWarning
             min={1000}
             max={maxRange}
             step={1000}
@@ -93,6 +94,7 @@ export function VolumeCalculator({
           <input
             type="number"
             id="vol-number"
+            suppressHydrationWarning
             min={500}
             max={500000}
             value={volume}
@@ -107,6 +109,7 @@ export function VolumeCalculator({
           </label>
           <select
             id="vol-product-type"
+            suppressHydrationWarning
             aria-label={variant === 'capacity' ? 'Packaging Format' : 'Product Format'}
             value={productType}
             onChange={(e) => setProductType(e.target.value)}
@@ -135,6 +138,7 @@ export function VolumeCalculator({
           </label>
           <select
             id="vol-distance"
+            suppressHydrationWarning
             aria-label={variant === 'capacity' ? 'Distance Zone' : 'Delivery Region'}
             value={distance}
             onChange={(e) =>
@@ -163,6 +167,7 @@ export function VolumeCalculator({
           </label>
           <select
             id="vol-freq"
+            suppressHydrationWarning
             aria-label={variant === 'capacity' ? 'Drop Frequency' : 'Supply Frequency'}
             value={frequency}
             onChange={(e) =>
@@ -254,6 +259,7 @@ export function VolumeCalculator({
             <button
               id="vol-send-rfq"
               type="button"
+              suppressHydrationWarning
               className={variant === 'capacity' ? 'btn btn-primary btn-lg' : 'btn btn-primary'}
               onClick={handleSendRfq}
             >

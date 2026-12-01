@@ -59,6 +59,7 @@ export function WhatsAppDesk() {
         ref={floatBtnRef}
         id="whatsapp-float-btn"
         type="button"
+        suppressHydrationWarning
         className="whatsapp-float"
         aria-label="Contact us on WhatsApp"
         onClick={handleOpen}
@@ -80,6 +81,7 @@ export function WhatsAppDesk() {
             ref={closeBtnRef}
             id="wa-dialog-close"
             type="button"
+            suppressHydrationWarning
             className="wa-dialog-close"
             aria-label="Close dialog"
             onClick={() => setOpen(false)}
@@ -97,6 +99,7 @@ export function WhatsAppDesk() {
             <button
               id="wa-copy-btn"
               type="button"
+              suppressHydrationWarning
               className="btn btn-primary btn-sm"
               onClick={handleCopy}
             >

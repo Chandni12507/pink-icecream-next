@@ -45,6 +45,25 @@ export interface QuoteItem {
   qty: number;
 }
 
+export interface HorecaPackOption {
+  slug: string;
+  label: string;
+  yieldLabel: string;
+  caseNote: string;
+}
+
+export interface HorecaSpecDetails {
+  tierLabel: string;
+  flavourProfile: string;
+  butterfat: string;
+  overrun: string;
+  storageTemp: string;
+  shelfLife: string;
+  moq: string;
+  pairings: string[];
+  packOptions: HorecaPackOption[];
+}
+
 export type ProductModalData = {
   id: string;
   name: string;
@@ -53,6 +72,7 @@ export type ProductModalData = {
   img: string;
   desc: string;
   horeca: boolean;
+  horecaSpecs?: HorecaSpecDetails;
 };
 
 export interface HomeProductCard {
@@ -110,6 +130,7 @@ export interface VolumePrefill {
 
 export interface RfqSubmission {
   buyerType: string;
+  channel?: 'retail' | 'bulk' | 'all';
   company: string;
   contact: string;
   phone: string;
@@ -120,6 +141,7 @@ export interface RfqSubmission {
   frequency: string;
   gst: string;
   products: string[];
+  quoteItems?: CartItem[];
   message: string;
   timestamp: string;
 }

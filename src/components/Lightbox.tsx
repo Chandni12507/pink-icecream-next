@@ -59,6 +59,7 @@ export function Lightbox({
         ref={closeBtnRef}
         id="lightbox-close"
         type="button"
+        suppressHydrationWarning
         className="lightbox-close"
         aria-label="Close Lightbox"
         onClick={onClose}
@@ -76,6 +77,7 @@ export function Lightbox({
         <button
           id="lightbox-prev"
           type="button"
+          suppressHydrationWarning
           aria-label="Previous image"
           onClick={() => {
             if (activeIndex !== null) {
@@ -88,6 +90,7 @@ export function Lightbox({
         <button
           id="lightbox-next"
           type="button"
+          suppressHydrationWarning
           aria-label="Next image"
           onClick={() => {
             if (activeIndex !== null) {

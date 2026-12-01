@@ -23,6 +23,7 @@ interface EnquiryContextValue {
   updateQty: (id: string, qty: number) => void;
   decrementOrRemove: (id: string) => void;
   removeFromCart: (id: string) => void;
+  removeManyFromCart: (ids: string[]) => void;
   clearCart: () => void;
   isInCart: (id: string) => boolean;
   activeProductModal: ProductModalData | null;
@@ -139,6 +140,11 @@ export function EnquiryProvider({ children }: { children: React.ReactNode }) {
     setCart((prev) => prev.filter((i) => i.id !== id));
   }, []);
 
+  const removeManyFromCart = useCallback((ids: string[]) => {
+    const idSet = new Set(ids);
+    setCart((prev) => prev.filter((i) => !idSet.has(i.id)));
+  }, []);
+
   const clearCart = useCallback(() => {
     setCart([]);
     if (typeof window !== 'undefined') {
@@ -174,6 +180,7 @@ export function EnquiryProvider({ children }: { children: React.ReactNode }) {
       updateQty,
       decrementOrRemove,
       removeFromCart,
+      removeManyFromCart,
       clearCart,
       isInCart,
       activeProductModal,
@@ -190,6 +197,7 @@ export function EnquiryProvider({ children }: { children: React.ReactNode }) {
       updateQty,
       decrementOrRemove,
       removeFromCart,
+      removeManyFromCart,
       clearCart,
       isInCart,
       activeProductModal,
