@@ -17,12 +17,14 @@ import {
   TESTIMONIALS,
 } from '@/data/content';
 import { HOME_PRODUCTS, HOME_PRODUCT_TABS } from '@/data/products';
+import heroStudioImg from '@/assets/images/hero_pink_icecream_studio_1796280828747.jpg';
+import { getAllFlavourAccents, getFlavourSwatchesForText } from '@/lib/flavourColors';
 
-const HERO_WORDS = ['Bulk', 'ice', 'cream,', 'delivered', 'cold.'];
+const HERO_FLAVOURS = getAllFlavourAccents();
 
 export default function HomePage() {
   const { addToCart } = useEnquiry();
-  const [revealedWords, setRevealedWords] = useState<number>(0);
+  const [heroMode, setHeroMode] = useState<'retail' | 'bulk'>('retail');
   const [activeTab, setActiveTab] = useState<string>('all');
   const [addedIds, setAddedIds] = useState<Record<string, boolean>>({});
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
@@ -30,21 +32,6 @@ export default function HomePage() {
   const [timelineActive, setTimelineActive] = useState(false);
   const [timelineStepsRevealed, setTimelineStepsRevealed] = useState<number>(0);
   const timelineRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) {
-      setRevealedWords(HERO_WORDS.length);
-      return;
-    }
-
-    const timers = HERO_WORDS.map((_, idx) =>
-      setTimeout(() => {
-        setRevealedWords((prev) => Math.max(prev, idx + 1));
-      }, 120 * (idx + 1))
-    );
-    return () => timers.forEach(clearTimeout);
-  }, []);
 
   useEffect(() => {
     const el = timelineRef.current;
@@ -114,45 +101,119 @@ export default function HomePage() {
   return (
     <>
       <section className="hero" aria-label="Hero Introduction">
-        <div className="hero-bg">
-          <img
-            src="/assets/images/hero-factory.webp"
-            width={1920}
-            height={1080}
-            alt="Clean modern automated ice cream factory with stainless steel tanks and filling line"
-          />
-        </div>
-        <div className="hero-overlay"></div>
+        <div className="container">
+          <div className="hero-layout">
+            <div className="hero-content">
+              <p className="hero-kicker">
+                Pure Dairy Creamery · 100% Real Milkfat · Zero Palm Oil
+              </p>
+              <h1>
+                Pure dairy ice cream,
+                <br />
+                crafted to serve <span className="playful-word">cold.</span>
+              </h1>
+              <p className="hero-sub">
+                {heroMode === 'retail'
+                  ? 'Velvety strawberry, Belgian chocolate, and classic Indian flavours churned with fresh cream—available in crisp cones, family 1L tubs, and celebratory party packs.'
+                  : 'We manufacture 20,000+ litres daily in our ISO 22000 dairy plant and deliver in -18°C GPS reefer trucks for hotels, caterers, and retail chains.'}
+              </p>
 
-        <div className="container hero-content">
-          <span className="hero-eyebrow">Direct Dairy Manufacturer • Industrial Scale</span>
-          <h1>
-            <span className={`hero-word${revealedWords >= 1 ? ' revealed' : ''}`}>Bulk</span>{' '}
-            <span className={`hero-word${revealedWords >= 2 ? ' revealed' : ''}`}>ice</span>{' '}
-            <span className={`hero-word${revealedWords >= 3 ? ' revealed' : ''}`}>cream,</span>
-            <br />
-            <span className={`hero-word${revealedWords >= 4 ? ' revealed' : ''}`}>delivered</span>{' '}
-            <span className={`hero-word${revealedWords >= 5 ? ' revealed' : ''}`}>cold.</span>
-          </h1>
-          <p className="hero-sub">
-            We manufacture 20,000+ litres daily with end-to-end refrigerated cold-chain distribution.
-            Built specifically for distributors, hotels, modern retail chains, and institutional
-            buyers.
-          </p>
-          <div className="hero-actions">
-            <Link href="/contact#rfq-form" className="btn btn-primary btn-lg">
-              Request a Bulk Quote
-            </Link>
-            <a href="#volume-calculator" className="btn btn-outline-white btn-lg">
-              Check My Volume
-            </a>
+              <div
+                className="hero-mode-switch"
+                role="tablist"
+                aria-label="Choose Ordering Channel"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  suppressHydrationWarning
+                  aria-selected={heroMode === 'retail'}
+                  className={`hero-mode-btn${heroMode === 'retail' ? ' active' : ''}`}
+                  onClick={() => setHeroMode('retail')}
+                >
+                  Retail &amp; Home Packs
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  suppressHydrationWarning
+                  aria-selected={heroMode === 'bulk'}
+                  className={`hero-mode-btn${heroMode === 'bulk' ? ' active' : ''}`}
+                  onClick={() => setHeroMode('bulk')}
+                >
+                  Bulk &amp; HORECA Supply
+                </button>
+              </div>
+
+              <div className="hero-actions">
+                {heroMode === 'retail' ? (
+                  <>
+                    <Link href="/products" className="btn btn-primary btn-lg">
+                      Explore Retail Flavours
+                    </Link>
+                    <Link
+                      href="/contact?channel=retail#rfq-form"
+                      className="btn btn-outline-white btn-lg"
+                    >
+                      Direct Consumer Order
+                    </Link>
+                  </>
+                ) : (
+                  <>
+                    <Link
+                      href="/contact?channel=bulk#rfq-form"
+                      className="btn btn-primary btn-lg"
+                    >
+                      Request Commercial Quote
+                    </Link>
+                    <Link
+                      href="/products?category=horeca"
+                      className="btn btn-outline-white btn-lg"
+                    >
+                      Browse HORECA Tubs
+                    </Link>
+                  </>
+                )}
+              </div>
+            </div>
+
+            <div className="hero-showcase">
+              <div className="hero-media">
+                <img
+                  src={
+                    heroMode === 'retail'
+                      ? heroStudioImg.src
+                      : '/assets/images/hero-factory.webp'
+                  }
+                  width={1200}
+                  height={900}
+                  referrerPolicy="no-referrer"
+                  alt={
+                    heroMode === 'retail'
+                      ? 'Creamy strawberry pink and dark chocolate ice cream scoops in a crisp waffle cone beside a chilled stainless steel parlour tub'
+                      : 'Clean modern automated ice cream factory with stainless steel tanks and filling line'
+                  }
+                />
+              </div>
+              <div className="hero-media-caption">
+                <span>
+                  {heroMode === 'retail'
+                    ? 'Signature Scoops · Cones, Cups & 1L Home Tubs'
+                    : 'ISO 22000 Plant · 5L & 10L Catering Tubs · -18°C Cold Chain'}
+                </span>
+                <span className="hero-flavour-dots" aria-label="Signature flavour colours">
+                  {HERO_FLAVOURS.map((flavour) => (
+                    <span
+                      key={flavour.label}
+                      className="hero-flavour-dot"
+                      style={{ backgroundColor: flavour.color }}
+                      title={flavour.label}
+                    />
+                  ))}
+                </span>
+              </div>
+            </div>
           </div>
-        </div>
-
-        <div className="hero-sticker" aria-hidden="true">
-          <span>-18°C</span>
-          <span>GUARANTEED</span>
-          <span>COLD CHAIN</span>
         </div>
       </section>
 
@@ -178,8 +239,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="wave-divider" aria-hidden="true">
-        <img src="/assets/svg/wave-divider-cream-pink.svg" width={1440} height={40} alt="" />
+      <div className="wave-divider bg-blush" aria-hidden="true">
+        <img src="/assets/svg/wave-divider-cocoa-frost.svg" width={1440} height={40} alt="" />
       </div>
 
       <section id="volume-calculator" className="section-pad bg-frost" aria-labelledby="calc-heading">
@@ -189,7 +250,7 @@ export default function HomePage() {
             <h2 id="calc-heading" className="text-frost">
               Can we handle your volume?
             </h2>
-            <p className="text-frost" style={{ marginInline: 'auto', opacity: 0.85 }}>
+            <p className="text-frost" style={{ marginInline: 'auto', color: 'var(--text-body)' }}>
               Input your estimated monthly requirement and delivery parameters to instantly view
               dispatch batching and vehicle allocation.
             </p>
@@ -199,7 +260,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="wave-divider" aria-hidden="true">
+      <div className="wave-divider" style={{ background: 'var(--white)' }} aria-hidden="true">
         <img src="/assets/svg/wave-divider-frost-blush.svg" width={1440} height={40} alt="" />
       </div>
 
@@ -238,7 +299,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="wave-divider" aria-hidden="true">
+      <div className="wave-divider bg-blush" aria-hidden="true">
         <img src="/assets/svg/wave-divider-blush-cream.svg" width={1440} height={40} alt="" />
       </div>
 
@@ -273,7 +334,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="wave-divider" aria-hidden="true">
+      <div className="wave-divider bg-cream" aria-hidden="true">
         <img src="/assets/svg/wave-divider-cream-pink.svg" width={1440} height={40} alt="" />
       </div>
 
@@ -316,8 +377,7 @@ export default function HomePage() {
                   marginTop: '0.5rem',
                   fontSize: '1.05rem',
                   lineHeight: 1.6,
-                  color: 'var(--cocoa)',
-                  opacity: 0.85,
+                  color: 'var(--text-body)',
                 }}
               >
                 Wholesale buyers know that delivery capacity only matters if the product moves
@@ -380,7 +440,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="wave-divider" aria-hidden="true">
+      <div className="wave-divider bg-blush" aria-hidden="true">
         <img src="/assets/svg/wave-divider-blush-cream.svg" width={1440} height={40} alt="" />
       </div>
 
@@ -415,6 +475,7 @@ export default function HomePage() {
           <div className="products-grid reveal">
             {filteredProducts.map((product) => {
               const isAdded = Boolean(addedIds[product.id]);
+              const swatches = getFlavourSwatchesForText(`${product.name} ${product.sizes}`);
               return (
                 <div key={product.id} className="product-card" data-cat={product.cat}>
                   <div className="product-card-img">
@@ -429,13 +490,31 @@ export default function HomePage() {
                   <div className="product-card-body">
                     <h3 className="product-card-name">{product.name}</h3>
                     <div className="product-card-sizes">{product.sizes}</div>
+                    {swatches.length > 0 && (
+                      <div className="flavour-swatch-row" aria-label="Flavour notes">
+                        {swatches.map((sw) => (
+                          <span key={sw.label} className="flavour-swatch-item">
+                            <span
+                              className="flavour-dot"
+                              style={{ background: sw.color }}
+                              aria-hidden="true"
+                            />
+                            <span>{sw.label}</span>
+                          </span>
+                        ))}
+                      </div>
+                    )}
                     <button
                       type="button"
                       suppressHydrationWarning
                       className="btn btn-outline btn-sm add-quote-btn"
                       style={
                         isAdded
-                          ? { background: 'var(--mint)', color: 'var(--cocoa)' }
+                          ? {
+                              background: 'var(--blush)',
+                              color: 'var(--pink-bright)',
+                              borderColor: 'var(--pink-bright)',
+                            }
                           : undefined
                       }
                       onClick={() => handleAddQuote(product)}
@@ -456,8 +535,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="wave-divider" aria-hidden="true">
-        <img src="/assets/svg/wave-divider-cream-pink.svg" width={1440} height={40} alt="" />
+      <div className="wave-divider bg-cream" aria-hidden="true">
+        <img src="/assets/svg/wave-divider-pink-cocoa.svg" width={1440} height={40} alt="" />
       </div>
 
       <section className="section-pad bg-cocoa text-white" aria-labelledby="coldchain-heading">
@@ -572,8 +651,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="wave-divider" aria-hidden="true">
-        <img src="/assets/svg/wave-divider-cocoa-frost.svg" width={1440} height={40} alt="" />
+      <div className="wave-divider bg-cocoa" aria-hidden="true">
+        <img src="/assets/svg/wave-divider-blush-cream.svg" width={1440} height={40} alt="" />
       </div>
 
       <section className="gallery-section bg-cream" aria-labelledby="gallery-heading">
@@ -668,7 +747,8 @@ export default function HomePage() {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.6rem',
-              background: 'rgba(59,31,43,0.06)',
+              background: 'var(--white)',
+              border: '1px solid var(--line-pink)',
               padding: '0.45rem 1.25rem',
               borderRadius: '100px',
               fontSize: '0.85rem',
@@ -683,7 +763,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="wave-divider" aria-hidden="true">
+      <div className="wave-divider bg-cream" aria-hidden="true">
         <img src="/assets/svg/wave-divider-cream-pink.svg" width={1440} height={40} alt="" />
       </div>
 
@@ -713,7 +793,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="wave-divider" aria-hidden="true">
+      <div className="wave-divider bg-blush" aria-hidden="true">
         <img src="/assets/svg/wave-divider-blush-cream.svg" width={1440} height={40} alt="" />
       </div>
 

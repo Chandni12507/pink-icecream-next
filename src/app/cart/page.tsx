@@ -51,10 +51,11 @@ export default function CartPage() {
           style={{
             width: '32px',
             height: '32px',
-            border: '2px solid var(--cocoa)',
+            border: '1.5px solid var(--line-pink)',
             borderRadius: '4px',
             fontWeight: 800,
-            background: 'transparent',
+            background: 'var(--cream)',
+            color: 'var(--cocoa)',
             cursor: 'pointer',
           }}
           onClick={() => decrementOrRemove(item.id)}
@@ -80,10 +81,11 @@ export default function CartPage() {
           style={{
             width: '32px',
             height: '32px',
-            border: '2px solid var(--cocoa)',
+            border: '1.5px solid var(--line-pink)',
             borderRadius: '4px',
             fontWeight: 800,
-            background: 'transparent',
+            background: 'var(--cream)',
+            color: 'var(--cocoa)',
             cursor: 'pointer',
           }}
           onClick={() =>
@@ -125,7 +127,7 @@ export default function CartPage() {
     <>
       <section className="page-hero" aria-label="Quote List">
         <div className="container">
-          <span className="section-label section-label-light">B2B Quote List</span>
+          <span className="section-label">B2B Quote List</span>
           <h1>Your Commercial Quote List</h1>
           <p>
             Retail ice creams and Bulk HORECA tubs are grouped separately so our commercial desk can
@@ -145,7 +147,7 @@ export default function CartPage() {
                 </h2>
                 <p
                   style={{
-                    opacity: 0.7,
+                    color: 'var(--text-body)',
                     marginBottom: '2rem',
                     maxWidth: '42ch',
                     marginLeft: 'auto',
@@ -172,7 +174,7 @@ export default function CartPage() {
                         gap: '0.75rem',
                         marginBottom: '0.9rem',
                         paddingBottom: '0.6rem',
-                        borderBottom: '2px solid var(--cocoa)',
+                        borderBottom: '1.5px solid var(--line-pink)',
                       }}
                     >
                       <div>
@@ -209,7 +211,7 @@ export default function CartPage() {
                         gap: '0.75rem',
                         marginBottom: '0.9rem',
                         paddingBottom: '0.6rem',
-                        borderBottom: '2px solid var(--cocoa)',
+                        borderBottom: '1.5px solid var(--line-pink)',
                       }}
                     >
                       <div>
@@ -271,7 +273,7 @@ export default function CartPage() {
                   <p
                     style={{
                       fontSize: '.93rem',
-                      opacity: 0.78,
+                      color: 'var(--text-body)',
                       marginBottom: '1.5rem',
                       maxWidth: '56ch',
                       marginInline: 'auto',

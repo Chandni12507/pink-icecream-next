@@ -157,7 +157,7 @@ export function ProductModal() {
                 id="modal-add-btn"
                 style={
                   justAdded
-                    ? { background: 'var(--mint)', color: 'var(--cocoa)' }
+                    ? { background: 'var(--blush)', color: 'var(--pink-bright)', borderColor: 'var(--pink-bright)' }
                     : undefined
                 }
                 onClick={handleAdd}

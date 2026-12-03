@@ -54,6 +54,10 @@ export function Header() {
 
   return (
     <header className={`site-header${shrunk ? ' shrunk' : ''}`}>
+      <div className="announcement-strip">
+        <span>-18°C Cold-Chain Dispatch Across 35+ Hubs · Retail &amp; Bulk Supply</span>
+        <Link href={bulkQuoteHref}>Request Quote →</Link>
+      </div>
       <div className="container header-inner">
         <Link href="/" className="logo" aria-label="Pink Ice Cream Home">
           <span className="logo-dot"></span>

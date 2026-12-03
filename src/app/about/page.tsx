@@ -14,7 +14,7 @@ export default function AboutPage() {
     <>
       <section className="page-hero" aria-label="About Pink Ice Cream">
         <div className="container">
-          <span className="section-label section-label-light">
+          <span className="section-label">
             Manufacturer Heritage &amp; Quality Systems
           </span>
           <h1>Engineered for scale. Built on pure dairy.</h1>
@@ -58,7 +58,7 @@ export default function AboutPage() {
                   >
                     100%
                   </strong>
-                  <span style={{ fontSize: '0.85rem', color: 'var(--cocoa)', opacity: 0.8 }}>
+                  <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
                     Pure Fresh Dairy Cream
                   </span>
                 </div>
@@ -73,7 +73,7 @@ export default function AboutPage() {
                   >
                     0%
                   </strong>
-                  <span style={{ fontSize: '0.85rem', color: 'var(--cocoa)', opacity: 0.8 }}>
+                  <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
                     Palm / Vegetable Oil
                   </span>
                 </div>
@@ -88,7 +88,7 @@ export default function AboutPage() {
                   >
                     -25°C
                   </strong>
-                  <span style={{ fontSize: '0.85rem', color: 'var(--cocoa)', opacity: 0.8 }}>
+                  <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
                     Hardening Standard
                   </span>
                 </div>
@@ -108,8 +108,8 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className="wave-divider" aria-hidden="true">
-        <img src="/assets/svg/wave-divider-cream-pink.svg" width={1440} height={40} alt="" />
+      <div className="wave-divider bg-cream" aria-hidden="true">
+        <img src="/assets/svg/wave-divider-pink-cocoa.svg" width={1440} height={40} alt="" />
       </div>
 
       <section id="quality" className="section-pad bg-cocoa text-white" aria-labelledby="safety-heading">
@@ -214,7 +214,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className="wave-divider" aria-hidden="true">
+      <div className="wave-divider bg-cocoa" aria-hidden="true">
         <img src="/assets/svg/wave-divider-cocoa-frost.svg" width={1440} height={40} alt="" />
       </div>
 
@@ -225,7 +225,7 @@ export default function AboutPage() {
             <h2 id="milestones-heading" className="text-frost">
               Growth Milestones
             </h2>
-            <p className="text-frost" style={{ marginInline: 'auto', opacity: 0.85 }}>
+            <p style={{ marginInline: 'auto', color: 'var(--text-body)' }}>
               Our evolution into one of the region&apos;s leading dedicated B2B ice cream
               manufacturing facilities.
             </p>

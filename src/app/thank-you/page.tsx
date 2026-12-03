@@ -49,7 +49,7 @@ export default function ThankYouPage() {
           <p
             style={{
               fontSize: '1.1rem',
-              opacity: 0.8,
+              color: 'var(--text-body)',
               maxWidth: '52ch',
               margin: '0 auto 1.5rem',
             }}
@@ -80,12 +80,12 @@ export default function ThankYouPage() {
                     key={p.id}
                     style={{
                       padding: '.5rem 0',
-                      borderBottom: '1px solid rgba(59,31,43,.1)',
+                      borderBottom: '1px solid var(--line-pink)',
                       fontSize: '.95rem',
                     }}
                   >
                     <strong>{p.name}</strong>{' '}
-                    <span style={{ opacity: 0.65 }}>
+                    <span style={{ color: 'var(--text-muted)' }}>
                       — {p.category} · {p.pack} · Qty: {p.qty}
                     </span>
                   </div>

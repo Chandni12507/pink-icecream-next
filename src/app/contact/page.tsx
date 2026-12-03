@@ -231,7 +231,7 @@ function ContactContent() {
     <div
       style={{
         background: '#fff',
-        border: '1.5px solid rgba(59, 31, 43, 0.22)',
+        border: '1.5px solid var(--line-pink)',
         borderRadius: 'var(--radius)',
         padding: '0.85rem',
       }}
@@ -290,7 +290,7 @@ function ContactContent() {
     <>
       <section className="page-hero" aria-label="Contact Introduction">
         <div className="container">
-          <span className="section-label section-label-light">
+          <span className="section-label">
             {isRetailConsumerMode ? 'Direct Consumer Retail Order' : 'Direct Commercial Procurement'}
           </span>
           <h1>
@@ -391,7 +391,7 @@ function ContactContent() {
                   onSubmit={handleSubmit}
                   style={{
                     background: '#fff',
-                    border: '2px solid var(--cocoa)',
+                    border: '1.5px solid var(--line-pink)',
                     borderRadius: 'var(--radius-lg)',
                     padding: 'clamp(1.5rem, 4vw, 2.5rem)',
                     boxShadow: 'var(--shadow-hard)',
@@ -403,7 +403,7 @@ function ContactContent() {
                     <div
                       style={{
                         background: 'var(--blush)',
-                        border: '2px solid var(--cocoa)',
+                        border: '1.5px solid var(--line-pink)',
                         borderRadius: 'var(--radius)',
                         padding: '1rem 1.15rem',
                         marginBottom: '1.5rem',
@@ -431,7 +431,7 @@ function ContactContent() {
                             Quote List Attached ({activeQuoteItems.length}{' '}
                             {activeQuoteItems.length === 1 ? 'item' : 'items'})
                           </div>
-                          <div style={{ fontSize: '0.8rem', opacity: 0.78 }}>
+                          <div style={{ fontSize: '0.8rem', color: 'var(--text-body)' }}>
                             {hasBoth
                               ? 'Retail (consumer) and Bulk HORECA (business) ice creams are separated. Submit one group at a time or together.'
                               : isRetailConsumerMode
@@ -908,7 +908,7 @@ function ContactContent() {
                     <div
                       style={{
                         fontSize: '0.75rem',
-                        color: 'rgba(59,31,43,0.6)',
+                        color: 'var(--text-muted)',
                         textAlign: 'center',
                         marginTop: '0.6rem',
                       }}
@@ -925,7 +925,7 @@ function ContactContent() {
                   className="form-success show"
                   style={{
                     background: '#fff',
-                    border: '3px solid var(--mint)',
+                    border: '2px solid var(--pink-bright)',
                     borderRadius: 'var(--radius-lg)',
                     boxShadow: 'var(--shadow-hard)',
                   }}
@@ -943,7 +943,7 @@ function ContactContent() {
                       marginInline: 'auto',
                       maxWidth: '48ch',
                       marginBottom: '1.5rem',
-                      color: 'rgba(59,31,43,0.85)',
+                      color: 'var(--text-body)',
                     }}
                   >
                     {lastSubmittedChannel === 'retail'
@@ -1045,22 +1045,21 @@ function ContactContent() {
               {!isRetailConsumerMode && (
                 <div
                   style={{
-                    background: 'var(--frost)',
-                    border: '2px solid var(--frost-ink)',
+                    background: 'var(--white)',
+                    border: '1.5px solid var(--line-pink)',
                     borderRadius: 'var(--radius-lg)',
                     padding: '1.5rem',
-                    boxShadow: 'var(--shadow-frost)',
+                    boxShadow: 'var(--shadow-hard)',
                   }}
                 >
-                  <h4 className="text-frost mb-1">Require a Tasting Sample Kit?</h4>
-                  <p className="text-frost mb-2" style={{ fontSize: '0.85rem', lineHeight: 1.5 }}>
+                  <h4 className="mb-1" style={{ color: 'var(--cocoa)' }}>Require a Tasting Sample Kit?</h4>
+                  <p className="mb-2" style={{ fontSize: '0.85rem', lineHeight: 1.5, color: 'var(--text-body)' }}>
                     We dispatch insulated dry-ice sample packs with 6 signature commercial flavours
                     directly to executive chefs and purchase directors.
                   </p>
                   <a
                     href="#rfq-form"
                     className="btn btn-outline btn-sm"
-                    style={{ borderColor: 'var(--frost-ink)', color: 'var(--frost-ink)' }}
                   >
                     Request Sample Kit &rarr;
                   </a>

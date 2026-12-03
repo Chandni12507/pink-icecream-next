@@ -16,7 +16,7 @@ export function launchSprinkles(): void {
   canvas.width = window.innerWidth;
   canvas.height = window.innerHeight;
 
-  const colors = ['#FF6FA5', '#D81B60', '#FFE4EE', '#FFE08A', '#BFE3C0', '#3B1F2B'];
+  const colors = ['#E83F78', '#F7A9BD', '#FCE1E8', '#F15B70', '#F4B64B', '#A7BC65', '#B66AA7'];
   const particles = Array.from({ length: 65 }, () => ({
     x: Math.random() * canvas.width,
     y: Math.random() * -canvas.height,

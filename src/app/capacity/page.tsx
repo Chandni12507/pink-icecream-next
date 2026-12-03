@@ -55,7 +55,7 @@ export default function CapacityPage() {
     <>
       <section className="page-hero" aria-label="Capacity Introduction">
         <div className="container">
-          <span className="section-label section-label-light">Volume Security &amp; Fleet Proof</span>
+          <span className="section-label">Volume Security &amp; Fleet Proof</span>
           <h1>Can you supply our volume? Yes. Reliably.</h1>
           <p>
             B2B buyers cannot afford mid-season stockouts or melting trucks. Here is the verified
@@ -95,7 +95,7 @@ export default function CapacityPage() {
                     <div className="chain-label">
                       <strong>{node.title}</strong>
                       <br />
-                      <small style={{ opacity: 0.7 }}>{node.sub}</small>
+                      <small style={{ color: 'var(--text-muted)' }}>{node.sub}</small>
                     </div>
                   </div>
                   {i < CHAIN_NODES.length - 1 && (
@@ -163,8 +163,8 @@ export default function CapacityPage() {
         </div>
       </section>
 
-      <div className="wave-divider" aria-hidden="true">
-        <img src="/assets/svg/wave-divider-cream-pink.svg" width={1440} height={40} alt="" />
+      <div className="wave-divider bg-cream" aria-hidden="true">
+        <img src="/assets/svg/wave-divider-cocoa-frost.svg" width={1440} height={40} alt="" />
       </div>
 
       <section id="coverage" className="section-pad bg-frost" aria-labelledby="coverage-heading">
@@ -174,7 +174,7 @@ export default function CapacityPage() {
             <h2 id="coverage-heading" className="text-frost">
               Pan-India Hubs &amp; Indicative Lead Times
             </h2>
-            <p className="text-frost" style={{ marginInline: 'auto', opacity: 0.85 }}>
+            <p style={{ marginInline: 'auto', color: 'var(--text-body)' }}>
               Strategically located secondary cold-storage depots ensure rapid next-day dispatches to
               all major commercial metros.
             </p>
@@ -183,13 +183,13 @@ export default function CapacityPage() {
           <div className="coverage-wrap reveal">
             <div
               style={{
-                background: '#fff',
-                border: '2px solid var(--frost-ink)',
+                background: 'var(--white)',
+                border: '1.5px solid var(--line-pink)',
                 borderRadius: 'var(--radius-lg)',
                 padding: '1.5rem',
                 display: 'flex',
                 justifyContent: 'center',
-                boxShadow: 'var(--shadow-frost)',
+                boxShadow: 'var(--shadow-hard)',
               }}
             >
               <img
@@ -241,8 +241,7 @@ export default function CapacityPage() {
               <div
                 style={{
                   fontSize: '0.75rem',
-                  color: 'var(--frost-ink)',
-                  opacity: 0.7,
+                  color: 'var(--text-muted)',
                   marginTop: '0.75rem',
                   fontStyle: 'italic',
                 }}
@@ -256,8 +255,8 @@ export default function CapacityPage() {
         </div>
       </section>
 
-      <div className="wave-divider" aria-hidden="true">
-        <img src="/assets/svg/wave-divider-frost-blush.svg" width={1440} height={40} alt="" />
+      <div className="wave-divider" style={{ background: 'var(--white)' }} aria-hidden="true">
+        <img src="/assets/svg/wave-divider-blush-cream.svg" width={1440} height={40} alt="" />
       </div>
 
       <section className="section-pad bg-cream" aria-labelledby="capacity-calc-heading">

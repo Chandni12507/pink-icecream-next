@@ -6,6 +6,7 @@ import { Suspense, useEffect, useRef, useState } from 'react';
 import { HorecaCatalogSection } from '@/components/HorecaCatalogSection';
 import { useEnquiry } from '@/context/EnquiryContext';
 import { PRODUCT_MODAL_DATA, RETAIL_PRODUCTS } from '@/data/products';
+import { getFlavourSwatchesForText } from '@/lib/flavourColors';
 
 function ProductsContent() {
   const router = useRouter();
@@ -65,7 +66,7 @@ function ProductsContent() {
     <>
       <section className="page-hero" aria-label="Products Introduction">
         <div className="container">
-          <span className="section-label section-label-light">Our Product Range</span>
+          <span className="section-label">Our Product Range</span>
           <h1>Retail &amp; HORECA Collections</h1>
           <p>
             Premium ice cream crafted for retail partners and hospitality professionals. Select your
@@ -124,6 +125,7 @@ function ProductsContent() {
             <div className="retail-grid">
               {RETAIL_PRODUCTS.map((product) => {
                 const isAdded = Boolean(addedIds[product.id]);
+                const swatches = getFlavourSwatchesForText(`${product.name} ${product.desc}`);
                 return (
                   <div key={product.id} className="retail-card reveal">
                     <div className="retail-card-img">
@@ -139,6 +141,20 @@ function ProductsContent() {
                       <span className="retail-card-tag">{product.tag}</span>
                       <h3 className="retail-card-name">{product.name}</h3>
                       <p className="retail-card-desc">{product.desc}</p>
+                      {swatches.length > 0 && (
+                        <div className="flavour-swatch-row" aria-label="Available flavour accents">
+                          {swatches.map((sw) => (
+                            <span key={sw.label} className="flavour-swatch-item">
+                              <span
+                                className="flavour-dot"
+                                style={{ background: sw.color }}
+                                aria-hidden="true"
+                              />
+                              <span>{sw.label}</span>
+                            </span>
+                          ))}
+                        </div>
+                      )}
                       <div className="retail-card-actions">
                         <button
                           type="button"
@@ -152,7 +168,7 @@ function ProductsContent() {
                           type="button"
                           suppressHydrationWarning
                           className="btn btn-primary btn-sm add-to-cart-btn"
-                          style={isAdded ? { opacity: 0.85 } : undefined}
+                          style={isAdded ? { opacity: 0.88 } : undefined}
                           onClick={() =>
                             handleAdd({
                               id: product.id,
@@ -177,13 +193,21 @@ function ProductsContent() {
               style={{
                 marginTop: '3rem',
                 padding: '2rem',
-                background: 'var(--blush)',
-                border: '2px solid var(--cocoa)',
+                background: 'var(--white)',
+                border: '1.5px solid var(--line-pink)',
                 borderRadius: 'var(--radius-lg)',
+                boxShadow: 'var(--shadow-hard)',
               }}
             >
               <h3 style={{ marginBottom: '.5rem' }}>Ready to stock our retail range?</h3>
-              <p style={{ fontSize: '.95rem', opacity: 0.75, marginBottom: '1.5rem' }}>
+              <p
+                style={{
+                  fontSize: '.95rem',
+                  color: 'var(--text-body)',
+                  marginBottom: '1.5rem',
+                  marginInline: 'auto',
+                }}
+              >
                 Add products to your enquiry list, then submit a Retail Enquiry. Our sales team will
                 respond within 24 hours.
               </p>

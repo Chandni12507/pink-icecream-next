@@ -64,7 +64,7 @@ export function QuoteDrawer() {
               <div key={item.id} className="quote-item" data-id={item.id}>
                 <div className="quote-item-name">
                   {item.name}
-                  <div style={{ fontSize: '0.75rem', color: 'rgba(59,31,43,0.6)' }}>
+                  <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>
                     {channel === 'bulk' ? 'Bulk / HORECA' : 'Retail'} · {item.pack}
                   </div>
                 </div>

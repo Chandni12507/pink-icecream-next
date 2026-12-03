@@ -8,6 +8,7 @@ import {
   HORECA_PREMIUM_PRODUCTS,
   PRODUCT_MODAL_DATA,
 } from '@/data/products';
+import { getFlavourAccent } from '@/lib/flavourColors';
 
 interface HorecaCatalogSectionProps {
   activeTier: 'premium' | 'demand' | 'additional';
@@ -177,6 +178,7 @@ export function HorecaCatalogSection({
               {HORECA_PREMIUM_PRODUCTS.map((item) => {
                 const isAdded = Boolean(addedIds[item.id]);
                 const specs = PRODUCT_MODAL_DATA[item.id]?.horecaSpecs;
+                const flavourAccent = getFlavourAccent(item.name);
 
                 return (
                   <article key={item.id} className="hrc-sig-card">
@@ -215,6 +217,16 @@ export function HorecaCatalogSection({
                             <span aria-hidden="true">·</span>
                             <span className="hrc-tabular">MOQ {specs.moq}</span>
                           </>
+                        )}
+                        {flavourAccent && (
+                          <span className="hrc-flavour-tag">
+                            <span
+                              className="flavour-dot"
+                              style={{ background: flavourAccent.color }}
+                              aria-hidden="true"
+                            />
+                            <span>{flavourAccent.label}</span>
+                          </span>
                         )}
                       </div>
 
@@ -285,6 +297,7 @@ export function HorecaCatalogSection({
               {HORECA_DEMAND_PRODUCTS.map((item) => {
                 const isAdded = Boolean(addedIds[item.id]);
                 const specs = PRODUCT_MODAL_DATA[item.id]?.horecaSpecs;
+                const flavourAccent = getFlavourAccent(item.name);
 
                 return (
                   <article key={item.id} className="hrc-demand-card">
@@ -314,6 +327,16 @@ export function HorecaCatalogSection({
                         <span>{specs?.overrun ?? 'Smooth Scoop'}</span>
                         <span aria-hidden="true">·</span>
                         <span className="hrc-tabular">{specs?.moq ?? '6 Tubs / Dispatch'}</span>
+                        {flavourAccent && (
+                          <span className="hrc-flavour-tag">
+                            <span
+                              className="flavour-dot"
+                              style={{ background: flavourAccent.color }}
+                              aria-hidden="true"
+                            />
+                            <span>{flavourAccent.label}</span>
+                          </span>
+                        )}
                       </div>
 
                       <h4 className="hrc-card-title">
@@ -377,6 +400,7 @@ export function HorecaCatalogSection({
               {HORECA_ADDITIONAL_PRODUCTS.map((item) => {
                 const isAdded = Boolean(addedIds[item.id]);
                 const specs = PRODUCT_MODAL_DATA[item.id]?.horecaSpecs;
+                const flavourAccent = getFlavourAccent(item.name);
 
                 return (
                   <article key={item.id} className="hrc-spec-card">
@@ -399,6 +423,16 @@ export function HorecaCatalogSection({
                             <span aria-hidden="true">·</span>
                             <span className="hrc-tabular">{specs.butterfat}</span>
                           </>
+                        )}
+                        {flavourAccent && (
+                          <span className="hrc-flavour-tag">
+                            <span
+                              className="flavour-dot"
+                              style={{ background: flavourAccent.color }}
+                              aria-hidden="true"
+                            />
+                            <span>{flavourAccent.label}</span>
+                          </span>
                         )}
                       </div>
                       <h4 className="hrc-spec-name">

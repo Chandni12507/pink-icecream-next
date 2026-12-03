@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { useEnquiry } from '@/context/EnquiryContext';
 import { PRODUCT_MODAL_DATA } from '@/data/products';
+import { getFlavourAccent } from '@/lib/flavourColors';
 import type { HorecaPackOption, ProductModalData } from '@/types';
 
 interface HorecaPdpViewProps {
@@ -116,6 +117,19 @@ export function HorecaPdpView({ product, variant = 'page', onClose }: HorecaPdpV
                 <span>{specs.flavourProfile}</span>
               </>
             )}
+            {(() => {
+              const accent = getFlavourAccent(product.name);
+              return accent ? (
+                <span className="hrc-flavour-tag">
+                  <span
+                    className="flavour-dot"
+                    style={{ background: accent.color }}
+                    aria-hidden="true"
+                  />
+                  <span>{accent.label}</span>
+                </span>
+              ) : null;
+            })()}
           </div>
           {variant === 'page' ? (
             <h1 className="hpdp-title">{product.name}</h1>

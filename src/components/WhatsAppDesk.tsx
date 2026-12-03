@@ -89,7 +89,7 @@ export function WhatsAppDesk() {
             &times;
           </button>
           <h3 id="wa-modal-title">WhatsApp Commercial Desk</h3>
-          <p style={{ fontSize: '0.9rem', marginBottom: '0.75rem', color: 'rgba(59,31,43,0.7)' }}>
+          <p style={{ fontSize: '0.9rem', marginBottom: '0.75rem', color: 'var(--text-body)' }}>
             Direct WhatsApp message prepared with your selected products:
           </p>
           <div id="wa-message-text" className="wa-message-box">
