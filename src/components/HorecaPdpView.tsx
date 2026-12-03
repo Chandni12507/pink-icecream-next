@@ -259,7 +259,7 @@ export function HorecaPdpView({ product, variant = 'page', onClose }: HorecaPdpV
 
             {variant === 'modal' ? (
               <Link
-                href={`/products/${product.id}`}
+                href={`/horeca/${product.id}`}
                 className="hpdp-cta-secondary"
                 onClick={onClose}
               >
@@ -272,7 +272,7 @@ export function HorecaPdpView({ product, variant = 'page', onClose }: HorecaPdpV
                 <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             ) : (
-              <Link href="/contact#rfq-form" className="hpdp-cta-secondary">
+              <Link href="/contact?channel=bulk#rfq-form" className="hpdp-cta-secondary">
                 <span>Request Tasting Sample</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
@@ -316,12 +316,12 @@ export function HorecaPdpView({ product, variant = 'page', onClose }: HorecaPdpV
     <div className="hpdp-page">
       <div className="container">
         <nav className="hpdp-breadcrumb" aria-label="Breadcrumb">
-          <Link href="/products?category=horeca" className="hpdp-back-link">
+          <Link href="/horeca" className="hpdp-back-link">
             <ArrowLeft size={15} aria-hidden="true" />
             <span>Back to HORECA Collection</span>
           </Link>
           <div className="hpdp-crumb-trail" aria-hidden="true">
-            <span>Products</span>
+            <span>Home</span>
             <span>/</span>
             <span>HORECA</span>
             <span>/</span>
@@ -340,7 +340,7 @@ export function HorecaPdpView({ product, variant = 'page', onClose }: HorecaPdpV
                   Complementary HORECA Flavours
                 </h2>
               </div>
-              <Link href="/products?category=horeca" className="hpdp-cta-secondary">
+              <Link href="/horeca" className="hpdp-cta-secondary">
                 <span>All HORECA Flavours</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
@@ -348,7 +348,7 @@ export function HorecaPdpView({ product, variant = 'page', onClose }: HorecaPdpV
 
             <div className="hpdp-related-grid">
               {relatedHoreca.map((rel) => (
-                <Link key={rel.id} href={`/products/${rel.id}`} className="hpdp-related-card">
+                <Link key={rel.id} href={`/horeca/${rel.id}`} className="hpdp-related-card">
                   <div className="hpdp-related-img">
                     <img
                       src={rel.img}

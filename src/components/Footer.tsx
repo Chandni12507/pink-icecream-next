@@ -25,7 +25,10 @@ export function Footer() {
                 <Link href="/">Home</Link>
               </li>
               <li>
-                <Link href="/products">Product Range</Link>
+                <Link href="/retail">Retail Range</Link>
+              </li>
+              <li>
+                <Link href="/horeca">HORECA &amp; Bulk</Link>
               </li>
               <li>
                 <Link href="/capacity">Capacity &amp; Fleet</Link>
@@ -43,7 +46,10 @@ export function Footer() {
             <h4>Commercial</h4>
             <ul>
               <li>
-                <Link href="/products#bulk">Bulk Catering 5L &amp; 10L</Link>
+                <Link href="/horeca#horeca-collection">Bulk Catering 5L &amp; 10L</Link>
+              </li>
+              <li>
+                <Link href="/horeca#volume-calculator">HORECA Volume Calculator</Link>
               </li>
               <li>
                 <Link href="/capacity#coverage">Distribution Hubs</Link>
@@ -52,10 +58,7 @@ export function Footer() {
                 <Link href="/about#quality">Quality &amp; Lab Standards</Link>
               </li>
               <li>
-                <Link href="/contact#sample-request">Request Tasting Kit</Link>
-              </li>
-              <li>
-                <Link href="/contact#dealer">Become a Distributor</Link>
+                <Link href="/contact?channel=bulk#rfq-form">Request Tasting Kit</Link>
               </li>
             </ul>
           </div>

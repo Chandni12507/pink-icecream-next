@@ -1,17 +1,70 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { JsonLd } from '@/components/JsonLd';
 import { BRAND_NAME } from '@/data/config';
 import { FOOD_SAFETY_STAGES, GROWTH_MILESTONES } from '@/data/content';
+import {
+  absoluteUrl,
+  buildBreadcrumbSchema,
+  DEFAULT_OG_IMAGE,
+} from '@/lib/seo';
+
+const ABOUT_TITLE = 'About & ISO 22000 Food Safety Standards';
+const ABOUT_DESCRIPTION =
+  'Learn how Pink Ice Cream produces 100% pure dairy ice cream under ISO 22000, FSSAI, and HACCP food safety protocols with automated continuous lines.';
 
 export const metadata: Metadata = {
-  title: 'About & Food Safety Standards — Pink Ice Cream',
-  description:
-    "Discover Pink Ice Cream's industrial dairy processing history, ISO 22000 and FSSAI standards, cold-chain certifications, and milestones in commercial scale manufacturing.",
+  title: ABOUT_TITLE,
+  description: ABOUT_DESCRIPTION,
+  alternates: {
+    canonical: '/about',
+  },
+  openGraph: {
+    type: 'website',
+    title: `${ABOUT_TITLE} | Pink Ice Cream`,
+    description: ABOUT_DESCRIPTION,
+    url: '/about',
+    images: [
+      {
+        url: '/assets/images/factory-facility.jpg',
+        width: 1200,
+        height: 800,
+        alt: 'Pink Ice Cream industrial dairy manufacturing facility exterior',
+      },
+      {
+        url: DEFAULT_OG_IMAGE,
+        width: 1200,
+        height: 900,
+        alt: 'Pink Ice Cream scoops and commercial dairy tubs',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: `${ABOUT_TITLE} | Pink Ice Cream`,
+    description: ABOUT_DESCRIPTION,
+    images: ['/assets/images/factory-facility.jpg'],
+  },
 };
 
 export default function AboutPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          buildBreadcrumbSchema([
+            { name: 'Home', path: '/' },
+            { name: 'About & Quality', path: '/about' },
+          ]),
+          {
+            '@context': 'https://schema.org',
+            '@type': 'AboutPage',
+            name: ABOUT_TITLE,
+            description: ABOUT_DESCRIPTION,
+            url: absoluteUrl('/about'),
+          },
+        ]}
+      />
       <section className="page-hero" aria-label="About Pink Ice Cream">
         <div className="container">
           <span className="section-label">
@@ -258,8 +311,8 @@ export default function AboutPage() {
             <Link href="/contact#rfq-form" className="btn btn-primary btn-lg">
               Request Factory Tour &amp; Quote
             </Link>
-            <Link href="/products" className="btn btn-outline btn-lg">
-              Browse Products
+            <Link href="/horeca" className="btn btn-outline btn-lg">
+              Explore HORECA Range
             </Link>
           </div>
         </div>

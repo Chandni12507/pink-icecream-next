@@ -157,9 +157,14 @@ export default function CartPage() {
                   Browse our Retail and HORECA product ranges and add ice creams to begin your
                   commercial contact enquiry.
                 </p>
-                <Link href="/products" className="btn btn-primary">
-                  Browse Products →
-                </Link>
+                <div style={{ display: 'flex', gap: '0.85rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+                  <Link href="/retail" className="btn btn-primary">
+                    Browse Retail →
+                  </Link>
+                  <Link href="/horeca" className="btn btn-outline">
+                    Browse HORECA →
+                  </Link>
+                </div>
               </div>
             ) : (
               <div id="cart-filled-state">
@@ -247,8 +252,11 @@ export default function CartPage() {
                     marginBottom: '2.5rem',
                   }}
                 >
-                  <Link href="/products" className="btn btn-outline">
-                    ← Add More Products
+                  <Link href="/retail" className="btn btn-outline">
+                    ← Add Retail Items
+                  </Link>
+                  <Link href="/horeca" className="btn btn-outline">
+                    + Add HORECA Items
                   </Link>
                   <button
                     type="button"

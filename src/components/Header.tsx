@@ -44,7 +44,8 @@ export function Header() {
 
   const navLinks = [
     { href: '/', label: 'Home' },
-    { href: '/products', label: 'Products' },
+    { href: '/retail', label: 'Retail' },
+    { href: '/horeca', label: 'HORECA' },
     { href: '/capacity', label: 'Capacity & Logistics' },
     { href: '/about', label: 'About & Quality' },
     { href: '/contact', label: 'Contact & RFQ' },
@@ -132,8 +133,11 @@ export function Header() {
         <Link ref={firstMobileLinkRef} href="/" onClick={() => setMobileOpen(false)}>
           Home
         </Link>
-        <Link href="/products" onClick={() => setMobileOpen(false)}>
-          Products &amp; Catalogue
+        <Link href="/retail" onClick={() => setMobileOpen(false)}>
+          Retail Range
+        </Link>
+        <Link href="/horeca" onClick={() => setMobileOpen(false)}>
+          HORECA &amp; Bulk
         </Link>
         <Link href="/capacity" onClick={() => setMobileOpen(false)}>
           Capacity &amp; Logistics

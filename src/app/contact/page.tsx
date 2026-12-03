@@ -974,8 +974,11 @@ function ContactContent() {
                     <Link href="/" className={cart.length > 0 ? 'btn btn-outline' : 'btn btn-primary'}>
                       Return to Home
                     </Link>
-                    <Link href="/products" className="btn btn-outline">
-                      Explore Products
+                    <Link
+                      href={lastSubmittedChannel === 'bulk' ? '/horeca' : '/retail'}
+                      className="btn btn-outline"
+                    >
+                      {lastSubmittedChannel === 'bulk' ? 'Explore HORECA' : 'Explore Retail'}
                     </Link>
                   </div>
                 </div>

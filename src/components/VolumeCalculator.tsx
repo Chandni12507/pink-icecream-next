@@ -67,7 +67,7 @@ export function VolumeCalculator({
     } catch {
       // Ignore sessionStorage failures
     }
-    router.push('/contact#rfq-form');
+    router.push('/contact?channel=bulk#rfq-form');
   };
 
   return (

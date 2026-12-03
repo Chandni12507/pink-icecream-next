@@ -21,7 +21,6 @@ interface HorecaCatalogSectionProps {
     pack: string;
     img: string;
   }) => void;
-  onBack: () => void;
 }
 
 export function HorecaCatalogSection({
@@ -29,26 +28,20 @@ export function HorecaCatalogSection({
   onTierChange,
   addedIds,
   onAdd,
-  onBack,
 }: HorecaCatalogSectionProps) {
   return (
     <>
       <section className="hrc-hero" aria-label="HORECA Premium Collection">
         <div className="container">
           <nav className="hrc-topbar" aria-label="Breadcrumb">
-            <button
-              type="button"
-              suppressHydrationWarning
-              onClick={onBack}
-              className="hpdp-back-link"
-            >
+            <Link href="/" className="hpdp-back-link">
               <ArrowLeft size={15} aria-hidden="true" />
-              <span>Back to Products</span>
-            </button>
+              <span>Home</span>
+            </Link>
             <div className="hpdp-crumb-trail" aria-hidden="true">
-              <span>Products</span>
+              <span>Home</span>
               <span>/</span>
-              <span className="hpdp-crumb-current">HORECA Premium</span>
+              <span className="hpdp-crumb-current">HORECA &amp; Bulk Supply</span>
             </div>
           </nav>
 
@@ -60,9 +53,9 @@ export function HorecaCatalogSection({
                 <span>Hospitality &amp; Banquets</span>
               </div>
 
-              <h2 className="hrc-hero-title">
+              <h1 className="hrc-hero-title">
                 Crafted for <em>Exceptional</em> Dining Experiences
-              </h2>
+              </h1>
 
               <p className="hrc-hero-sub">
                 Curated high-butterfat formulations engineered for five-star kitchens, plated
@@ -74,10 +67,10 @@ export function HorecaCatalogSection({
                   <span>Explore Collection</span>
                   <ArrowDownRight size={16} aria-hidden="true" />
                 </a>
-                <Link href="/contact#rfq-form" className="hrc-btn-ghost">
-                  <span>Request Tasting Kit</span>
-                  <ArrowUpRight size={15} aria-hidden="true" />
-                </Link>
+                <a href="#volume-calculator" className="hrc-btn-ghost">
+                  <span>Volume Calculator</span>
+                  <ArrowDownRight size={15} aria-hidden="true" />
+                </a>
               </div>
 
               <div className="hrc-hero-metrics" aria-label="HORECA Supply Specifications">
@@ -182,7 +175,7 @@ export function HorecaCatalogSection({
 
                 return (
                   <article key={item.id} className="hrc-sig-card">
-                    <Link href={`/products/${item.id}`} className="hrc-sig-media">
+                    <Link href={`/horeca/${item.id}`} className="hrc-sig-media">
                       <img
                         src={item.img}
                         width={800}
@@ -231,7 +224,7 @@ export function HorecaCatalogSection({
                       </div>
 
                       <h4 className="hrc-card-title hrc-card-title-lg">
-                        <Link href={`/products/${item.id}`}>{item.name}</Link>
+                        <Link href={`/horeca/${item.id}`}>{item.name}</Link>
                       </h4>
 
                       <p className="hrc-card-desc">{item.desc}</p>
@@ -243,7 +236,7 @@ export function HorecaCatalogSection({
                       </ul>
 
                       <div className="hrc-card-actions">
-                        <Link href={`/products/${item.id}`} className="hrc-btn-outline">
+                        <Link href={`/horeca/${item.id}`} className="hrc-btn-outline">
                           <span>View Spec Sheet</span>
                           <ArrowUpRight size={14} aria-hidden="true" />
                         </Link>
@@ -301,7 +294,7 @@ export function HorecaCatalogSection({
 
                 return (
                   <article key={item.id} className="hrc-demand-card">
-                    <Link href={`/products/${item.id}`} className="hrc-demand-media">
+                    <Link href={`/horeca/${item.id}`} className="hrc-demand-media">
                       <img
                         src={item.img}
                         width={600}
@@ -340,13 +333,13 @@ export function HorecaCatalogSection({
                       </div>
 
                       <h4 className="hrc-card-title">
-                        <Link href={`/products/${item.id}`}>{item.name}</Link>
+                        <Link href={`/horeca/${item.id}`}>{item.name}</Link>
                       </h4>
 
                       <p className="hrc-card-desc">{item.desc}</p>
 
                       <div className="hrc-card-actions">
-                        <Link href={`/products/${item.id}`} className="hrc-btn-outline">
+                        <Link href={`/horeca/${item.id}`} className="hrc-btn-outline">
                           <span>Specs</span>
                           <ArrowUpRight size={14} aria-hidden="true" />
                         </Link>
@@ -404,7 +397,7 @@ export function HorecaCatalogSection({
 
                 return (
                   <article key={item.id} className="hrc-spec-card">
-                    <Link href={`/products/${item.id}`} className="hrc-spec-thumb">
+                    <Link href={`/horeca/${item.id}`} className="hrc-spec-thumb">
                       <img
                         src={item.img}
                         width={176}
@@ -436,13 +429,13 @@ export function HorecaCatalogSection({
                         )}
                       </div>
                       <h4 className="hrc-spec-name">
-                        <Link href={`/products/${item.id}`}>{item.name}</Link>
+                        <Link href={`/horeca/${item.id}`}>{item.name}</Link>
                       </h4>
                       <p className="hrc-spec-desc">{item.desc}</p>
                     </div>
 
                     <div className="hrc-spec-actions">
-                      <Link href={`/products/${item.id}`} className="hrc-btn-outline hrc-btn-xs">
+                      <Link href={`/horeca/${item.id}`} className="hrc-btn-outline hrc-btn-xs">
                         <span>Specs</span>
                         <ArrowUpRight size={13} aria-hidden="true" />
                       </Link>
@@ -497,7 +490,7 @@ export function HorecaCatalogSection({
                 <span>View Enquiry Cart</span>
                 <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
-              <Link href="/contact#rfq-form" className="hrc-btn-ghost">
+              <Link href="/contact?channel=bulk#rfq-form" className="hrc-btn-ghost">
                 <span>Request Custom Quote</span>
               </Link>
             </div>

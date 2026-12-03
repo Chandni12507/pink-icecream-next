@@ -103,8 +103,11 @@ export default function ThankYouPage() {
               marginTop: '2.5rem',
             }}
           >
-            <Link href="/products" className="btn btn-primary">
-              Browse More Products
+            <Link href="/retail" className="btn btn-primary">
+              Explore Retail
+            </Link>
+            <Link href="/horeca" className="btn btn-outline">
+              Explore HORECA
             </Link>
             <Link href="/" className="btn btn-outline">
               Back to Home

@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { CountUpStat } from '@/components/CountUpStat';
-import { VolumeCalculator } from '@/components/VolumeCalculator';
 import { HUB_LEAD_TIMES, STATES_SERVED } from '@/data/content';
 
 const CHAIN_NODES = [
@@ -252,25 +251,6 @@ export default function CapacityPage() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      <div className="wave-divider" style={{ background: 'var(--white)' }} aria-hidden="true">
-        <img src="/assets/svg/wave-divider-blush-cream.svg" width={1440} height={40} alt="" />
-      </div>
-
-      <section className="section-pad bg-cream" aria-labelledby="capacity-calc-heading">
-        <div className="container">
-          <div className="text-center mb-4 reveal">
-            <span className="section-label">Fleet Allocation Simulation</span>
-            <h2 id="capacity-calc-heading">Run your volume requirement</h2>
-            <p style={{ marginInline: 'auto' }}>
-              Simulate delivery cadence, drop sizing, and reefer vehicle dedication for your
-              business.
-            </p>
-          </div>
-
-          <VolumeCalculator defaultVolume={25000} maxRange={250000} variant="capacity" />
         </div>
       </section>
 
