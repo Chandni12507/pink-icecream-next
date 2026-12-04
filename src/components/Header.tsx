@@ -59,7 +59,12 @@ export function Header() {
         <Link href={bulkQuoteHref}>Request Quote →</Link>
       </div>
       <div className="container header-inner">
-        <Link href="/" className="logo" aria-label="Pink Ice Cream — Peace in Kream Home">
+        <Link
+          href="/"
+          className="logo"
+          title="Go to Pink Ice Cream Home"
+          aria-label="Pink Ice Cream — Peace in Kream Home"
+        >
           <img
             src="/assets/images/pink-logo.png"
             alt="Pink — Peace in Kream"

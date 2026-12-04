@@ -7,7 +7,12 @@ export function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <Link href="/" className="logo footer-logo-badge" aria-label="Pink Ice Cream — Peace in Kream Home">
+            <Link
+              href="/"
+              className="logo footer-logo-badge"
+              title="Go to Pink Ice Cream Home"
+              aria-label="Pink Ice Cream — Peace in Kream Home"
+            >
               <img
                 src="/assets/images/pink-logo.png"
                 alt="Pink — Peace in Kream"

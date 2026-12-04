@@ -23,7 +23,6 @@ const HERO_FLAVOURS = getAllFlavourAccents();
 
 export function HomeClient() {
   const { addToCart } = useEnquiry();
-  const [heroMode, setHeroMode] = useState<'retail' | 'bulk'>('retail');
   const [activeTab, setActiveTab] = useState<string>('all');
   const [addedIds, setAddedIds] = useState<Record<string, boolean>>({});
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
@@ -112,94 +111,33 @@ export function HomeClient() {
                 crafted to serve <span className="playful-word">cold.</span>
               </h1>
               <p className="hero-sub">
-                {heroMode === 'retail'
-                  ? 'Velvety strawberry, Belgian chocolate, and classic Indian flavours churned with fresh cream—available in crisp cones, family 1L tubs, and celebratory party packs.'
-                  : 'We manufacture 20,000+ litres daily in our ISO 22000 dairy plant and deliver in -18°C GPS reefer trucks for hotels, caterers, and retail chains.'}
+                Velvety strawberry, Belgian chocolate, and classic Indian flavours churned fresh in
+                our ISO 22000 dairy plant—available in crisp cones, family 1L tubs, and 5L/10L
+                -18°C cold-chain bulk supply across India.
               </p>
 
-              <div
-                className="hero-mode-switch"
-                role="tablist"
-                aria-label="Choose Ordering Channel"
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  suppressHydrationWarning
-                  aria-selected={heroMode === 'retail'}
-                  className={`hero-mode-btn${heroMode === 'retail' ? ' active' : ''}`}
-                  onClick={() => setHeroMode('retail')}
-                >
-                  Retail &amp; Home Packs
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  suppressHydrationWarning
-                  aria-selected={heroMode === 'bulk'}
-                  className={`hero-mode-btn${heroMode === 'bulk' ? ' active' : ''}`}
-                  onClick={() => setHeroMode('bulk')}
-                >
-                  Bulk &amp; HORECA Supply
-                </button>
-              </div>
-
               <div className="hero-actions">
-                {heroMode === 'retail' ? (
-                  <>
-                    <Link href="/retail" className="btn btn-primary btn-lg">
-                      Explore Retail Flavours
-                    </Link>
-                    <Link
-                      href="/contact?channel=retail#rfq-form"
-                      className="btn btn-outline-white btn-lg"
-                    >
-                      Direct Consumer Order
-                    </Link>
-                  </>
-                ) : (
-                  <>
-                    <Link
-                      href="/contact?channel=bulk#rfq-form"
-                      className="btn btn-primary btn-lg"
-                    >
-                      Request Commercial Quote
-                    </Link>
-                    <Link
-                      href="/horeca"
-                      className="btn btn-outline-white btn-lg"
-                    >
-                      Browse HORECA Tubs
-                    </Link>
-                  </>
-                )}
+                <Link href="/retail" className="btn btn-primary btn-lg">
+                  Explore Retail Flavours
+                </Link>
+                <Link href="/contact#rfq-form" className="btn btn-outline-white btn-lg">
+                  Request a Quote
+                </Link>
               </div>
             </div>
 
             <div className="hero-showcase">
               <div className="hero-media">
                 <img
-                  src={
-                    heroMode === 'retail'
-                      ? heroStudioImg.src
-                      : '/assets/images/hero-factory.webp'
-                  }
+                  src={heroStudioImg.src}
                   width={1200}
                   height={900}
                   referrerPolicy="no-referrer"
-                  alt={
-                    heroMode === 'retail'
-                      ? 'Creamy strawberry pink and dark chocolate ice cream scoops in a crisp waffle cone beside a chilled stainless steel parlour tub'
-                      : 'Clean modern automated ice cream factory with stainless steel tanks and filling line'
-                  }
+                  alt="Creamy strawberry pink and dark chocolate ice cream scoops in a crisp waffle cone beside a chilled stainless steel parlour tub"
                 />
               </div>
               <div className="hero-media-caption">
-                <span>
-                  {heroMode === 'retail'
-                    ? 'Signature Scoops · Cones, Cups & 1L Home Tubs'
-                    : 'ISO 22000 Plant · 5L & 10L Catering Tubs · -18°C Cold Chain'}
-                </span>
+                <span>Pure Dairy Scoops · Cones, 1L Tubs &amp; 5L/10L Bulk Supply</span>
                 <span className="hero-flavour-dots" aria-label="Signature flavour colours">
                   {HERO_FLAVOURS.map((flavour) => (
                     <span
