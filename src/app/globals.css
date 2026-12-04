@@ -252,6 +252,16 @@ p  { max-width: 68ch; color: var(--text-body); }
   flex-shrink: 0;
   white-space: nowrap;
 }
+.logo-img {
+  height: clamp(44px, 3.8vw, 54px);
+  width: auto;
+  display: block;
+  object-fit: contain;
+  transition: height 200ms var(--ease-out);
+}
+.site-header.shrunk .logo-img {
+  height: clamp(38px, 3.2vw, 44px);
+}
 .logo-dot {
   width: 14px; height: 14px;
   background: var(--pink-bright);
@@ -1410,6 +1420,18 @@ body.review-mode .review-tag { display: inline-block; }
 @media (min-width: 600px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1024px) { .footer-grid { grid-template-columns: 2fr 1fr 1fr 1fr; } }
 .footer-brand .logo { color: var(--white); margin-bottom: 1rem; }
+.footer-brand .footer-logo-badge {
+  background: #FFF9FA;
+  padding: 0.55rem 1rem;
+  border-radius: 16px;
+  border: 1px solid rgba(243, 213, 221, 0.45);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+  margin-bottom: 1.15rem;
+}
+.footer-brand .footer-logo-badge .logo-img {
+  height: 54px;
+  width: auto;
+}
 .footer-brand p { font-size: .88rem; line-height: 1.65; max-width: 32ch; color: rgba(255,255,255,.8); }
 .footer-col h4 {
   font-family: var(--font-display);

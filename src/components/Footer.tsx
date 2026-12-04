@@ -7,9 +7,14 @@ export function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <Link href="/" className="logo">
-              <span className="logo-dot"></span>
-              <span data-brand-name>{BRAND_NAME}</span>
+            <Link href="/" className="logo footer-logo-badge" aria-label="Pink Ice Cream — Peace in Kream Home">
+              <img
+                src="/assets/images/pink-logo.png"
+                alt="Pink — Peace in Kream"
+                className="logo-img"
+                width={600}
+                height={367}
+              />
             </Link>
             <p>
               Industrial ice cream manufacturer &amp; cold-chain distribution network. Delivering

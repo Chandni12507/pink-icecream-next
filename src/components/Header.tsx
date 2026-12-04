@@ -3,7 +3,6 @@
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { BRAND_NAME } from '@/data/config';
 import { useEnquiry } from '@/context/EnquiryContext';
 
 export function Header() {
@@ -48,7 +47,7 @@ export function Header() {
     { href: '/horeca', label: 'HORECA' },
     { href: '/capacity', label: 'Capacity & Logistics' },
     { href: '/about', label: 'About & Quality' },
-    { href: '/contact', label: 'Contact & RFQ' },
+    { href: '/contact', label: 'Contact' },
   ];
 
   const bulkQuoteHref = pathname === '/contact' ? '#rfq-form' : '/contact#rfq-form';
@@ -60,9 +59,14 @@ export function Header() {
         <Link href={bulkQuoteHref}>Request Quote →</Link>
       </div>
       <div className="container header-inner">
-        <Link href="/" className="logo" aria-label="Pink Ice Cream Home">
-          <span className="logo-dot"></span>
-          <span data-brand-name>{BRAND_NAME}</span>
+        <Link href="/" className="logo" aria-label="Pink Ice Cream — Peace in Kream Home">
+          <img
+            src="/assets/images/pink-logo.png"
+            alt="Pink — Peace in Kream"
+            className="logo-img"
+            width={600}
+            height={367}
+          />
         </Link>
 
         <nav className="site-nav" aria-label="Primary Navigation">

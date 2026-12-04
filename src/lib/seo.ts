@@ -30,7 +30,7 @@ export function buildOrganizationSchema() {
     '@id': `${SITE_URL}/#organization`,
     name: BRAND_NAME,
     url: SITE_URL,
-    logo: absoluteUrl('/icon.svg'),
+    logo: absoluteUrl('/assets/images/pink-logo.png'),
     image: absoluteUrl(DEFAULT_OG_IMAGE),
     description:
       'Commercial dairy ice cream manufacturer and refrigerated cold-chain supplier offering retail scoops, 1L home tubs, and 5L/10L HORECA catering packs across India.',
