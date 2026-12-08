@@ -1,14 +1,15 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname /* , useRouter */ } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { useEnquiry } from '@/context/EnquiryContext';
+// Temporary cart hide: preserving EnquiryContext import for later restore
+// import { useEnquiry } from '@/context/EnquiryContext';
 
 export function Header() {
   const pathname = usePathname();
-  const router = useRouter();
-  const { totalCount } = useEnquiry();
+  // const router = useRouter();
+  // const { totalCount } = useEnquiry();
   const [shrunk, setShrunk] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const toggleRef = useRef<HTMLButtonElement | null>(null);
@@ -43,9 +44,10 @@ export function Header() {
 
   const navLinks = [
     { href: '/', label: 'Home' },
-    { href: '/retail', label: 'Retail' },
-    { href: '/horeca', label: 'HORECA' },
-    { href: '/capacity', label: 'Capacity & Logistics' },
+    { href: '/retail', label: 'Locate Us' },
+    { href: '/horeca', label: 'For Business' },
+    // Temporarily hidden Capacity & Logistics page (preserved for later)
+    // { href: '/capacity', label: 'Capacity & Logistics' },
     { href: '/about', label: 'About & Quality' },
     { href: '/contact', label: 'Contact' },
   ];
@@ -55,7 +57,7 @@ export function Header() {
   return (
     <header className={`site-header${shrunk ? ' shrunk' : ''}`}>
       <div className="announcement-strip">
-        <span>-18°C Cold-Chain Dispatch Across 35+ Hubs · Retail &amp; Bulk Supply</span>
+        <span>-18°C Cold-Chain Dispatch Across 35+ Hubs · Retail &amp; Business Supply</span>
         <Link href={bulkQuoteHref}>Request Quote →</Link>
       </div>
       <div className="container header-inner">
@@ -93,6 +95,7 @@ export function Header() {
         </nav>
 
         <div className="header-actions">
+          {/* Temporary cart hide: preserving Quote List button for later restore
           <button
             id="quote-badge"
             type="button"
@@ -117,9 +120,10 @@ export function Header() {
             </svg>
             Quote List <span className="badge-count">{totalCount}</span>
           </button>
+          */}
 
           <Link href={bulkQuoteHref} className="btn btn-primary btn-sm">
-            Get a Bulk Quote
+            Enquire Now
           </Link>
 
           <button
@@ -143,26 +147,28 @@ export function Header() {
           Home
         </Link>
         <Link href="/retail" onClick={() => setMobileOpen(false)}>
-          Retail Range
+          Locate Us
         </Link>
         <Link href="/horeca" onClick={() => setMobileOpen(false)}>
-          HORECA &amp; Bulk
+          For Business
         </Link>
+        {/* Temporarily hidden Capacity & Logistics page (preserved for later)
         <Link href="/capacity" onClick={() => setMobileOpen(false)}>
           Capacity &amp; Logistics
         </Link>
+        */}
         <Link href="/about" onClick={() => setMobileOpen(false)}>
           About &amp; Quality Certifications
         </Link>
         <Link href="/contact" onClick={() => setMobileOpen(false)}>
-          Contact &amp; RFQ
+          Contact &amp; Enquiry
         </Link>
         <Link
           href={bulkQuoteHref}
           className="btn btn-primary"
           onClick={() => setMobileOpen(false)}
         >
-          Request Bulk Quote
+          Enquire Now
         </Link>
       </nav>
     </header>

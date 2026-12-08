@@ -1,6 +1,37 @@
 'use client';
 
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { useEffect } from 'react';
+
+// Temporary cart hide: redirecting /cart directly to the Contact enquiry form while keeping older CartPage commented out below.
+export default function CartRedirectPage() {
+  const router = useRouter();
+
+  useEffect(() => {
+    router.replace('/contact#rfq-form');
+  }, [router]);
+
+  return (
+    <section className="section-pad bg-cream" aria-label="Redirecting to Contact Form">
+      <div className="container" style={{ textAlign: 'center', paddingBlock: '4rem' }}>
+        <h1 style={{ fontSize: '1.75rem', marginBottom: '0.75rem' }}>
+          Redirecting to Contact &amp; Enquiry Form
+        </h1>
+        <p style={{ opacity: 0.78, marginBottom: '1.5rem', marginInline: 'auto' }}>
+          All retail and business enquiries are currently submitted directly through our Contact
+          form.
+        </p>
+        <Link href="/contact#rfq-form" className="btn btn-primary">
+          Continue to Contact Form →
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+/*
+import Link from 'next/link';
 import { useEnquiry } from '@/context/EnquiryContext';
 import { splitCartByChannel } from '@/lib/quoteChannels';
 import type { CartItem } from '@/types';
@@ -312,3 +343,4 @@ export default function CartPage() {
     </>
   );
 }
+*/

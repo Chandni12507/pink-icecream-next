@@ -69,8 +69,11 @@ export type ProductModalData = {
   name: string;
   category: string;
   pack: string;
+  priceLabel?: string;
   img: string;
   desc: string;
+  highlights?: string[];
+  servingNote?: string;
   horeca: boolean;
   horecaSpecs?: HorecaSpecDetails;
 };
@@ -88,9 +91,12 @@ export interface HomeProductCard {
 export interface RetailProductCard {
   id: string;
   tag: string;
+  group: 'Cups' | 'Sticks' | 'Cones';
   name: string;
   desc: string;
   pack: string;
+  price: number;
+  priceLabel: string;
   img: string;
   alt: string;
 }
@@ -101,6 +107,8 @@ export interface HorecaPremiumProduct {
   desc: string;
   notes: string[];
   pack: string;
+  startingPrice: number;
+  startingPriceLabel: string;
   img: string;
   alt: string;
   reverse?: boolean;
@@ -111,6 +119,8 @@ export interface HorecaDemandProduct {
   name: string;
   desc: string;
   pack: string;
+  startingPrice: number;
+  startingPriceLabel: string;
   img: string;
 }
 
@@ -119,6 +129,8 @@ export interface HorecaAdditionalProduct {
   name: string;
   desc: string;
   pack: string;
+  startingPrice: number;
+  startingPriceLabel: string;
   img: string;
 }
 

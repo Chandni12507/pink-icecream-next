@@ -4,7 +4,8 @@ import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { CountUpStat } from '@/components/CountUpStat';
 import { Lightbox, type LightboxImage } from '@/components/Lightbox';
-import { useEnquiry } from '@/context/EnquiryContext';
+// Temporary cart hide: preserving EnquiryContext import for later restore
+// import { useEnquiry } from '@/context/EnquiryContext';
 import { CONFIG } from '@/data/config';
 import {
   BUYER_CATEGORIES,
@@ -22,9 +23,10 @@ import { getAllFlavourAccents, getFlavourSwatchesForText } from '@/lib/flavourCo
 const HERO_FLAVOURS = getAllFlavourAccents();
 
 export function HomeClient() {
-  const { addToCart } = useEnquiry();
+  // Temporary cart hide: preserving older addToCart & addedIds state
+  // const { addToCart } = useEnquiry();
   const [activeTab, setActiveTab] = useState<string>('all');
-  const [addedIds, setAddedIds] = useState<Record<string, boolean>>({});
+  // const [addedIds, setAddedIds] = useState<Record<string, boolean>>({});
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [timelineActive, setTimelineActive] = useState(false);
@@ -81,6 +83,7 @@ export function HomeClient() {
     return [...left, ...left, ...right, ...right];
   }, []);
 
+  /* Temporary cart hide: preserving handleAddQuote for later restore
   const handleAddQuote = (product: (typeof HOME_PRODUCTS)[number]) => {
     addToCart({
       id: product.id,
@@ -95,6 +98,7 @@ export function HomeClient() {
       setAddedIds((prev) => ({ ...prev, [product.id]: false }));
     }, 1200);
   };
+  */
 
   return (
     <>
@@ -262,21 +266,23 @@ export function HomeClient() {
 
               <div className="collage-main">
                 <img
-                  src="/assets/images/consumer-teens-popsicles.jpg"
+                  src="/assets/images/indian_teens_icecream.jpg"
                   width={800}
                   height={500}
                   loading="lazy"
-                  alt="Teenagers happily enjoying Pink Ice Cream popsicles outdoors under blue sky"
+                  referrerPolicy="no-referrer"
+                  alt="Joyful Indian teenagers enjoying Pink Ice Cream strawberry and mango bars outdoors"
                 />
               </div>
 
               <div className="collage-overlay-card">
                 <img
-                  src="/assets/images/consumer-girl-cone.jpg"
+                  src="/assets/images/indian_girl_cone.jpg"
                   width={300}
                   height={400}
                   loading="lazy"
-                  alt="Smiling girl holding a fresh scoop of ice cream in a crispy waffle cone"
+                  referrerPolicy="no-referrer"
+                  alt="Smiling young Indian girl holding a fresh waffle cone with strawberry and chocolate ice cream scoops"
                 />
               </div>
             </div>
@@ -390,8 +396,11 @@ export function HomeClient() {
 
           <div className="products-grid reveal">
             {filteredProducts.map((product) => {
-              const isAdded = Boolean(addedIds[product.id]);
+              // const isAdded = Boolean(addedIds[product.id]);
               const swatches = getFlavourSwatchesForText(`${product.name} ${product.sizes}`);
+              const enquiryHref = `/contact?channel=${
+                product.cat === 'bulk' ? 'bulk' : 'retail'
+              }&product=${encodeURIComponent(product.name)}#rfq-form`;
               return (
                 <div key={product.id} className="product-card" data-cat={product.cat}>
                   <div className="product-card-img">
@@ -420,23 +429,19 @@ export function HomeClient() {
                         ))}
                       </div>
                     )}
+                    <Link href={enquiryHref} className="btn btn-outline btn-sm">
+                      Enquire Now →
+                    </Link>
+                    {/* Temporary cart hide: preserving Add to Quote List button for later restore
                     <button
                       type="button"
                       suppressHydrationWarning
                       className="btn btn-outline btn-sm add-quote-btn"
-                      style={
-                        isAdded
-                          ? {
-                              background: 'var(--blush)',
-                              color: 'var(--pink-bright)',
-                              borderColor: 'var(--pink-bright)',
-                            }
-                          : undefined
-                      }
                       onClick={() => handleAddQuote(product)}
                     >
                       {isAdded ? '✓ Added to Quote' : 'Add to Quote List'}
                     </button>
+                    */}
                   </div>
                 </div>
               );
@@ -448,10 +453,10 @@ export function HomeClient() {
             style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}
           >
             <Link href="/retail" className="btn btn-primary btn-lg">
-              Explore Retail Range &rarr;
+              Locate Us — Retail Menu &rarr;
             </Link>
             <Link href="/horeca" className="btn btn-outline btn-lg">
-              Explore HORECA &amp; Volume Calculator
+              For Business — Party Packs &amp; Calculator
             </Link>
           </div>
         </div>
@@ -774,12 +779,14 @@ export function HomeClient() {
             5 states, our operations team will structure an SLA within 24 hours.
           </p>
           <div className="btn-actions">
-            <Link href="/contact#rfq-form" className="btn btn-primary btn-lg">
+            <Link href="/contact?channel=bulk#rfq-form" className="btn btn-primary btn-lg">
               Request a Bulk Quote
             </Link>
+            {/* Temporarily hidden Capacity & Logistics link (preserved for later)
             <Link href="/capacity" className="btn btn-outline btn-lg">
               View Fleet &amp; Hub Map
             </Link>
+            */}
           </div>
         </div>
       </section>

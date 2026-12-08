@@ -1,12 +1,13 @@
 'use client';
 
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { FormEvent, Suspense, useEffect, useRef, useState } from 'react';
-import { useEnquiry } from '@/context/EnquiryContext';
+// Temporary cart hide: preserving EnquiryContext and cart splitting helpers for later restore
+// import { useEnquiry } from '@/context/EnquiryContext';
 import { CONFIG } from '@/data/config';
 import { RFQ_PRODUCT_OPTIONS } from '@/data/content';
-import { splitCartByChannel } from '@/lib/quoteChannels';
+// import { splitCartByChannel } from '@/lib/quoteChannels';
 import { launchSprinkles } from '@/lib/sprinkles';
 import type { CartItem, RfqSubmission } from '@/types';
 
@@ -23,15 +24,24 @@ const BUYER_TYPES = [
 type ChannelSelection = 'all' | 'retail' | 'bulk';
 
 function ContactContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
+  /* Temporary cart hide: preserving Quote List cart state & splitting for later restore
   const { cart, removeFromCart, removeManyFromCart } = useEnquiry();
   const { retailItems, bulkItems } = splitCartByChannel(cart);
   const hasRetail = retailItems.length > 0;
   const hasBulk = bulkItems.length > 0;
   const hasBoth = hasRetail && hasBulk;
+  */
+  const cart: CartItem[] = [];
+  const retailItems: CartItem[] = [];
+  const bulkItems: CartItem[] = [];
+  const hasRetail = false;
+  const hasBulk = false;
+  const hasBoth = false;
 
-  const [channelSelection, setChannelSelection] = useState<ChannelSelection>('all');
   const [directOrderType, setDirectOrderType] = useState<'retail' | 'bulk'>('bulk');
+  const [selectedProductNote, setSelectedProductNote] = useState('');
   const [buyerType, setBuyerType] = useState('Distributor/Dealer');
   const hasManualBuyerType = useRef(false);
 
@@ -51,46 +61,41 @@ function ContactContent() {
   );
   const [errors, setErrors] = useState<Record<string, boolean>>({});
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const [companyWebsite, setCompanyWebsite] = useState('');
   const [lastSubmittedChannel, setLastSubmittedChannel] = useState<ChannelSelection>('all');
+  const [submittedReceipts, setSubmittedReceipts] = useState<
+    Array<{
+      referenceId: string;
+      channel: 'retail' | 'horeca';
+      to: string;
+      subject: string;
+      emailDelivered: boolean;
+      mailtoHref: string;
+      submittedAt: string;
+    }>
+  >([]);
 
   useEffect(() => {
     const param = searchParams.get('channel');
+    const productParam = searchParams.get('product')?.trim() || '';
     if (param === 'retail') {
       setDirectOrderType('retail');
-      if (hasRetail) setChannelSelection('retail');
     } else if (param === 'bulk') {
       setDirectOrderType('bulk');
-      if (hasBulk) setChannelSelection('bulk');
-    } else if (hasRetail && !hasBulk) {
-      setChannelSelection('retail');
-    } else if (hasBulk && !hasRetail) {
-      setChannelSelection('bulk');
-    } else {
-      setChannelSelection('all');
     }
-  }, [searchParams, hasRetail, hasBulk]);
+    if (productParam) {
+      setSelectedProductNote(productParam);
+      setMessage((prev) => (prev.trim() ? prev : `Enquiring about: ${productParam}`));
+    }
+  }, [searchParams]);
 
-  const effectiveChannel: ChannelSelection =
-    cart.length === 0
-      ? directOrderType
-      : channelSelection === 'retail' && hasRetail
-        ? 'retail'
-        : channelSelection === 'bulk' && hasBulk
-          ? 'bulk'
-          : hasRetail && !hasBulk
-            ? 'retail'
-            : hasBulk && !hasRetail
-              ? 'bulk'
-              : 'all';
+  const effectiveChannel = directOrderType as ChannelSelection;
 
   const isRetailConsumerMode = effectiveChannel === 'retail';
 
-  const activeQuoteItems: CartItem[] =
-    effectiveChannel === 'retail'
-      ? retailItems
-      : effectiveChannel === 'bulk'
-        ? bulkItems
-        : cart;
+  const activeQuoteItems: CartItem[] = [];
 
   useEffect(() => {
     if (hasManualBuyerType.current) return;
@@ -146,13 +151,64 @@ function ContactContent() {
     );
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const buildMailtoHref = (
+    to: string,
+    subject: string,
+    payload: {
+      channel: 'retail' | 'horeca';
+      referenceId: string;
+      contact: string;
+      phone: string;
+      email: string;
+      company: string;
+      deliveryAddress?: string;
+      city: string;
+      state: string;
+      volume: string;
+      frequency: string;
+      gst: string;
+      quoteItems: CartItem[];
+      message: string;
+    }
+  ) => {
+    const itemsList =
+      payload.quoteItems.length > 0
+        ? payload.quoteItems.map((i) => `- ${i.name} (${i.pack}) x ${i.qty}`).join('\n')
+        : 'General enquiry';
+    const bodyLines = [
+      `Reference ID: ${payload.referenceId}`,
+      `Channel: ${payload.channel === 'retail' ? 'Retail Consumer' : 'HORECA / Bulk'}`,
+      `Name: ${payload.contact}`,
+      ...(payload.channel === 'horeca' ? [`Company: ${payload.company}`] : []),
+      `Phone: ${payload.phone}`,
+      `Email: ${payload.email}`,
+      ...(payload.deliveryAddress ? [`Delivery Address: ${payload.deliveryAddress}`] : []),
+      `City/State: ${payload.city}, ${payload.state}`,
+      ...(payload.channel === 'horeca'
+        ? [
+            `Monthly Volume: ${payload.volume}`,
+            `Delivery Cadence: ${payload.frequency}`,
+            `GSTIN: ${payload.gst || 'N/A'}`,
+          ]
+        : []),
+      '',
+      'Products:',
+      itemsList,
+      '',
+      `Notes: ${payload.message || 'None'}`,
+    ].join('\n');
+
+    return `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines)}`;
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
     const nextErrors: Record<string, boolean> = isRetailConsumerMode
       ? {
           contact: contact.trim().length < 2,
-          phone: !/^[0-9+\s-]{8,15}$/.test(phone.trim()),
+          phone: !/^[0-9+\s()-]{8,20}$/.test(phone.trim()),
           email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()),
           deliveryAddress: deliveryAddress.trim().length < 4,
           city: city.trim().length < 2,
@@ -161,130 +217,178 @@ function ContactContent() {
       : {
           company: company.trim().length < 2,
           contact: contact.trim().length < 2,
-          phone: !/^[0-9+\s-]{8,15}$/.test(phone.trim()),
+          phone: !/^[0-9+\s()-]{8,20}$/.test(phone.trim()),
           email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()),
           city: city.trim().length < 2,
           state: stateVal.trim().length < 2,
         };
 
     setErrors(nextErrors);
+    setSubmitError('');
     if (Object.values(nextErrors).some(Boolean)) return;
 
-    const quoteProductIds = activeQuoteItems.map((i) => i.id);
-    const formData: RfqSubmission = isRetailConsumerMode
-      ? {
-          buyerType: 'Direct Consumer (Retail)',
-          channel: 'retail',
-          company: 'Direct Consumer',
-          contact: contact.trim(),
-          phone: phone.trim(),
-          email: email.trim(),
-          city: city.trim(),
-          state: stateVal.trim(),
-          deliveryAddress: deliveryAddress.trim(),
-          volume: 'retail-consumer',
-          frequency: 'one-time',
-          gst: '',
-          products: quoteProductIds,
-          quoteItems: activeQuoteItems,
-          message: message.trim(),
-          timestamp: new Date().toISOString(),
-        }
-      : {
-          buyerType,
-          channel: effectiveChannel,
-          company: company.trim(),
-          contact: contact.trim(),
-          phone: phone.trim(),
-          email: email.trim(),
-          city: city.trim(),
-          state: stateVal.trim(),
-          volume,
-          frequency,
-          gst: gst.trim(),
-          products: Array.from(new Set([...selectedProducts, ...quoteProductIds])),
-          quoteItems: activeQuoteItems,
-          message: message.trim(),
-          timestamp: new Date().toISOString(),
-        };
+    setIsSubmitting(true);
+
+    const submissionUuid =
+      typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+        ? crypto.randomUUID()
+        : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
+
+    const directProductList = selectedProductNote ? [selectedProductNote] : [];
+    const noteMessage =
+      selectedProductNote && !message.includes(selectedProductNote)
+        ? `Product: ${selectedProductNote}${message.trim() ? `\n${message.trim()}` : ''}`
+        : message.trim();
+
+    const buildChannelPayload = (
+      targetChannel: 'retail' | 'horeca',
+      items: CartItem[]
+    ) => ({
+      channel: targetChannel,
+      buyerType: targetChannel === 'retail' ? 'Direct Consumer (Retail)' : buyerType,
+      company: targetChannel === 'retail' ? 'Direct Consumer' : company.trim(),
+      contact: contact.trim(),
+      phone: phone.trim(),
+      email: email.trim(),
+      deliveryAddress:
+        targetChannel === 'retail'
+          ? deliveryAddress.trim() || `${company.trim()} — ${city.trim()}, ${stateVal.trim()}`
+          : '',
+      city: city.trim(),
+      state: stateVal.trim(),
+      volume: targetChannel === 'retail' ? 'retail-consumer' : volume,
+      frequency: targetChannel === 'retail' ? 'one-time' : frequency,
+      gst: targetChannel === 'retail' ? '' : gst.trim(),
+      products:
+        targetChannel === 'retail'
+          ? Array.from(new Set([...directProductList, ...items.map((i) => i.id)]))
+          : Array.from(
+              new Set([...directProductList, ...selectedProducts, ...items.map((i) => i.id)])
+            ),
+      quoteItems: items,
+      message: noteMessage,
+      clientSubmissionId: submissionUuid,
+      companyWebsite,
+    });
+
+    const payloadsToDispatch =
+      effectiveChannel === 'retail'
+        ? [buildChannelPayload('retail', activeQuoteItems)]
+        : effectiveChannel === 'bulk'
+          ? [buildChannelPayload('horeca', activeQuoteItems)]
+          : hasBoth
+            ? [
+                buildChannelPayload('retail', retailItems),
+                buildChannelPayload('horeca', bulkItems),
+              ]
+            : [buildChannelPayload('horeca', activeQuoteItems)];
 
     try {
-      const existingQuotes = JSON.parse(
-        localStorage.getItem('pink_ice_cream_rfqs') || '[]'
+      const apiResponses = await Promise.all(
+        payloadsToDispatch.map(async (payload) => {
+          const res = await fetch('/api/enquiry', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+          });
+          const json = await res.json().catch(() => null);
+          if (!res.ok || !json?.ok) {
+            throw new Error(json?.error || 'Could not submit your enquiry right now.');
+          }
+          return { payload, result: json };
+        })
       );
-      existingQuotes.push(formData);
-      localStorage.setItem('pink_ice_cream_rfqs', JSON.stringify(existingQuotes));
-    } catch {
-      // Ignore storage errors
-    }
 
-    setLastSubmittedChannel(effectiveChannel);
-    if (activeQuoteItems.length > 0) {
-      removeManyFromCart(quoteProductIds);
-    }
+      try {
+        const existingQuotes: RfqSubmission[] = JSON.parse(
+          localStorage.getItem('pink_ice_cream_rfqs') || '[]'
+        );
+        for (const { payload, result } of apiResponses) {
+          existingQuotes.push({
+            buyerType: payload.buyerType,
+            channel: payload.channel === 'retail' ? 'retail' : 'bulk',
+            company: payload.company,
+            contact: payload.contact,
+            phone: payload.phone,
+            email: payload.email,
+            city: payload.city,
+            state: payload.state,
+            deliveryAddress: payload.deliveryAddress || undefined,
+            volume: payload.volume,
+            frequency: payload.frequency,
+            gst: payload.gst,
+            products: payload.products,
+            quoteItems: payload.quoteItems,
+            message: payload.message,
+            timestamp: result.submittedAt || new Date().toISOString(),
+          });
+        }
+        localStorage.setItem('pink_ice_cream_rfqs', JSON.stringify(existingQuotes));
+      } catch {
+        // Ignore storage errors
+      }
 
-    setSubmitted(true);
-    launchSprinkles();
+      const newReceipts = apiResponses.map(({ payload, result }) => ({
+        referenceId: String(result.referenceId),
+        channel: (result.channel === 'retail' ? 'retail' : 'horeca') as 'retail' | 'horeca',
+        to: String(result.to || CONFIG.email),
+        subject: String(result.subject),
+        emailDelivered: Boolean(result.emailDelivered),
+        submittedAt: String(result.submittedAt || new Date().toISOString()),
+        mailtoHref: buildMailtoHref(
+          String(result.to || CONFIG.email),
+          String(result.subject),
+          {
+            ...payload,
+            referenceId: String(result.referenceId),
+          }
+        ),
+      }));
+
+      setSubmittedReceipts((prev) => [...newReceipts, ...prev]);
+      setLastSubmittedChannel(effectiveChannel);
+      /* Temporary cart hide: preserving removeManyFromCart
+      if (activeQuoteItems.length > 0) {
+        removeManyFromCart(quoteProductIds);
+      }
+      */
+      setSubmitted(true);
+      launchSprinkles();
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Unable to submit your enquiry right now. Please try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
+  const handleStartAnotherEnquiry = (keepContactDetails = true) => {
+    setErrors({});
+    setSubmitError('');
+    setMessage('');
+    setSelectedProductNote('');
+    if (!keepContactDetails) {
+      setCompany('');
+      setContact('');
+      setPhone('');
+      setEmail('');
+      setDeliveryAddress('');
+      setCity('');
+      setStateVal('');
+      setGst('');
+    }
+    hasManualBuyerType.current = false;
+    setSubmitted(false);
+  };
+
+  /* Temporary cart hide: preserving renderQuoteGroup helper for later restore
   const renderQuoteGroup = (title: string, badge: string, items: CartItem[]) => (
-    <div
-      style={{
-        background: '#fff',
-        border: '1.5px solid var(--line-pink)',
-        borderRadius: 'var(--radius)',
-        padding: '0.85rem',
-      }}
-    >
-      <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: '0.5rem',
-          marginBottom: '0.6rem',
-        }}
-      >
-        <strong style={{ fontSize: '0.86rem', color: 'var(--cocoa)' }}>{title}</strong>
-        <span
-          style={{
-            fontSize: '0.72rem',
-            fontWeight: 700,
-            textTransform: 'uppercase',
-            letterSpacing: '0.06em',
-            color: 'var(--pink-ink)',
-          }}
-        >
-          {badge}
-        </span>
-      </div>
-      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.45rem' }}>
-        {items.map((item) => (
-          <span
-            key={item.id}
-            className="enquiry-item-pill"
-            style={{
-              margin: 0,
-              padding: '0.25rem 0.6rem 0.25rem 0.35rem',
-              fontSize: '0.82rem',
-            }}
-          >
-            <button
-              type="button"
-              suppressHydrationWarning
-              aria-label={`Remove ${item.name}`}
-              onClick={() => removeFromCart(item.id)}
-            >
-              &times;
-            </button>
-            <span>
-              <strong>{item.name}</strong> ({item.pack} × {item.qty})
-            </span>
-          </span>
-        ))}
-      </div>
-    </div>
+    <div>{title} {badge} {items.length}</div>
   );
+  */
 
   return (
     <>
@@ -310,6 +414,22 @@ function ContactContent() {
         <div className="container">
           <div className="split" style={{ alignItems: 'start' }}>
             <div>
+              <div className="mb-3">
+                <button
+                  type="button"
+                  suppressHydrationWarning
+                  className="btn btn-outline btn-sm"
+                  onClick={() => {
+                    if (typeof window !== 'undefined' && window.history.length > 1) {
+                      router.back();
+                    } else {
+                      router.push(isRetailConsumerMode ? '/retail' : '/horeca');
+                    }
+                  }}
+                >
+                  &larr; Back
+                </button>
+              </div>
               {cart.length === 0 && (
                 <div className="mb-3">
                   <span className="section-label">Order Type</span>
@@ -398,129 +518,70 @@ function ContactContent() {
                   }}
                 >
                   <input type="hidden" id="buyer-type-input" value={buyerType} suppressHydrationWarning />
+                  <input
+                    type="text"
+                    name="companyWebsite"
+                    value={companyWebsite}
+                    onChange={(e) => setCompanyWebsite(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                    aria-hidden="true"
+                    suppressHydrationWarning
+                    style={{
+                      position: 'absolute',
+                      left: '-9999px',
+                      width: '1px',
+                      height: '1px',
+                      opacity: 0,
+                      pointerEvents: 'none',
+                    }}
+                  />
 
-                  {cart.length > 0 && (
+                  {selectedProductNote && (
                     <div
                       style={{
                         background: 'var(--blush)',
                         border: '1.5px solid var(--line-pink)',
                         borderRadius: 'var(--radius)',
-                        padding: '1rem 1.15rem',
-                        marginBottom: '1.5rem',
+                        padding: '0.85rem 1rem',
+                        marginBottom: '1.35rem',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: '0.75rem',
+                        flexWrap: 'wrap',
                       }}
                     >
-                      <div
+                      <div style={{ fontSize: '0.9rem', color: 'var(--cocoa)' }}>
+                        <strong style={{ color: 'var(--pink-bright)' }}>Enquiring Product:</strong>{' '}
+                        <strong>{selectedProductNote}</strong>
+                      </div>
+                      <button
+                        type="button"
+                        suppressHydrationWarning
+                        onClick={() => setSelectedProductNote('')}
+                        aria-label="Clear selected product"
                         style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          flexWrap: 'wrap',
-                          gap: '0.65rem',
-                          marginBottom: '0.75rem',
+                          background: '#fff',
+                          border: '1px solid var(--line-pink)',
+                          borderRadius: '999px',
+                          padding: '0.15rem 0.6rem',
+                          fontSize: '0.78rem',
+                          fontWeight: 700,
+                          color: 'var(--cocoa)',
+                          cursor: 'pointer',
                         }}
                       >
-                        <div>
-                          <div
-                            style={{
-                              fontFamily: 'var(--font-display)',
-                              fontWeight: 800,
-                              fontSize: '0.98rem',
-                              color: 'var(--cocoa)',
-                            }}
-                          >
-                            Quote List Attached ({activeQuoteItems.length}{' '}
-                            {activeQuoteItems.length === 1 ? 'item' : 'items'})
-                          </div>
-                          <div style={{ fontSize: '0.8rem', color: 'var(--text-body)' }}>
-                            {hasBoth
-                              ? 'Retail (consumer) and Bulk HORECA (business) ice creams are separated. Submit one group at a time or together.'
-                              : isRetailConsumerMode
-                                ? 'Direct consumer retail items — business fields are hidden.'
-                                : 'Bulk / HORECA business items from your Quote List.'}
-                          </div>
-                        </div>
-                        <Link
-                          href="/cart"
-                          style={{
-                            fontSize: '0.82rem',
-                            fontWeight: 700,
-                            color: 'var(--pink-ink)',
-                            textDecoration: 'underline',
-                          }}
-                        >
-                          Edit Quote List
-                        </Link>
-                      </div>
-
-                      {hasBoth && (
-                        <div
-                          style={{
-                            display: 'flex',
-                            flexWrap: 'wrap',
-                            gap: '0.45rem',
-                            marginBottom: '0.85rem',
-                          }}
-                          role="group"
-                          aria-label="Separate Retail and Bulk Buys"
-                        >
-                          <button
-                            type="button"
-                            suppressHydrationWarning
-                            className={`chip-btn${effectiveChannel === 'retail' ? ' selected' : ''}`}
-                            style={{ padding: '0.35rem 0.85rem', fontSize: '0.8rem' }}
-                            onClick={() => {
-                              setErrors({});
-                              setChannelSelection('retail');
-                            }}
-                          >
-                            Retail Consumer ({retailItems.length})
-                          </button>
-                          <button
-                            type="button"
-                            suppressHydrationWarning
-                            className={`chip-btn${effectiveChannel === 'bulk' ? ' selected' : ''}`}
-                            style={{ padding: '0.35rem 0.85rem', fontSize: '0.8rem' }}
-                            onClick={() => {
-                              setErrors({});
-                              hasManualBuyerType.current = false;
-                              setChannelSelection('bulk');
-                            }}
-                          >
-                            Bulk / HORECA ({bulkItems.length})
-                          </button>
-                          <button
-                            type="button"
-                            suppressHydrationWarning
-                            className={`chip-btn${effectiveChannel === 'all' ? ' selected' : ''}`}
-                            style={{ padding: '0.35rem 0.85rem', fontSize: '0.8rem' }}
-                            onClick={() => {
-                              setErrors({});
-                              setChannelSelection('all');
-                            }}
-                          >
-                            Both ({cart.length})
-                          </button>
-                        </div>
-                      )}
-
-                      <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
-                        {hasRetail &&
-                          (effectiveChannel === 'all' || effectiveChannel === 'retail') &&
-                          renderQuoteGroup(
-                            'Retail Ice Creams',
-                            'Direct Consumer',
-                            retailItems
-                          )}
-                        {hasBulk &&
-                          (effectiveChannel === 'all' || effectiveChannel === 'bulk') &&
-                          renderQuoteGroup(
-                            'Bulk / HORECA Ice Creams',
-                            'Bulk / Business',
-                            bulkItems
-                          )}
-                      </div>
+                        Clear ×
+                      </button>
                     </div>
                   )}
+
+                  {/* Temporary cart hide: preserving Quote List attachment block & /cart link for later restore
+                  {cart.length > 0 && (
+                    ...
+                  )}
+                  */}
 
                   {isRetailConsumerMode ? (
                     <div className="form-grid">
@@ -892,18 +953,44 @@ function ContactContent() {
                     </div>
                   )}
 
+                  {submitError && (
+                    <div
+                      role="alert"
+                      style={{
+                        marginTop: '1rem',
+                        padding: '0.8rem 1rem',
+                        borderRadius: 'var(--radius)',
+                        background: '#fff0f3',
+                        border: '1.5px solid #d62f68',
+                        color: '#9b1c47',
+                        fontSize: '0.88rem',
+                        fontWeight: 600,
+                      }}
+                    >
+                      {submitError}
+                    </div>
+                  )}
+
                   <div className="mt-3">
                     <button
                       type="submit"
+                      disabled={isSubmitting}
                       suppressHydrationWarning
                       className="btn btn-primary btn-lg"
-                      style={{ width: '100%', justifyContent: 'center' }}
+                      style={{
+                        width: '100%',
+                        justifyContent: 'center',
+                        opacity: isSubmitting ? 0.72 : 1,
+                        cursor: isSubmitting ? 'wait' : 'pointer',
+                      }}
                     >
-                      {isRetailConsumerMode
-                        ? 'Submit Retail Order Enquiry →'
-                        : effectiveChannel === 'bulk'
-                          ? 'Submit Bulk / HORECA RFQ →'
-                          : 'Submit Commercial RFQ →'}
+                      {isSubmitting
+                        ? 'Submitting Enquiry...'
+                        : isRetailConsumerMode
+                          ? 'Submit Retail Order Enquiry →'
+                          : effectiveChannel === 'bulk'
+                            ? 'Submit Bulk / HORECA RFQ →'
+                            : 'Submit Commercial RFQ →'}
                     </button>
                     <div
                       style={{
@@ -914,8 +1001,8 @@ function ContactContent() {
                       }}
                     >
                       {isRetailConsumerMode
-                        ? 'Your contact and delivery details are used solely to coordinate your retail order.'
-                        : '🔒 We respect B2B non-disclosure. Your proprietary requirements will never be shared.'}
+                        ? `Your enquiry is dispatched directly to ${CONFIG.email} with Retail channel routing.`
+                        : `Dispatched to ${CONFIG.email}. Your commercial details remain strictly confidential.`}
                     </div>
                   </div>
                 </form>
@@ -936,49 +1023,133 @@ function ContactContent() {
                       ? 'Retail Order Enquiry Received!'
                       : lastSubmittedChannel === 'bulk'
                         ? 'Bulk / HORECA RFQ Received Successfully!'
-                        : 'Commercial RFQ Received Successfully!'}
+                        : 'Commercial & Retail Enquiries Received!'}
                   </h3>
                   <p
                     style={{
                       marginInline: 'auto',
-                      maxWidth: '48ch',
-                      marginBottom: '1.5rem',
+                      maxWidth: '50ch',
+                      marginBottom: '1.25rem',
                       color: 'var(--text-body)',
                     }}
                   >
                     {lastSubmittedChannel === 'retail'
-                      ? 'Thank you! We have received your retail ice cream enquiry and our local dispatch team will contact you via phone or WhatsApp shortly to confirm availability and delivery.'
-                      : 'Thank you. Your enquiry has been registered in our commercial operations ledger. A dedicated sales manager will reach out via WhatsApp/Email within 1 working day with tiered pricing and sample dispatch details.'}
+                      ? `Thank you! Your retail enquiry has been recorded and routed to ${CONFIG.email}. Our team will contact you shortly via phone or email.`
+                      : `Thank you! Your enquiry has been registered and routed to ${CONFIG.email}. Our team will respond within 1 working day.`}
                   </p>
+
+                  {submittedReceipts.length > 0 && (
+                    <div
+                      style={{
+                        textAlign: 'left',
+                        marginBottom: '1.5rem',
+                        display: 'flex',
+                        flexDirection: 'column',
+                        gap: '0.65rem',
+                      }}
+                    >
+                      {submittedReceipts.map((receipt) => (
+                        <div
+                          key={receipt.referenceId}
+                          style={{
+                            background: 'var(--cream)',
+                            border: '1.5px solid var(--line-pink)',
+                            borderRadius: 'var(--radius)',
+                            padding: '0.85rem 1rem',
+                            fontSize: '0.85rem',
+                          }}
+                        >
+                          <div
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'space-between',
+                              flexWrap: 'wrap',
+                              gap: '0.5rem',
+                              marginBottom: '0.35rem',
+                            }}
+                          >
+                            <strong style={{ color: 'var(--cocoa)' }}>
+                              Ref: {receipt.referenceId}
+                            </strong>
+                            <span
+                              style={{
+                                fontSize: '0.72rem',
+                                fontWeight: 700,
+                                textTransform: 'uppercase',
+                                letterSpacing: '0.06em',
+                                color: 'var(--pink-ink)',
+                              }}
+                            >
+                              {receipt.channel === 'retail' ? 'Retail' : 'HORECA'} ·{' '}
+                              {receipt.emailDelivered ? 'Email Sent' : 'Recorded'}
+                            </span>
+                          </div>
+                          <div style={{ color: 'var(--text-body)', marginBottom: '0.35rem' }}>
+                            <strong>Subject:</strong> {receipt.subject}
+                            <br />
+                            <strong>Recipient:</strong> {receipt.to}
+                          </div>
+                          {!receipt.emailDelivered && (
+                            <a
+                              href={receipt.mailtoHref}
+                              style={{
+                                fontSize: '0.8rem',
+                                fontWeight: 700,
+                                color: 'var(--pink-ink)',
+                                textDecoration: 'underline',
+                              }}
+                            >
+                              Open pre-filled email in your mail app →
+                            </a>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
                   <div
                     style={{
                       display: 'flex',
                       justifyContent: 'center',
-                      gap: '1rem',
+                      gap: '0.85rem',
                       flexWrap: 'wrap',
                     }}
                   >
-                    {cart.length > 0 && (
+                    {cart.length > 0 ? (
                       <button
                         type="button"
                         suppressHydrationWarning
                         className="btn btn-primary"
-                        onClick={() => {
-                          hasManualBuyerType.current = false;
-                          setSubmitted(false);
-                        }}
+                        onClick={() => handleStartAnotherEnquiry(true)}
                       >
                         Submit Remaining ({cart.length}) Quote Items →
                       </button>
+                    ) : (
+                      <button
+                        type="button"
+                        suppressHydrationWarning
+                        className="btn btn-primary"
+                        onClick={() => handleStartAnotherEnquiry(true)}
+                      >
+                        Submit Another Enquiry +
+                      </button>
                     )}
-                    <Link href="/" className={cart.length > 0 ? 'btn btn-outline' : 'btn btn-primary'}>
-                      Return to Home
-                    </Link>
+                    <button
+                      type="button"
+                      suppressHydrationWarning
+                      className="btn btn-outline"
+                      onClick={() => handleStartAnotherEnquiry(false)}
+                    >
+                      New Blank Form
+                    </button>
                     <Link
                       href={lastSubmittedChannel === 'bulk' ? '/horeca' : '/retail'}
                       className="btn btn-outline"
                     >
-                      {lastSubmittedChannel === 'bulk' ? 'Explore HORECA' : 'Explore Retail'}
+                      {lastSubmittedChannel === 'bulk'
+                        ? 'Explore For Business'
+                        : 'Locate Us — Retail Menu'}
                     </Link>
                   </div>
                 </div>
@@ -1028,8 +1199,9 @@ function ContactContent() {
                       {isRetailConsumerMode ? 'Customer Care Email' : 'Procurement & Tenders'}
                     </div>
                     <div className="info-val">
-                      <span data-config-email>{CONFIG.email}</span>{' '}
-                      <span className="review-tag">[sample]</span>
+                      <a href={`mailto:${CONFIG.email}`} data-config-email>
+                        {CONFIG.email}
+                      </a>
                     </div>
                   </div>
                 </div>

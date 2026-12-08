@@ -7,9 +7,9 @@ import {
   DEFAULT_OG_IMAGE,
 } from '@/lib/seo';
 
-const HORECA_TITLE = 'HORECA & Bulk 5L/10L Ice Cream Supply';
+const HORECA_TITLE = 'For Business — Party Packs & HORECA Bulk Supply';
 const HORECA_DESCRIPTION =
-  'Bulk 5L & 10L pure dairy HORECA ice cream tubs for hotels, restaurants, cafes, and caterers—plus our interactive HORECA volume & cold-chain calculator.';
+  'Browse 22 pure dairy Party Pack ice cream flavours starting from ₹60 (1/2 ltr) for hotels, caterers, and events—plus our interactive bulk volume calculator.';
 
 const horecaProducts = Object.values(PRODUCT_MODAL_DATA).filter((p) => p.horeca);
 
@@ -29,10 +29,10 @@ export const metadata: Metadata = {
     url: '/horeca',
     images: [
       {
-        url: '/assets/images/hotel-buffet.webp',
+        url: '/assets/images/indian_hotel_buffet.jpg',
         width: 1200,
         height: 900,
-        alt: 'Luxury hotel buffet dessert service with artisanal HORECA ice cream',
+        alt: 'Luxury Indian hotel buffet dessert service with artisanal HORECA ice cream',
       },
       {
         url: DEFAULT_OG_IMAGE,
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${HORECA_TITLE} | Pink Ice Cream`,
     description: HORECA_DESCRIPTION,
-    images: ['/assets/images/hotel-buffet.webp'],
+    images: ['/assets/images/indian_hotel_buffet.jpg'],
   },
 };
 

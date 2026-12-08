@@ -193,11 +193,12 @@ export default function AboutPage() {
           <div className="split mt-4 reveal" style={{ alignItems: 'center' }}>
             <div className="split-img-wrap">
               <img
-                src="/assets/images/quality-lab.webp"
+                src="/assets/images/indian_quality_lab.jpg"
                 width={700}
                 height={525}
                 loading="lazy"
-                alt="Technician in clean gloves testing milk fat percentage in lab"
+                referrerPolicy="no-referrer"
+                alt="Indian dairy quality scientist in gloves testing milk fat percentage in NABL lab"
               />
             </div>
             <div>

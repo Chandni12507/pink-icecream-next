@@ -115,17 +115,28 @@ export default async function RetailDetailPage({ params }: RetailDetailPageProps
             <div>
               <span className="section-label">
                 {product.category} · {product.pack}
+                {product.priceLabel ? ` · ${product.priceLabel}` : ''}
               </span>
               <h1 style={{ fontSize: 'clamp(2rem, 4vw, 3.25rem)', marginBottom: '1rem' }}>
                 {product.name}
               </h1>
               <p className="mb-3">{product.desc}</p>
               <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
+                {/* Temporary cart hide: preserving older Add to Enquiry Cart link
                 <Link href={`/retail?view=${product.id}`} className="btn btn-primary">
                   Add to Enquiry Cart
                 </Link>
-                <Link href="/contact?channel=retail#rfq-form" className="btn btn-outline">
-                  Direct Consumer Order
+                */}
+                <Link
+                  href={`/contact?channel=retail&product=${encodeURIComponent(
+                    `${product.name}${product.priceLabel ? ` (${product.priceLabel})` : ''}`
+                  )}#rfq-form`}
+                  className="btn btn-primary"
+                >
+                  Enquire Now →
+                </Link>
+                <Link href="/retail" className="btn btn-outline">
+                  Browse All Cups, Sticks &amp; Cones
                 </Link>
               </div>
             </div>

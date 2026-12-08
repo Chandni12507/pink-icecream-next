@@ -7,9 +7,9 @@ import {
   DEFAULT_OG_IMAGE,
 } from '@/lib/seo';
 
-const RETAIL_TITLE = 'Retail Ice Cream — Cones, Sundaes & Tubs';
+const RETAIL_TITLE = 'Locate Us — Retail Cups, Sticks & Cones Menu';
 const RETAIL_DESCRIPTION =
-  'Shop pure dairy retail ice cream cones, sundae cups, and Black Forest packs made with 100% real milkfat. Direct consumer orders and retail stock.';
+  'Browse pure dairy cups, sticks, and waffle cones starting at ₹5, and locate Pink Ice Cream counters or send a direct retail enquiry.';
 
 const retailProducts = Object.values(PRODUCT_MODAL_DATA).filter((p) => !p.horeca);
 

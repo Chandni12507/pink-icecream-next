@@ -1,5 +1,14 @@
 'use client';
 
+import { notFound } from 'next/navigation';
+
+// Temporarily hidden Capacity & Logistics page (preserved in comments below, do not delete)
+export default function CapacityPage() {
+  notFound();
+  return null;
+}
+
+/*
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { CountUpStat } from '@/components/CountUpStat';
@@ -274,3 +283,4 @@ export default function CapacityPage() {
     </>
   );
 }
+*/

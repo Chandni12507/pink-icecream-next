@@ -1,19 +1,21 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
+import { useEffect, useRef /* , useState */ } from 'react';
 import { HorecaPdpView } from '@/components/HorecaPdpView';
 import { useEnquiry } from '@/context/EnquiryContext';
 
 export function ProductModal() {
-  const { activeProductModal, closeProductModal, addToCart, isInCart } = useEnquiry();
-  const [qty, setQty] = useState(1);
-  const [justAdded, setJustAdded] = useState(false);
+  const { activeProductModal, closeProductModal /* , addToCart, isInCart */ } = useEnquiry();
+  // Temporary cart hide: preserving qty & cart controls for later restore
+  // const [qty, setQty] = useState(1);
+  // const [justAdded, setJustAdded] = useState(false);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
 
   useEffect(() => {
     if (activeProductModal) {
-      setQty(1);
-      setJustAdded(false);
+      // setQty(1);
+      // setJustAdded(false);
       document.body.style.overflow = 'hidden';
       closeBtnRef.current?.focus();
     } else {
@@ -34,6 +36,7 @@ export function ProductModal() {
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [activeProductModal, closeProductModal]);
 
+  /* Temporary cart hide: preserving handleAdd for later restore
   const handleAdd = () => {
     if (!activeProductModal) return;
     addToCart({
@@ -49,6 +52,13 @@ export function ProductModal() {
   };
 
   const inCart = activeProductModal ? isInCart(activeProductModal.id) : false;
+  */
+
+  const contactHref = activeProductModal
+    ? `/contact?channel=${activeProductModal.horeca ? 'bulk' : 'retail'}&product=${encodeURIComponent(
+        `${activeProductModal.name}${activeProductModal.priceLabel ? ` (${activeProductModal.priceLabel})` : ''}`
+      )}#rfq-form`
+    : '/contact#rfq-form';
 
   return (
     <div
@@ -97,9 +107,36 @@ export function ProductModal() {
           </div>
 
           <div className="modal-content-side">
-            <span className="modal-category-badge section-label" id="modal-category">
-              {activeProductModal?.category ?? ''}
-            </span>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '0.6rem',
+                flexWrap: 'wrap',
+              }}
+            >
+              <span className="modal-category-badge section-label" id="modal-category">
+                {activeProductModal?.category ?? ''}
+              </span>
+              {activeProductModal?.priceLabel && (
+                <span
+                  style={{
+                    fontFamily: 'var(--font-display)',
+                    fontWeight: 800,
+                    fontSize: '0.95rem',
+                    color: 'var(--pink-bright)',
+                    background: 'var(--blush)',
+                    border: '1px solid var(--line-pink)',
+                    padding: '0.18rem 0.6rem',
+                    borderRadius: '8px',
+                    fontVariantNumeric: 'tabular-nums',
+                  }}
+                >
+                  {activeProductModal.priceLabel}
+                </span>
+              )}
+            </div>
+
             <h2 className="modal-product-name" id="modal-product-name">
               {activeProductModal?.name ?? ''}
             </h2>
@@ -107,67 +144,55 @@ export function ProductModal() {
               {activeProductModal?.desc ?? ''}
             </p>
 
-            <div className="modal-qty-row">
-              <span className="modal-qty-label">Quantity:</span>
-              <div className="qty-stepper">
-                <button
-                  type="button"
-                  suppressHydrationWarning
-                  className="qty-btn"
-                  id="qty-minus"
-                  aria-label="Decrease quantity"
-                  onClick={() => setQty((prev) => Math.max(1, prev - 1))}
-                >
-                  −
-                </button>
-                <input
-                  className="qty-input"
-                  type="number"
-                  suppressHydrationWarning
-                  id="qty-input"
-                  value={qty}
-                  min={1}
-                  max={99}
-                  aria-label="Quantity"
-                  onChange={(e) => {
-                    const parsed = parseInt(e.target.value, 10);
-                    if (!isNaN(parsed)) {
-                      setQty(Math.min(99, Math.max(1, parsed)));
-                    }
-                  }}
-                />
-                <button
-                  type="button"
-                  suppressHydrationWarning
-                  className="qty-btn"
-                  id="qty-plus"
-                  aria-label="Increase quantity"
-                  onClick={() => setQty((prev) => Math.min(99, prev + 1))}
-                >
-                  +
-                </button>
+            {activeProductModal?.highlights && activeProductModal.highlights.length > 0 && (
+              <div className="modal-highlights-grid" aria-label="Product Specifications">
+                {activeProductModal.highlights.map((highlight) => {
+                  const [label, ...rest] = highlight.split(':');
+                  const value = rest.join(':').trim();
+                  return (
+                    <div key={highlight} className="modal-highlight-item">
+                      {value ? (
+                        <>
+                          <span className="modal-highlight-key">{label}</span>
+                          <span className="modal-highlight-val">{value}</span>
+                        </>
+                      ) : (
+                        <span className="modal-highlight-val">{highlight}</span>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
-            </div>
+            )}
+
+            {activeProductModal?.servingNote && (
+              <p className="modal-serving-note">{activeProductModal.servingNote}</p>
+            )}
+
+            {/* Temporary cart hide: preserving qty stepper for later restore
+            <div className="modal-qty-row"> ... </div>
+            */}
 
             <div className="modal-actions">
+              <Link
+                href={contactHref}
+                className="btn btn-primary"
+                id="modal-add-btn"
+                onClick={closeProductModal}
+              >
+                Enquire Now →
+              </Link>
+              {/* Temporary cart hide: preserving Add to Enquiry button for later restore
               <button
                 type="button"
                 suppressHydrationWarning
                 className="btn btn-primary"
                 id="modal-add-btn"
-                style={
-                  justAdded
-                    ? { background: 'var(--blush)', color: 'var(--pink-bright)', borderColor: 'var(--pink-bright)' }
-                    : undefined
-                }
                 onClick={handleAdd}
               >
-                {justAdded
-                  ? '✓ Added to Cart!'
-                  : inCart
-                    ? '✓ Already in Enquiry Cart'
-                    : 'Add to Enquiry'}
+                {justAdded ? '✓ Added to Cart!' : inCart ? '✓ Already in Enquiry Cart' : 'Add to Enquiry'}
               </button>
+              */}
               <button
                 type="button"
                 suppressHydrationWarning

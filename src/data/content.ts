@@ -33,8 +33,8 @@ export const GALLERY_ROW_LEFT: GalleryCardItem[] = [
   },
   {
     badge: 'Quality Lab',
-    img: '/assets/images/quality-lab.webp',
-    alt: 'Gloved lab technician testing dairy sample',
+    img: '/assets/images/indian_quality_lab.jpg',
+    alt: 'Indian dairy quality scientist testing ice cream samples in NABL lab',
     caption: 'Daily NABL Microbiological Release Testing',
   },
 ];
@@ -78,14 +78,14 @@ export const GALLERY_ROW_RIGHT: GalleryCardItem[] = [
   },
   {
     badge: 'Retail Velocity',
-    img: '/assets/images/consumer-teens-popsicles.jpg',
-    alt: 'Youth enjoying colourful ice cream popsicles under blue sky',
-    caption: 'Fast-Moving Popsicles & Twisters',
+    img: '/assets/images/indian_teens_icecream.jpg',
+    alt: 'Indian teenagers happily enjoying strawberry pink and mango ice cream sticks outdoors',
+    caption: 'Fast-Moving Popsicles & Duet Bars',
   },
   {
     badge: 'Consumer Smiles',
-    img: '/assets/images/consumer-girl-cone.jpg',
-    alt: 'Happy girl holding fresh ice cream scoop in waffle cone',
+    img: '/assets/images/indian_girl_cone.jpg',
+    alt: 'Smiling young Indian girl holding fresh ice cream scoops in a waffle cone',
     caption: 'Fresh Waffle Cone Scoop Delight',
   },
 ];
@@ -129,10 +129,10 @@ export const SUPPLY_STEPS = [
 
 export const INDUSTRY_CARDS = [
   {
-    img: '/assets/images/hotel-buffet.webp',
+    img: '/assets/images/indian_hotel_buffet.jpg',
     width: 800,
     height: 600,
-    alt: 'Hotel luxury dessert buffet with commercial ice cream station',
+    alt: 'Luxury Indian hotel dessert buffet with commercial ice cream pans and Indian chef',
     title: 'Hotels, Restaurants & Cafés (HoReCa)',
     reveal: 'High-butterfat culinary bases, 5L & 10L scoop tubs, bespoke signature flavours, and 6-day delivery schedules.',
   },
@@ -145,10 +145,10 @@ export const INDUSTRY_CARDS = [
     reveal: 'Insulated dry-ice cartons, branded cups, premium matka kulfis, and emergency same-day backup dispatches.',
   },
   {
-    img: '/assets/images/retail-freezer.webp',
+    img: '/assets/images/indian_supermarket_freezer.jpg',
     width: 600,
     height: 450,
-    alt: 'Supermarket freezer aisle fully stocked with branded ice cream packs',
+    alt: 'Modern Indian supermarket freezer aisle with shoppers choosing ice cream packs',
     title: 'Distributors & Retail Chains',
     reveal: 'Barcoded tamper-evident consumer tubs, high retail margins, branded freezer placement support, and full FSSAI compliance.',
   },
@@ -161,10 +161,10 @@ export const INDUSTRY_CARDS = [
     reveal: 'Compact 2L/4L flavour rotations, waffle cone supply, and sundae toppings pairing program.',
   },
   {
-    img: '/assets/images/packing-cartons.webp',
+    img: '/assets/images/indian_packing_plant.jpg',
     width: 600,
     height: 450,
-    alt: 'Packaged cartons being inspected and loaded at factory dock',
+    alt: 'Indian dairy plant technicians inspecting and packing chilled ice cream tubs',
     title: 'Institutions & Canteens',
     reveal: 'Single-portion hygienic cups, contract volume SLAs, monthly credit terms, and quarterly audit reports.',
   },

@@ -1,6 +1,7 @@
 'use client';
 
-import Link from 'next/link';
+// Temporarily hidden Capacity & Logistics link
+// import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { CONFIG } from '@/data/config';
@@ -267,11 +268,13 @@ export function VolumeCalculator({
                 ? 'Prefill RFQ with These Specs'
                 : 'Send this specification to RFQ'}
             </button>
+            {/* Temporarily hidden Capacity & Logistics link (preserved for later)
             {variant === 'home' && (
               <Link href="/capacity" className="btn btn-outline">
                 Explore Full Logistics Capabilities
               </Link>
             )}
+            */}
           </div>
         </div>
       </div>

@@ -1,9 +1,10 @@
 'use client';
 
-import { ArrowLeft, ArrowUpRight, Check, Minus, Plus, X } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, /* Check, Minus, Plus, */ X } from 'lucide-react';
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
-import { useEnquiry } from '@/context/EnquiryContext';
+import { useMemo } from 'react';
+// Temporary cart hide: preserving EnquiryContext import for later use
+// import { useEnquiry } from '@/context/EnquiryContext';
 import { PRODUCT_MODAL_DATA } from '@/data/products';
 import { getFlavourAccent } from '@/lib/flavourColors';
 import type { HorecaPackOption, ProductModalData } from '@/types';
@@ -24,26 +25,19 @@ const DEFAULT_PACK_OPTIONS = (pack: string): HorecaPackOption[] => [
 ];
 
 export function HorecaPdpView({ product, variant = 'page', onClose }: HorecaPdpViewProps) {
-  const { addToCart, isInCart } = useEnquiry();
+  // Temporary cart hide: preserving older cart state for later restore
+  // const { addToCart, isInCart } = useEnquiry();
   const specs = product.horecaSpecs;
   const packOptions = specs?.packOptions?.length
     ? specs.packOptions
     : DEFAULT_PACK_OPTIONS(product.pack);
 
-  const [selectedPackIdx, setSelectedPackIdx] = useState(0);
-  const [qty, setQty] = useState(1);
-  const [justAdded, setJustAdded] = useState(false);
-
-  useEffect(() => {
-    setSelectedPackIdx(0);
-    setQty(1);
-    setJustAdded(false);
-  }, [product.id]);
-
-  const activePack = packOptions[selectedPackIdx] ?? packOptions[0];
+  const activePack = packOptions[0];
+  /*
   const cartItemId =
     selectedPackIdx === 0 ? product.id : `${product.id}-${activePack.slug}`;
   const alreadyInCart = isInCart(cartItemId);
+  */
 
   const relatedHoreca = useMemo(() => {
     if (variant !== 'page') return [];
@@ -57,6 +51,7 @@ export function HorecaPdpView({ product, variant = 'page', onClose }: HorecaPdpV
     return pool.slice(0, 3);
   }, [product.id, specs?.tierLabel, variant]);
 
+  /*
   const handleAdd = () => {
     addToCart({
       id: cartItemId,
@@ -69,6 +64,11 @@ export function HorecaPdpView({ product, variant = 'page', onClose }: HorecaPdpV
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 1600);
   };
+  */
+
+  const contactHref = `/contact?channel=bulk&product=${encodeURIComponent(
+    `${product.name}${product.priceLabel ? ` (${product.priceLabel})` : ''}`
+  )}#rfq-form`;
 
   const mainGrid = (
     <div className={`hpdp-grid${variant === 'modal' ? ' hpdp-grid-modal' : ''}`}>
@@ -138,6 +138,31 @@ export function HorecaPdpView({ product, variant = 'page', onClose }: HorecaPdpV
               {product.name}
             </h2>
           )}
+          {product.priceLabel && (
+            <div
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.45rem',
+                marginTop: '0.4rem',
+                marginBottom: '0.35rem',
+                padding: '0.28rem 0.75rem',
+                borderRadius: '8px',
+                background: 'var(--blush)',
+                border: '1px solid var(--line-pink)',
+                fontFamily: 'var(--font-display)',
+                fontWeight: 800,
+                fontSize: '0.95rem',
+                color: 'var(--pink-bright)',
+                fontVariantNumeric: 'tabular-nums',
+              }}
+            >
+              <span>{product.priceLabel}</span>
+              <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--text-body)' }}>
+                (Bulk HORECA · 1/2 Ltr Starting)
+              </span>
+            </div>
+          )}
           <p className="hpdp-desc" id={variant === 'modal' ? 'modal-desc' : undefined}>
             {product.desc}
           </p>
@@ -145,29 +170,16 @@ export function HorecaPdpView({ product, variant = 'page', onClose }: HorecaPdpV
 
         <div className="hpdp-section">
           <div className="hpdp-section-head">
-            <span className="hpdp-label">Commercial Pack Format</span>
-            <span className="hpdp-yield-readout hpdp-tabular">{activePack.yieldLabel}</span>
+            <span className="hpdp-label">Commercial Supply Format</span>
+            <span className="hpdp-yield-readout hpdp-tabular">Bulk Only</span>
           </div>
-          <div className="hpdp-pack-grid" role="radiogroup" aria-label="Pack Format">
-            {packOptions.map((option, idx) => {
-              const selected = idx === selectedPackIdx;
-              return (
-                <button
-                  key={option.slug}
-                  type="button"
-                  suppressHydrationWarning
-                  role="radio"
-                  aria-checked={selected}
-                  className={`hpdp-pack-btn${selected ? ' selected' : ''}`}
-                  onClick={() => setSelectedPackIdx(idx)}
-                >
-                  <span className="hpdp-pack-name">{option.label}</span>
-                  <span className="hpdp-pack-sub hpdp-tabular">
-                    {option.yieldLabel} · {option.caseNote}
-                  </span>
-                </button>
-              );
-            })}
+          <div className="hpdp-pack-grid">
+            <div className="hpdp-pack-btn selected">
+              <span className="hpdp-pack-name">{activePack.label}</span>
+              <span className="hpdp-pack-sub hpdp-tabular">
+                {activePack.yieldLabel} · {activePack.caseNote}
+              </span>
+            </div>
           </div>
         </div>
 
@@ -193,69 +205,20 @@ export function HorecaPdpView({ product, variant = 'page', onClose }: HorecaPdpV
         )}
 
         <div className="hpdp-purchase-bar">
-          <div className="hpdp-qty-control">
-            <span className="hpdp-label" style={{ marginBottom: 0 }}>
-              Units
-            </span>
-            <div className="hpdp-stepper">
-              <button
-                type="button"
-                suppressHydrationWarning
-                className="hpdp-step-btn"
-                aria-label="Decrease quantity"
-                onClick={() => setQty((prev) => Math.max(1, prev - 1))}
-              >
-                <Minus size={15} aria-hidden="true" />
-              </button>
-              <input
-                type="number"
-                suppressHydrationWarning
-                className="hpdp-qty-input hpdp-tabular"
-                aria-label="Quantity"
-                min={1}
-                max={99}
-                value={qty}
-                onChange={(e) => {
-                  const parsed = parseInt(e.target.value, 10);
-                  if (!isNaN(parsed)) {
-                    setQty(Math.min(99, Math.max(1, parsed)));
-                  }
-                }}
-              />
-              <button
-                type="button"
-                suppressHydrationWarning
-                className="hpdp-step-btn"
-                aria-label="Increase quantity"
-                onClick={() => setQty((prev) => Math.min(99, prev + 1))}
-              >
-                <Plus size={15} aria-hidden="true" />
-              </button>
-            </div>
-          </div>
+          {/* Temporary cart hide: preserving unit qty & cart controls for later restore
+          <div className="hpdp-qty-control"> ... </div>
+          */}
 
           <div className="hpdp-cta-row">
-            <button
-              type="button"
-              suppressHydrationWarning
-              className={`hpdp-cta-primary${justAdded ? ' added' : ''}`}
+            <Link
+              href={contactHref}
+              className="hpdp-cta-primary"
               id={variant === 'modal' ? 'modal-add-btn' : undefined}
-              onClick={handleAdd}
+              onClick={variant === 'modal' ? onClose : undefined}
             >
-              {justAdded ? (
-                <>
-                  <Check size={16} aria-hidden="true" />
-                  <span>Added to Enquiry Cart</span>
-                </>
-              ) : alreadyInCart ? (
-                <>
-                  <Check size={16} aria-hidden="true" />
-                  <span>Add More to Enquiry</span>
-                </>
-              ) : (
-                <span>Add to Enquiry Cart</span>
-              )}
-            </button>
+              <span>Enquire Now</span>
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </Link>
 
             {variant === 'modal' ? (
               <Link
@@ -263,17 +226,12 @@ export function HorecaPdpView({ product, variant = 'page', onClose }: HorecaPdpV
                 className="hpdp-cta-secondary"
                 onClick={onClose}
               >
-                <span>Full Spec Sheet</span>
-                <ArrowUpRight size={15} aria-hidden="true" />
-              </Link>
-            ) : alreadyInCart || justAdded ? (
-              <Link href="/cart" className="hpdp-cta-secondary">
-                <span>View Enquiry Cart</span>
+                <span>Full Details</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             ) : (
-              <Link href="/contact?channel=bulk#rfq-form" className="hpdp-cta-secondary">
-                <span>Request Tasting Sample</span>
+              <Link href={contactHref} className="hpdp-cta-secondary">
+                <span>Request Business Quote</span>
                 <ArrowUpRight size={15} aria-hidden="true" />
               </Link>
             )}
@@ -284,7 +242,7 @@ export function HorecaPdpView({ product, variant = 'page', onClose }: HorecaPdpV
           <div className="hpdp-pairings">
             <span className="hpdp-label">Culinary Applications &amp; Service Pairings</span>
             <ul className="hpdp-pairing-list">
-              {specs.pairings.map((pairing) => (
+              {(variant === 'modal' ? specs.pairings.slice(0, 2) : specs.pairings).map((pairing) => (
                 <li key={pairing}>{pairing}</li>
               ))}
             </ul>
@@ -318,12 +276,12 @@ export function HorecaPdpView({ product, variant = 'page', onClose }: HorecaPdpV
         <nav className="hpdp-breadcrumb" aria-label="Breadcrumb">
           <Link href="/horeca" className="hpdp-back-link">
             <ArrowLeft size={15} aria-hidden="true" />
-            <span>Back to HORECA Collection</span>
+            <span>Back to For Business</span>
           </Link>
           <div className="hpdp-crumb-trail" aria-hidden="true">
             <span>Home</span>
             <span>/</span>
-            <span>HORECA</span>
+            <span>For Business</span>
             <span>/</span>
             <span className="hpdp-crumb-current">{product.name}</span>
           </div>

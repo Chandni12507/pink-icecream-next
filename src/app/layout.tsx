@@ -4,7 +4,8 @@ import { Footer } from '@/components/Footer';
 import { Header } from '@/components/Header';
 import { JsonLd } from '@/components/JsonLd';
 import { ProductModal } from '@/components/ProductModal';
-import { QuoteDrawer } from '@/components/QuoteDrawer';
+// Temporary cart hide: preserving QuoteDrawer import for later restore
+// import { QuoteDrawer } from '@/components/QuoteDrawer';
 import { ReviewModeHandler } from '@/components/ReviewModeHandler';
 import { ScrollRevealObserver } from '@/components/ScrollRevealObserver';
 import { WhatsAppDesk } from '@/components/WhatsAppDesk';
@@ -112,7 +113,9 @@ export default function RootLayout({
           <main id="main-content">{children}</main>
           <Footer />
           <WhatsAppDesk />
+          {/* Temporary cart hide: preserving QuoteDrawer for later restore
           <QuoteDrawer />
+          */}
           <ProductModal />
         </EnquiryProvider>
       </body>

@@ -35,19 +35,21 @@ export function Footer() {
                 <Link href="/">Home</Link>
               </li>
               <li>
-                <Link href="/retail">Retail Range</Link>
+                <Link href="/retail">Locate Us</Link>
               </li>
               <li>
-                <Link href="/horeca">HORECA &amp; Bulk</Link>
+                <Link href="/horeca">For Business</Link>
               </li>
+              {/* Temporarily hidden Capacity & Logistics link
               <li>
                 <Link href="/capacity">Capacity &amp; Fleet</Link>
               </li>
+              */}
               <li>
                 <Link href="/about">About &amp; Certifications</Link>
               </li>
               <li>
-                <Link href="/contact">RFQ &amp; Contact</Link>
+                <Link href="/contact">Enquiry &amp; Contact</Link>
               </li>
             </ul>
           </div>
@@ -56,19 +58,21 @@ export function Footer() {
             <h4>Commercial</h4>
             <ul>
               <li>
-                <Link href="/horeca#horeca-collection">Bulk Catering 5L &amp; 10L</Link>
+                <Link href="/horeca#horeca-collection">Party Packs &amp; Menu</Link>
               </li>
               <li>
-                <Link href="/horeca#volume-calculator">HORECA Volume Calculator</Link>
+                <Link href="/horeca#volume-calculator">Business Volume Calculator</Link>
               </li>
+              {/* Temporarily hidden Capacity & Logistics anchor
               <li>
                 <Link href="/capacity#coverage">Distribution Hubs</Link>
               </li>
+              */}
               <li>
                 <Link href="/about#quality">Quality &amp; Lab Standards</Link>
               </li>
               <li>
-                <Link href="/contact?channel=bulk#rfq-form">Request Tasting Kit</Link>
+                <Link href="/contact?channel=bulk#rfq-form">Request Business Quote</Link>
               </li>
             </ul>
           </div>
@@ -86,8 +90,7 @@ export function Footer() {
               <span className="review-tag">[sample]</span>
             </p>
             <p style={{ fontSize: '0.85rem', marginBottom: '0.3rem' }}>
-              Email: <span data-config-email>{CONFIG.email}</span>{' '}
-              <span className="review-tag">[sample]</span>
+              Email: <a href={`mailto:${CONFIG.email}`} data-config-email>{CONFIG.email}</a>
             </p>
             <p style={{ fontSize: '0.85rem' }} data-config-hours>
               {CONFIG.hours}

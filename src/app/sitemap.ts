@@ -24,12 +24,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.9,
     },
+    /* Temporarily hidden Capacity & Logistics route
     {
       url: absoluteUrl('/capacity'),
       lastModified,
       changeFrequency: 'monthly',
       priority: 0.85,
     },
+    */
     {
       url: absoluteUrl('/about'),
       lastModified,
