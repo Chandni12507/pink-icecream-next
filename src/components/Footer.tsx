@@ -83,7 +83,7 @@ export function Footer() {
               style={{ fontSize: '0.88rem', lineHeight: 1.5, marginBottom: '0.5rem' }}
               data-config-address
             >
-              {CONFIG.address} <span className="review-tag">[sample – client to confirm]</span>
+              {CONFIG.address}
             </p>
             <p style={{ fontSize: '0.85rem', marginBottom: '0.3rem' }}>
               Phone:{' '}
@@ -91,8 +91,11 @@ export function Footer() {
                 {CONFIG.phone}
               </a>
             </p>
-            <p style={{ fontSize: '0.85rem', marginBottom: '0.3rem' }}>
-              Email: <a href={`mailto:${CONFIG.email}`} data-config-email>{CONFIG.email}</a>
+            <p className="footer-email-line">
+              <span>Email:</span>{' '}
+              <a href={`mailto:${CONFIG.email}`} data-config-email>
+                {CONFIG.email}
+              </a>
             </p>
             <p style={{ fontSize: '0.85rem' }} data-config-hours>
               {CONFIG.hours}

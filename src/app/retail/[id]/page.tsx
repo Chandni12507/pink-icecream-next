@@ -31,11 +31,12 @@ export async function generateMetadata({
     };
   }
   const shortTitle =
-    `${product.name} — Retail Ice Cream`.length <= 44
+    `${product.name} — Retail Ice Cream`.length <= 42
       ? `${product.name} — Retail Ice Cream`
       : product.name;
+  const priceText = product.priceLabel ? ` (${product.priceLabel})` : '';
   const metaDesc = formatSeoDescription(
-    `${product.name} (${product.pack}) by Pink Ice Cream. ${product.desc}`,
+    `${product.name}${priceText} · ${product.pack} by Pink Ice Cream (Baba Food Products). ${product.desc}`,
     158
   );
 
@@ -45,9 +46,10 @@ export async function generateMetadata({
     keywords: [
       product.name,
       `${product.name} ice cream`,
+      product.category,
       product.pack,
       'pure dairy retail ice cream',
-      'Pink Ice Cream',
+      'Pink Ice Cream Hyderabad',
     ],
     alternates: {
       canonical: `/retail/${id}`,
@@ -87,7 +89,7 @@ export default async function RetailDetailPage({ params }: RetailDetailPageProps
     buildProductSchema(product),
     buildBreadcrumbSchema([
       { name: 'Home', path: '/' },
-      { name: 'Retail', path: '/retail' },
+      { name: 'Locate Us', path: '/retail' },
       { name: product.name, path: `/retail/${product.id}` },
     ]),
   ];

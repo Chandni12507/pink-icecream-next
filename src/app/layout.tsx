@@ -20,7 +20,7 @@ import './globals.css';
 
 const ROOT_TITLE = 'Pink Ice Cream — Pure Dairy & Bulk Ice Cream Supplier';
 const ROOT_DESCRIPTION =
-  'Pure dairy retail ice cream and 600,000L/month bulk HORECA supply with -18°C cold-chain fleet delivery across India. Order retail packs or request a quote.';
+  'Pure dairy retail cups, sticks & cones plus HORECA party packs from Baba Food Products, Hyderabad with -18°C cold-chain supply across India.';
 
 export const viewport: Viewport = {
   themeColor: '#E83F78',
@@ -36,19 +36,22 @@ export const metadata: Metadata = {
   },
   description: ROOT_DESCRIPTION,
   applicationName: 'Pink Ice Cream',
+  category: 'Food & Beverage',
   keywords: [
     'Pink Ice Cream',
-    'bulk ice cream supplier India',
-    'HORECA ice cream 5L 10L tubs',
-    'pure dairy ice cream manufacturer',
+    'Baba Food Products',
+    'Baba Food Products Hyderabad',
+    'ice cream manufacturer Hyderabad Telangana',
+    'pure dairy ice cream supplier India',
+    'HORECA ice cream party packs',
+    'bulk ice cream supplier Hyderabad',
     'cold chain ice cream delivery',
-    'retail ice cream cones and cups',
+    'retail ice cream cups sticks cones',
     'commercial ice cream distributor',
-    'catering ice cream supplier',
   ],
-  authors: [{ name: 'Pink Ice Cream' }],
-  creator: 'Pink Ice Cream',
-  publisher: 'Pink Ice Cream',
+  authors: [{ name: 'Baba Food Products — Pink Ice Cream' }],
+  creator: 'Baba Food Products',
+  publisher: 'Baba Food Products',
   alternates: {
     canonical: '/',
   },

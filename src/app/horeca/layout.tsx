@@ -7,9 +7,9 @@ import {
   DEFAULT_OG_IMAGE,
 } from '@/lib/seo';
 
-const HORECA_TITLE = 'For Business — Party Packs & HORECA Bulk Supply';
+const HORECA_TITLE = 'Party Packs & HORECA Bulk Supply';
 const HORECA_DESCRIPTION =
-  'Browse 22 pure dairy Party Pack ice cream flavours starting from ₹60 (1/2 ltr) for hotels, caterers, and events—plus our interactive bulk volume calculator.';
+  'Browse 22 pure dairy Party Pack ice cream flavours from ₹60 (1/2 ltr) for hotels, catering & events, plus a bulk volume calculator.';
 
 const horecaProducts = Object.values(PRODUCT_MODAL_DATA).filter((p) => p.horeca);
 
@@ -19,6 +19,13 @@ export const metadata: Metadata = {
     template: '%s | Pink Ice Cream',
   },
   description: HORECA_DESCRIPTION,
+  keywords: [
+    'HORECA ice cream supplier Hyderabad',
+    'party pack ice cream 1/2 ltr price',
+    'bulk catering ice cream Telangana',
+    'wedding event ice cream packs',
+    'Baba Food Products HORECA',
+  ],
   alternates: {
     canonical: '/horeca',
   },
@@ -60,7 +67,7 @@ export default function HorecaLayout({
           {
             '@context': 'https://schema.org',
             '@type': 'CollectionPage',
-            name: 'Pink Ice Cream HORECA & Bulk Collection',
+            name: 'Pink Ice Cream Party Packs & HORECA Bulk Collection',
             url: absoluteUrl('/horeca'),
             description: HORECA_DESCRIPTION,
             mainEntity: {
@@ -74,9 +81,24 @@ export default function HorecaLayout({
               })),
             },
           },
+          {
+            '@context': 'https://schema.org',
+            '@type': 'WebApplication',
+            name: 'Pink Ice Cream Bulk Volume & Logistics Calculator',
+            url: absoluteUrl('/horeca#volume-calculator'),
+            applicationCategory: 'BusinessApplication',
+            operatingSystem: 'All',
+            description:
+              'Calculate monthly bulk ice cream consignment volumes, reefer truck requirements, and delivery lead times.',
+            offers: {
+              '@type': 'Offer',
+              price: '0',
+              priceCurrency: 'INR',
+            },
+          },
           buildBreadcrumbSchema([
             { name: 'Home', path: '/' },
-            { name: 'HORECA', path: '/horeca' },
+            { name: 'For Business', path: '/horeca' },
           ]),
         ]}
       />

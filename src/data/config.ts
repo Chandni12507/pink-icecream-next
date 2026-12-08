@@ -7,7 +7,7 @@ export const CONFIG: SiteConfig = {
   tagline: 'Bulk ice cream, delivered cold.',
   phone: '+91 8790892880',
   email: 'Babafoodproducts2880@gmail.com',
-  address: 'Plot 42, Food Park Phase II, Industrial Area, Gujarat 390001, India',
+  address: '3-4-143/2, Annapurna Colony, Mallapur, Nacharam, Uppal, Hyderabad-500076, Medchal Dist., Telangana',
   whatsappNumber: '918790892880',
   hours: 'Mon – Sat: 08:00 – 20:00 IST',
   capacity: {

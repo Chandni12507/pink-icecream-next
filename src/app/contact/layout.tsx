@@ -6,13 +6,19 @@ import {
   DEFAULT_OG_IMAGE,
 } from '@/lib/seo';
 
-const CONTACT_TITLE = 'Retail Order & Bulk Quote Enquiry';
+const CONTACT_TITLE = 'Contact & Retail / Bulk Quote Enquiry';
 const CONTACT_DESCRIPTION =
-  'Place a direct consumer retail ice cream order or request tiered commercial pricing and sample kits for bulk HORECA supply. Fast 1-day response.';
+  'Order retail ice cream packs or request bulk HORECA pricing from Baba Food Products, Hyderabad. Fast 1-day response across India.';
 
 export const metadata: Metadata = {
   title: CONTACT_TITLE,
   description: CONTACT_DESCRIPTION,
+  keywords: [
+    'contact Pink Ice Cream',
+    'Baba Food Products Hyderabad contact',
+    'bulk ice cream enquiry India',
+    'HORECA ice cream quote',
+  ],
   alternates: {
     canonical: '/contact',
   },

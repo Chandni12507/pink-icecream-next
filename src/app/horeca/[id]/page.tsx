@@ -32,11 +32,12 @@ export async function generateMetadata({
   }
 
   const shortTitle =
-    `${product.name} — HORECA Bulk Tub`.length <= 44
-      ? `${product.name} — HORECA Bulk Tub`
+    `${product.name} — Party Pack`.length <= 42
+      ? `${product.name} — Party Pack`
       : product.name;
+  const priceText = product.priceLabel ? ` (${product.priceLabel})` : '';
   const metaDesc = formatSeoDescription(
-    `${product.name} (${product.pack}) by Pink Ice Cream. ${product.desc}`,
+    `${product.name} Party Pack${priceText} by Pink Ice Cream (Baba Food Products). ${product.desc}`,
     158
   );
 
@@ -45,10 +46,10 @@ export async function generateMetadata({
     description: metaDesc,
     keywords: [
       product.name,
-      `${product.name} ice cream`,
+      `${product.name} party pack`,
       product.category,
       product.pack,
-      'HORECA bulk ice cream tub',
+      'HORECA bulk ice cream Hyderabad',
       'Pink Ice Cream',
     ],
     alternates: {
@@ -89,7 +90,7 @@ export default async function HorecaDetailPage({ params }: HorecaDetailPageProps
     buildProductSchema(product),
     buildBreadcrumbSchema([
       { name: 'Home', path: '/' },
-      { name: 'HORECA', path: '/horeca' },
+      { name: 'For Business', path: '/horeca' },
       { name: product.name, path: `/horeca/${product.id}` },
     ]),
   ];

@@ -3,6 +3,7 @@ import type { ProductModalData } from '@/types';
 
 const rawSiteUrl =
   process.env.APP_URL ||
+  process.env.NEXT_PUBLIC_APP_URL ||
   process.env.NEXT_PUBLIC_SITE_URL ||
   'https://pinkicecream.in';
 
@@ -23,36 +24,78 @@ export function formatSeoDescription(text: string, maxLength = 158): string {
   return `${(lastSpace > 90 ? sliced.slice(0, lastSpace) : sliced).trimEnd()}…`;
 }
 
+function extractInrPrice(priceLabel?: string): string | undefined {
+  if (!priceLabel) return undefined;
+  const match = priceLabel.match(/₹\s*([0-9]+(?:\.[0-9]+)?)/);
+  return match?.[1];
+}
+
 export function buildOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
-    '@type': ['Organization', 'WholesaleStore'],
+    '@type': ['Organization', 'WholesaleStore', 'FoodEstablishment'],
     '@id': `${SITE_URL}/#organization`,
     name: BRAND_NAME,
+    legalName: 'Baba Food Products',
     url: SITE_URL,
     logo: absoluteUrl('/assets/images/pink-logo.png'),
     image: absoluteUrl(DEFAULT_OG_IMAGE),
     description:
-      'Commercial dairy ice cream manufacturer and refrigerated cold-chain supplier offering retail scoops, 1L home tubs, and 5L/10L HORECA catering packs across India.',
+      'Pure dairy ice cream manufacturer (Baba Food Products, Hyderabad) supplying retail cups, sticks & cones plus 1/2 ltr HORECA party packs with -18°C cold-chain logistics across India.',
     email: CONFIG.email,
+    telephone: CONFIG.phone,
+    taxID: '36AATFB9097P1Z7',
+    brand: {
+      '@type': 'Brand',
+      name: BRAND_NAME,
+    },
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Plot 42, Food Park Phase II, Industrial Area',
-      addressRegion: 'Gujarat',
-      postalCode: '390001',
+      streetAddress: '3-4-143/2, Annapurna Colony, Mallapur, Nacharam, Uppal',
+      addressLocality: 'Hyderabad, Medchal Dist.',
+      addressRegion: 'Telangana',
+      postalCode: '500076',
       addressCountry: 'IN',
     },
-    areaServed: {
-      '@type': 'Country',
-      name: 'India',
-    },
+    areaServed: [
+      {
+        '@type': 'Country',
+        name: 'India',
+      },
+      {
+        '@type': 'City',
+        name: 'Hyderabad',
+      },
+      {
+        '@type': 'State',
+        name: 'Telangana',
+      },
+    ],
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        telephone: CONFIG.phone,
+        email: CONFIG.email,
+        areaServed: 'IN',
+        availableLanguage: ['English', 'Hindi', 'Telugu'],
+      },
+    ],
     openingHours: 'Mo-Sa 08:00-20:00',
+    openingHoursSpecification: [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+        opens: '08:00',
+        closes: '20:00',
+      },
+    ],
     knowsAbout: [
-      'Commercial Ice Cream Manufacturing',
-      'HORECA Bulk Dairy Supply',
+      'Pure Dairy Ice Cream Manufacturing',
+      'HORECA Party Packs & Bulk Supply',
       'Cold Chain Reefer Logistics',
-      'ISO 22000 Food Safety',
-      'Retail Ice Cream Cones and Tubs',
+      'ISO 22000 & HACCP Food Safety',
+      'Retail Ice Cream Cups, Sticks & Cones',
     ],
   };
 }
@@ -63,9 +106,10 @@ export function buildWebsiteSchema() {
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
     name: BRAND_NAME,
+    alternateName: 'Baba Food Products — Pink Ice Cream',
     url: SITE_URL,
     description:
-      'Pure dairy retail ice cream and 600,000L/month commercial HORECA bulk ice cream supply with -18°C cold-chain logistics across India.',
+      'Pure dairy retail cups, sticks & cones and HORECA party packs from Baba Food Products, Hyderabad with -18°C cold-chain supply across India.',
     inLanguage: 'en-IN',
     publisher: {
       '@id': `${SITE_URL}/#organization`,
@@ -102,12 +146,15 @@ export function buildFaqSchema(faqs: Array<{ q: string; a: string }>) {
 }
 
 export function buildProductSchema(product: ProductModalData) {
+  const productUrl = absoluteUrl(product.horeca ? `/horeca/${product.id}` : `/retail/${product.id}`);
+  const numericPrice = extractInrPrice(product.priceLabel);
+
   const additionalProperty: Array<{ '@type': 'PropertyValue'; name: string; value: string }> = [
     { '@type': 'PropertyValue', name: 'Pack Format', value: product.pack },
     {
       '@type': 'PropertyValue',
       name: 'Supply Channel',
-      value: product.horeca ? 'Bulk / HORECA Foodservice' : 'Retail Direct Consumer',
+      value: product.horeca ? 'For Business — Party Packs & Bulk HORECA' : 'Retail Direct Consumer',
     },
   ];
 
@@ -128,7 +175,7 @@ export function buildProductSchema(product: ProductModalData) {
     category: product.category,
     description: product.desc,
     image: [absoluteUrl(product.img)],
-    url: absoluteUrl(product.horeca ? `/horeca/${product.id}` : `/retail/${product.id}`),
+    url: productUrl,
     brand: {
       '@type': 'Brand',
       name: BRAND_NAME,
@@ -136,6 +183,21 @@ export function buildProductSchema(product: ProductModalData) {
     manufacturer: {
       '@id': `${SITE_URL}/#organization`,
     },
+    ...(numericPrice
+      ? {
+          offers: {
+            '@type': 'Offer',
+            url: productUrl,
+            priceCurrency: 'INR',
+            price: numericPrice,
+            availability: 'https://schema.org/InStock',
+            itemCondition: 'https://schema.org/NewCondition',
+            seller: {
+              '@id': `${SITE_URL}/#organization`,
+            },
+          },
+        }
+      : {}),
     additionalProperty,
   };
 }
@@ -147,7 +209,7 @@ export function buildCatalogItemListSchema(products: ProductModalData[]) {
     name: 'Pink Ice Cream Retail & HORECA Catalog',
     url: absoluteUrl('/horeca'),
     description:
-      'Browse pure dairy retail cones, cups, and family tubs alongside 5L & 10L bulk HORECA ice cream flavours.',
+      'Browse pure dairy retail cups, sticks, and cones alongside 1/2 ltr HORECA party packs from Baba Food Products.',
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: products.length,

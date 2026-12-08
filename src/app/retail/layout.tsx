@@ -7,9 +7,9 @@ import {
   DEFAULT_OG_IMAGE,
 } from '@/lib/seo';
 
-const RETAIL_TITLE = 'Locate Us — Retail Cups, Sticks & Cones Menu';
+const RETAIL_TITLE = 'Retail Cups, Sticks & Cones Menu';
 const RETAIL_DESCRIPTION =
-  'Browse pure dairy cups, sticks, and waffle cones starting at ₹5, and locate Pink Ice Cream counters or send a direct retail enquiry.';
+  'Browse 17 pure dairy cups, sticks & waffle cones starting at ₹5. Locate Pink Ice Cream counters or place a retail order across India.';
 
 const retailProducts = Object.values(PRODUCT_MODAL_DATA).filter((p) => !p.horeca);
 
@@ -19,6 +19,13 @@ export const metadata: Metadata = {
     template: '%s | Pink Ice Cream',
   },
   description: RETAIL_DESCRIPTION,
+  keywords: [
+    'Pink Ice Cream retail menu',
+    'pure dairy cups sticks cones',
+    'ice cream price Hyderabad',
+    'strawberry cup butterscotch cone',
+    'Baba Food Products ice cream',
+  ],
   alternates: {
     canonical: '/retail',
   },
@@ -70,7 +77,7 @@ export default function RetailLayout({
           },
           buildBreadcrumbSchema([
             { name: 'Home', path: '/' },
-            { name: 'Retail', path: '/retail' },
+            { name: 'Locate Us', path: '/retail' },
           ]),
         ]}
       />

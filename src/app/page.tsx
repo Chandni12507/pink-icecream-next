@@ -10,13 +10,20 @@ import {
 
 const HOME_TITLE = 'Pink Ice Cream — Pure Dairy & Bulk Ice Cream Supplier';
 const HOME_DESCRIPTION =
-  'Pure dairy retail ice cream and 600,000L/month bulk HORECA supply with -18°C cold-chain fleet delivery across India. Order retail packs or request a quote.';
+  'Pure dairy retail cups, sticks & cones plus HORECA party packs from Baba Food Products, Hyderabad with -18°C cold-chain supply across India.';
 
 export const metadata: Metadata = {
   title: {
     absolute: HOME_TITLE,
   },
   description: HOME_DESCRIPTION,
+  keywords: [
+    'Pink Ice Cream',
+    'Baba Food Products Hyderabad',
+    'pure dairy ice cream India',
+    'bulk HORECA party packs',
+    'cups sticks waffle cones',
+  ],
   alternates: {
     canonical: '/',
   },

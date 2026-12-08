@@ -1174,7 +1174,7 @@ function ContactContent() {
                   <div>
                     <div className="info-label">Central Plant &amp; Cold Storage</div>
                     <div className="info-val" data-config-address>
-                      {CONFIG.address} <span className="review-tag">[sample]</span>
+                      {CONFIG.address}
                     </div>
                   </div>
                 </div>

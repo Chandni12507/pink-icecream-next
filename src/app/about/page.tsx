@@ -11,11 +11,17 @@ import {
 
 const ABOUT_TITLE = 'About & ISO 22000 Food Safety Standards';
 const ABOUT_DESCRIPTION =
-  'Learn how Pink Ice Cream produces 100% pure dairy ice cream under ISO 22000, FSSAI, and HACCP food safety protocols with automated continuous lines.';
+  'Learn how Pink Ice Cream (Baba Food Products, Hyderabad) makes 100% pure dairy ice cream under ISO 22000, FSSAI & HACCP standards.';
 
 export const metadata: Metadata = {
   title: ABOUT_TITLE,
   description: ABOUT_DESCRIPTION,
+  keywords: [
+    'Baba Food Products Hyderabad',
+    'Pink Ice Cream factory standards',
+    'ISO 22000 FSSAI HACCP ice cream',
+    '100% pure dairy ice cream manufacturer',
+  ],
   alternates: {
     canonical: '/about',
   },
