@@ -86,8 +86,10 @@ export function Footer() {
               {CONFIG.address} <span className="review-tag">[sample – client to confirm]</span>
             </p>
             <p style={{ fontSize: '0.85rem', marginBottom: '0.3rem' }}>
-              Phone: <span data-config-phone>{CONFIG.phone}</span>{' '}
-              <span className="review-tag">[sample]</span>
+              Phone:{' '}
+              <a href={`tel:${CONFIG.phone.replace(/\s+/g, '')}`} data-config-phone>
+                {CONFIG.phone}
+              </a>
             </p>
             <p style={{ fontSize: '0.85rem', marginBottom: '0.3rem' }}>
               Email: <a href={`mailto:${CONFIG.email}`} data-config-email>{CONFIG.email}</a>

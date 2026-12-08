@@ -36,7 +36,7 @@ export interface StoredEnquiryRecord {
   payload: ValidatedEnquiryPayload;
 }
 
-const DEFAULT_RECIPIENT = 'chandni.up049@gmail.com';
+const DEFAULT_RECIPIENT = 'Babafoodproducts2880@gmail.com';
 const DATA_DIR = path.resolve(process.cwd(), 'data');
 const LEDGER_FILE = path.resolve(DATA_DIR, 'enquiries.jsonl');
 

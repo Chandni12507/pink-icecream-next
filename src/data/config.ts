@@ -5,10 +5,10 @@ export const BRAND_NAME = 'Pink Ice Cream';
 export const CONFIG: SiteConfig = {
   brandName: BRAND_NAME,
   tagline: 'Bulk ice cream, delivered cold.',
-  phone: '+91 XXXXX XXXXX',
-  email: 'chandni.up049@gmail.com',
+  phone: '+91 8790892880',
+  email: 'Babafoodproducts2880@gmail.com',
   address: 'Plot 42, Food Park Phase II, Industrial Area, Gujarat 390001, India',
-  whatsappNumber: '',
+  whatsappNumber: '918790892880',
   hours: 'Mon – Sat: 08:00 – 20:00 IST',
   capacity: {
     monthlyLitres: 600000,

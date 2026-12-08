@@ -209,17 +209,7 @@ function RetailContent() {
             })}
           </div>
 
-          <div
-            className="text-center"
-            style={{
-              marginTop: '3rem',
-              padding: '2rem',
-              background: 'var(--white)',
-              border: '1.5px solid var(--line-pink)',
-              borderRadius: 'var(--radius-lg)',
-              boxShadow: 'var(--shadow-hard)',
-            }}
-          >
+          <div className="text-center retail-bottom-cta">
             <h3 style={{ marginBottom: '.5rem' }}>Looking for our ice cream counters or retail orders?</h3>
             <p
               style={{

@@ -172,7 +172,7 @@ export default function AboutPage() {
             <h2 id="safety-heading" className="text-white">
               Our 6-Stage Food Safety Protocol
             </h2>
-            <p style={{ marginInline: 'auto', opacity: 0.8 }}>
+            <p style={{ marginInline: 'auto', color: 'rgba(255, 255, 255, 0.92)' }}>
               Compliant with ISO 22000:2018 and FSSAI manufacturing regulations. No batch enters the
               distribution tunnel without rigorous laboratory sign-off.
             </p>
@@ -203,7 +203,7 @@ export default function AboutPage() {
             </div>
             <div>
               <h3 className="text-white mb-2">In-House Microbiological Laboratory</h3>
-              <p style={{ opacity: 0.8, marginBottom: '1rem' }}>
+              <p style={{ color: 'rgba(255, 255, 255, 0.92)', marginBottom: '1rem' }}>
                 Our plant operates a dedicated testing laboratory staffed by dairy technologists. We
                 perform standard plate counts, coliform screening, yeast/mould cultures, and sensory
                 organoleptic assessments for every single batch code.
@@ -236,7 +236,7 @@ export default function AboutPage() {
           <div className="split mt-4 reveal" style={{ alignItems: 'center' }}>
             <div>
               <h3 className="text-white mb-2">Automated High-Speed Extrusion &amp; Glazing</h3>
-              <p style={{ opacity: 0.8, marginBottom: '1rem' }}>
+              <p style={{ color: 'rgba(255, 255, 255, 0.92)', marginBottom: '1rem' }}>
                 Continuous multi-lane extrusion and nitrogen blast tunnel freezing at -25°C preserve
                 the delicate micro-crystal dairy emulsion. Every bar and tub receives automated
                 tamper-proof seals before robotic carton palletization.
@@ -247,7 +247,7 @@ export default function AboutPage() {
                   flexDirection: 'column',
                   gap: '0.5rem',
                   fontSize: '0.92rem',
-                  opacity: 0.85,
+                  color: 'rgba(255, 255, 255, 0.92)',
                 }}
               >
                 <li>✓ Continuous automated conveyor dipping for stick novelties &amp; kulfis</li>

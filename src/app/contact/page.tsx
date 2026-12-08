@@ -1156,7 +1156,7 @@ function ContactContent() {
               )}
             </div>
 
-            <div style={{ position: 'sticky', top: '6rem' }}>
+            <div className="contact-sticky-aside">
               <div className="contact-info-card mb-3">
                 <span className="section-label">
                   {isRetailConsumerMode ? 'Consumer Desk' : 'Commercial Desk'}
@@ -1186,8 +1186,9 @@ function ContactContent() {
                       {isRetailConsumerMode ? 'Customer Support Line' : 'Direct Commercial Hotline'}
                     </div>
                     <div className="info-val">
-                      <span data-config-phone>{CONFIG.phone}</span>{' '}
-                      <span className="review-tag">[sample]</span>
+                      <a href={`tel:${CONFIG.phone.replace(/\s+/g, '')}`} data-config-phone>
+                        {CONFIG.phone}
+                      </a>
                     </div>
                   </div>
                 </div>

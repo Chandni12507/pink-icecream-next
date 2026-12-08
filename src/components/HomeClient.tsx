@@ -473,7 +473,7 @@ export function HomeClient() {
             <h2 id="coldchain-heading" className="text-white">
               Unbroken cold chain &amp; lab certified quality
             </h2>
-            <p style={{ marginInline: 'auto', opacity: 0.8 }}>
+            <p style={{ marginInline: 'auto', color: 'rgba(255, 255, 255, 0.92)' }}>
               From continuous freezing at -25°C to GPS-tracked refrigerated trailers maintaining
               -18°C, we safeguard the crystal structure and shelf life of every batch.
             </p>
@@ -538,7 +538,7 @@ export function HomeClient() {
               <span className="cert-badge-icon">✓</span>
               <div>
                 <div>FSSAI Central License</div>
-                <small style={{ opacity: 0.6 }}>
+                <small style={{ color: 'rgba(255, 255, 255, 0.84)' }}>
                   Lic. No. <span data-config-fssai>{CONFIG.fssaiNumber}</span>{' '}
                   <span className="review-tag">[sample – client to confirm]</span>
                 </small>
@@ -549,7 +549,7 @@ export function HomeClient() {
               <span className="cert-badge-icon">✓</span>
               <div>
                 <div>ISO 22000:2018</div>
-                <small style={{ opacity: 0.6 }}>
+                <small style={{ color: 'rgba(255, 255, 255, 0.84)' }}>
                   Food Safety Management System{' '}
                   <span className="review-tag">[sample – client to confirm]</span>
                 </small>
@@ -560,7 +560,7 @@ export function HomeClient() {
               <span className="cert-badge-icon">✓</span>
               <div>
                 <div>HACCP Certified</div>
-                <small style={{ opacity: 0.6 }}>
+                <small style={{ color: 'rgba(255, 255, 255, 0.84)' }}>
                   Hazard Analysis &amp; Critical Points{' '}
                   <span className="review-tag">[sample – client to confirm]</span>
                 </small>
@@ -571,7 +571,9 @@ export function HomeClient() {
               <span className="cert-badge-icon">✓</span>
               <div>
                 <div>100% Pure Dairy Cream</div>
-                <small style={{ opacity: 0.6 }}>Zero vegetable fat substitution policy</small>
+                <small style={{ color: 'rgba(255, 255, 255, 0.84)' }}>
+                  Zero vegetable fat substitution policy
+                </small>
               </div>
             </div>
           </div>
@@ -669,23 +671,11 @@ export function HomeClient() {
         </div>
 
         <div className="container text-center mt-3">
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.6rem',
-              background: 'var(--white)',
-              border: '1px solid var(--line-pink)',
-              padding: '0.45rem 1.25rem',
-              borderRadius: '100px',
-              fontSize: '0.85rem',
-              fontWeight: 600,
-              color: 'var(--cocoa)',
-            }}
-          >
-            <span>✨ Hover over any photo to pause movement</span>
-            <span style={{ opacity: 0.4 }}>•</span>
-            <span>Click to enlarge in full-screen view</span>
+          <div className="gallery-hint-bar">
+            <span className="gallery-hint-desktop">✨ Hover over any photo to pause movement</span>
+            <span className="gallery-hint-mobile">✨ Tap any photo to enlarge</span>
+            <span className="gallery-hint-sep" aria-hidden="true">•</span>
+            <span className="gallery-hint-desktop">Click to enlarge in full-screen view</span>
           </div>
         </div>
       </section>
