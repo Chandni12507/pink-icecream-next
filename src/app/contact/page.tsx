@@ -412,8 +412,8 @@ function ContactContent() {
 
       <section className="section-pad bg-cream" aria-labelledby="form-heading">
         <div className="container">
-          <div className="split" style={{ alignItems: 'start' }}>
-            <div>
+          <div className="contact-split">
+            <div className="contact-form-col">
               <div className="mb-3">
                 <button
                   type="button"
@@ -515,9 +515,18 @@ function ContactContent() {
                     borderRadius: 'var(--radius-lg)',
                     padding: 'clamp(1.5rem, 4vw, 2.5rem)',
                     boxShadow: 'var(--shadow-hard)',
+                    width: '100%',
+                    maxWidth: '100%',
+                    overflowX: 'clip',
                   }}
                 >
-                  <input type="hidden" id="buyer-type-input" value={buyerType} suppressHydrationWarning />
+                  <input
+                    type="hidden"
+                    id="buyer-type-input"
+                    value={buyerType}
+                    readOnly
+                    suppressHydrationWarning
+                  />
                   <input
                     type="text"
                     name="companyWebsite"
@@ -903,7 +912,7 @@ function ContactContent() {
                           className="checkbox-group"
                           style={{
                             display: 'grid',
-                            gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))',
+                            gridTemplateColumns: 'repeat(auto-fit, minmax(min(210px, 100%), 1fr))',
                             gap: '0.5rem',
                           }}
                         >
@@ -923,7 +932,7 @@ function ContactContent() {
                         </div>
                       </div>
 
-                      <div className="form-field">
+                      <div className="form-field full">
                         <label htmlFor="rfq-gst">GSTIN Number (Optional)</label>
                         <input
                           type="text"
