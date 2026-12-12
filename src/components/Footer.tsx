@@ -80,10 +80,20 @@ export function Footer() {
           <div className="footer-col">
             <h4>Headquarters</h4>
             <p
-              style={{ fontSize: '0.88rem', lineHeight: 1.5, marginBottom: '0.5rem' }}
+              style={{ fontSize: '0.88rem', lineHeight: 1.5, marginBottom: '0.35rem' }}
               data-config-address
             >
               {CONFIG.address}
+            </p>
+            <p style={{ fontSize: '0.84rem', marginBottom: '0.6rem' }}>
+              <a
+                href={CONFIG.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ textDecoration: 'underline', fontWeight: 600 }}
+              >
+                View on Google Maps &rarr;
+              </a>
             </p>
             <p style={{ fontSize: '0.85rem', marginBottom: '0.3rem' }}>
               Phone:{' '}
@@ -95,6 +105,12 @@ export function Footer() {
               <span>Email:</span>{' '}
               <a href={`mailto:${CONFIG.email}`} data-config-email>
                 {CONFIG.email}
+              </a>
+            </p>
+            <p className="footer-email-line">
+              <span>Alt Email:</span>{' '}
+              <a href={`mailto:${CONFIG.secondaryEmail}`}>
+                {CONFIG.secondaryEmail}
               </a>
             </p>
             <p style={{ fontSize: '0.85rem' }} data-config-hours>

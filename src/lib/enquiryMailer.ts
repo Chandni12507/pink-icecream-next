@@ -1,10 +1,95 @@
 import crypto from 'node:crypto';
+import dns from 'node:dns/promises';
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import nodemailer, { type Transporter } from 'nodemailer';
+import { getCrossChannelConflict, validateEmailFormat } from '@/lib/quoteChannels';
 import type { CartItem } from '@/types';
 
 export type EnquiryChannel = 'retail' | 'horeca';
+
+export interface EmailDomainVerificationResult {
+  ok: boolean;
+  normalized: string;
+  mxVerified: boolean;
+  error?: string;
+  suggestion?: string;
+}
+
+const DNS_TIMEOUT_MS = 3500;
+
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return Promise.race([
+    promise,
+    new Promise<never>((_, reject) => {
+      setTimeout(() => reject(Object.assign(new Error('DNS timeout'), { code: 'ETIMEOUT' })), ms);
+    }),
+  ]);
+}
+
+export async function verifyEmailDeliverable(rawEmail: string): Promise<EmailDomainVerificationResult> {
+  const format = validateEmailFormat(rawEmail);
+  if (!format.valid) {
+    return {
+      ok: false,
+      normalized: format.normalized,
+      mxVerified: false,
+      error: format.error,
+      suggestion: format.suggestion,
+    };
+  }
+
+  const domain = format.normalized.split('@')[1];
+  if (!domain) {
+    return {
+      ok: false,
+      normalized: format.normalized,
+      mxVerified: false,
+      error: 'Please enter a valid email address.',
+    };
+  }
+
+  try {
+    const mxRecords = await withTimeout(dns.resolveMx(domain), DNS_TIMEOUT_MS);
+    if (Array.isArray(mxRecords) && mxRecords.length > 0 && mxRecords.some((r) => Boolean(r.exchange))) {
+      return { ok: true, normalized: format.normalized, mxVerified: true };
+    }
+  } catch (err) {
+    const code = (err as { code?: string })?.code;
+    if (code === 'ETIMEOUT' || code === 'EAI_AGAIN' || code === 'ECONNREFUSED') {
+      return { ok: true, normalized: format.normalized, mxVerified: false };
+    }
+    if (code !== 'ENODATA' && code !== 'ENOTFOUND') {
+      return { ok: true, normalized: format.normalized, mxVerified: false };
+    }
+  }
+
+  try {
+    const aRecords = await withTimeout(dns.resolve4(domain), DNS_TIMEOUT_MS);
+    if (Array.isArray(aRecords) && aRecords.length > 0) {
+      return { ok: true, normalized: format.normalized, mxVerified: true };
+    }
+  } catch {
+    // Continue to AAAA / failure
+  }
+
+  try {
+    const aaaaRecords = await withTimeout(dns.resolve6(domain), DNS_TIMEOUT_MS);
+    if (Array.isArray(aaaaRecords) && aaaaRecords.length > 0) {
+      return { ok: true, normalized: format.normalized, mxVerified: true };
+    }
+  } catch {
+    // Domain cannot receive mail
+  }
+
+  return {
+    ok: false,
+    normalized: format.normalized,
+    mxVerified: false,
+    error: `The email domain "${domain}" could not be verified to receive emails. Please check for typos.`,
+  };
+}
 
 export interface ValidatedEnquiryPayload {
   channel: EnquiryChannel;
@@ -36,8 +121,11 @@ export interface StoredEnquiryRecord {
   payload: ValidatedEnquiryPayload;
 }
 
-const DEFAULT_RECIPIENT = 'Babafoodproducts2880@gmail.com';
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DEFAULT_RECIPIENT = 'sales@pinkicecream.in';
+const IS_SERVERLESS = Boolean(process.env.VERCEL || process.env.AWS_LAMBDA_FUNCTION_NAME);
+const DATA_DIR = IS_SERVERLESS
+  ? path.join(os.tmpdir(), 'pink-ice-cream-data')
+  : path.resolve(process.cwd(), 'data');
 const LEDGER_FILE = path.resolve(DATA_DIR, 'enquiries.jsonl');
 
 let writeQueue: Promise<void> = Promise.resolve();
@@ -63,7 +151,8 @@ function escapeHtml(value: string): string {
 }
 
 export function getRecipientEmail(): string {
-  const configured = process.env.ENQUIRY_TO_EMAIL?.trim();
+  const configured =
+    process.env.ENQUIRY_TO_EMAIL?.trim() || process.env.RECEIVER_EMAIL?.trim();
   if (configured && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(configured)) {
     return sanitizeHeaderValue(configured, 160);
   }
@@ -138,10 +227,11 @@ export function validateEnquiryBody(raw: unknown): {
         }))
     : [];
 
+  const emailCheck = validateEmailFormat(email);
   const fields: Record<string, boolean> = {
     contact: contact.length < 2,
     phone: !/^[0-9+\s()-]{8,20}$/.test(phone),
-    email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email),
+    email: !emailCheck.valid,
     city: city.length < 2,
     state: state.length < 2,
     deliveryAddress: channel === 'retail' ? deliveryAddress.length < 4 : false,
@@ -151,8 +241,33 @@ export function validateEnquiryBody(raw: unknown): {
   if (Object.values(fields).some(Boolean)) {
     return {
       ok: false,
-      error: 'Please check highlighted fields and try again.',
+      error:
+        fields.email && emailCheck.error
+          ? emailCheck.error
+          : 'Please check highlighted fields and try again.',
       fields,
+    };
+  }
+
+  const messageProductMentions = message
+    .split('\n')
+    .map((line) => line.match(/^(?:Enquiring about|Product)\s*:\s*(.+)$/i)?.[1]?.trim() || '')
+    .filter(Boolean);
+
+  const productItemsToCheck = [
+    ...products,
+    ...quoteItems.flatMap((item) => [item.id, item.name]),
+    ...messageProductMentions,
+  ];
+  const channelConflict = getCrossChannelConflict(channel, productItemsToCheck);
+  if (channelConflict) {
+    return {
+      ok: false,
+      error:
+        channel === 'retail'
+          ? `HORECA / bulk products (${channelConflict.offending.join(', ')}) cannot be enquired in the Retail form. Please switch to Bulk / HORECA Business (B2B).`
+          : `Retail products (${channelConflict.offending.join(', ')}) cannot be enquired in the HORECA bulk form. Please switch to Direct Consumer (Retail).`,
+      fields: { products: true },
     };
   }
 
@@ -164,7 +279,7 @@ export function validateEnquiryBody(raw: unknown): {
       company: channel === 'retail' ? 'Direct Consumer' : company,
       contact,
       phone,
-      email,
+      email: emailCheck.normalized,
       deliveryAddress,
       city,
       state,
@@ -316,30 +431,35 @@ function getSmtpTransporter(): Transporter | null {
   const pass = process.env.SMTP_PASS?.trim();
   if (!user || !pass) return null;
 
-  const host = process.env.SMTP_HOST?.trim() || 'smtp.gmail.com';
+  const host = process.env.SMTP_HOST?.trim() || 'smtpout.secureserver.net';
   const port = Number(process.env.SMTP_PORT?.trim() || '465') || 465;
   const secureEnv = process.env.SMTP_SECURE?.trim();
-  const secure = secureEnv ? secureEnv !== 'false' : port === 465;
+  const secure =
+    port === 465 ? true : port === 587 ? false : secureEnv ? secureEnv !== 'false' : false;
 
   const sig = `${host}:${port}:${secure}:${user}:${pass.length}`;
-  if (cachedTransporter && cachedTransportSignature === sig) {
+  if (!IS_SERVERLESS && cachedTransporter && cachedTransportSignature === sig) {
     return cachedTransporter;
   }
 
-  cachedTransporter = nodemailer.createTransport({
-    pool: true,
-    maxConnections: 5,
-    maxMessages: 100,
+  const transporter = nodemailer.createTransport({
+    pool: !IS_SERVERLESS,
+    ...(IS_SERVERLESS ? {} : { maxConnections: 5, maxMessages: 100 }),
     host,
     port,
     secure,
+    ...(port === 587 && !secure ? { requireTLS: true } : {}),
     connectionTimeout: 10000,
     greetingTimeout: 10000,
     socketTimeout: 15000,
     auth: { user, pass },
   });
-  cachedTransportSignature = sig;
-  return cachedTransporter;
+
+  if (!IS_SERVERLESS) {
+    cachedTransporter = transporter;
+    cachedTransportSignature = sig;
+  }
+  return transporter;
 }
 
 export async function dispatchEnquiryEmail(
@@ -354,9 +474,15 @@ export async function dispatchEnquiryEmail(
   const transporter = getSmtpTransporter();
   if (transporter) {
     const smtpUser = process.env.SMTP_USER?.trim() || '';
-    const fromHeader =
-      sanitizeHeaderValue(process.env.SMTP_FROM?.trim() || '', 180) ||
-      `Pink Ice Cream Website <${smtpUser}>`;
+    const smtpUserDomain = smtpUser.split('@')[1]?.toLowerCase() || '';
+    const configuredFrom = sanitizeHeaderValue(process.env.SMTP_FROM?.trim() || '', 180);
+    const configuredFromMatchesDomain =
+      configuredFrom &&
+      smtpUserDomain &&
+      configuredFrom.toLowerCase().includes(`@${smtpUserDomain}`);
+    const fromHeader = configuredFromMatchesDomain
+      ? configuredFrom
+      : `"Pink Ice Cream" <${smtpUser}>`;
 
     try {
       await transporter.sendMail({
@@ -366,32 +492,34 @@ export async function dispatchEnquiryEmail(
         subject: record.subject,
         text,
         html,
-        messageId: `<${record.referenceId.toLowerCase()}.${Date.now()}@pinkicecream.in>`,
-        headers: {
-          'X-Enquiry-Channel': record.channel,
-          'X-Enquiry-Reference': record.referenceId,
-        },
       });
       return { delivered: true, provider: 'smtp' };
     } catch (err) {
       console.error('[enquiry-mailer] SMTP delivery failed, persisting to ledger queue:', err);
+    } finally {
+      if (IS_SERVERLESS) {
+        transporter.close();
+      }
     }
   }
 
   const resendKey = process.env.RESEND_API_KEY?.trim();
   if (resendKey) {
-    try {
-      const fromResend =
-        sanitizeHeaderValue(process.env.SMTP_FROM?.trim() || '', 180) ||
-        'Pink Ice Cream <onboarding@resend.dev>';
-      const res = await fetch('https://api.resend.com/emails', {
+    const fallbackFrom = 'Pink Ice Cream <onboarding@resend.dev>';
+    const configuredResendFrom =
+      sanitizeHeaderValue(process.env.RESEND_FROM?.trim() || '', 180) ||
+      sanitizeHeaderValue(process.env.SMTP_FROM?.trim() || '', 180) ||
+      fallbackFrom;
+
+    const sendViaResend = async (fromAddress: string) =>
+      fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${resendKey}`,
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          from: fromResend,
+          from: fromAddress,
           to: [to],
           reply_to: replyToEmail,
           subject: record.subject,
@@ -399,10 +527,20 @@ export async function dispatchEnquiryEmail(
           html,
         }),
       });
+
+    try {
+      let res = await sendViaResend(configuredResendFrom);
+      if (!res.ok && configuredResendFrom !== fallbackFrom && (res.status === 403 || res.status === 422)) {
+        const errText = await res.text().catch(() => '');
+        console.warn('[enquiry-mailer] Resend rejected custom sender, retrying with onboarding@resend.dev:', res.status, errText);
+        res = await sendViaResend(fallbackFrom);
+      }
+
       if (res.ok) {
         return { delivered: true, provider: 'resend' };
       }
-      console.error('[enquiry-mailer] Resend API returned non-2xx:', res.status);
+      const errBody = await res.text().catch(() => '');
+      console.error('[enquiry-mailer] Resend API returned non-2xx:', res.status, errBody);
     } catch (err) {
       console.error('[enquiry-mailer] Resend delivery failed, persisting to ledger queue:', err);
     }
@@ -414,11 +552,13 @@ export async function dispatchEnquiryEmail(
 export function persistEnquiryRecord(record: StoredEnquiryRecord): Promise<void> {
   const line = JSON.stringify(record) + '\n';
   const task = writeQueue.then(async () => {
-    await fs.mkdir(DATA_DIR, { recursive: true });
-    await fs.appendFile(LEDGER_FILE, line, 'utf8');
+    try {
+      await fs.mkdir(DATA_DIR, { recursive: true });
+      await fs.appendFile(LEDGER_FILE, line, 'utf8');
+    } catch (err) {
+      console.warn('[enquiry-ledger] Non-fatal ledger write failure:', err);
+    }
   });
-  writeQueue = task.catch((err) => {
-    console.error('[enquiry-ledger] Failed writing enquiry record:', err);
-  });
+  writeQueue = task.catch(() => {});
   return task;
 }

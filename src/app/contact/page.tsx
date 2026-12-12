@@ -7,7 +7,11 @@ import { FormEvent, Suspense, useEffect, useRef, useState } from 'react';
 // import { useEnquiry } from '@/context/EnquiryContext';
 import { CONFIG } from '@/data/config';
 import { RFQ_PRODUCT_OPTIONS } from '@/data/content';
-// import { splitCartByChannel } from '@/lib/quoteChannels';
+import {
+  getCrossChannelConflict,
+  getProductChannel,
+  validateEmailFormat,
+} from '@/lib/quoteChannels';
 import { launchSprinkles } from '@/lib/sprinkles';
 import type { CartItem, RfqSubmission } from '@/types';
 
@@ -42,6 +46,7 @@ function ContactContent() {
 
   const [directOrderType, setDirectOrderType] = useState<'retail' | 'bulk'>('bulk');
   const [selectedProductNote, setSelectedProductNote] = useState('');
+  const [channelSwitchNotice, setChannelSwitchNotice] = useState('');
   const [buyerType, setBuyerType] = useState('Distributor/Dealer');
   const hasManualBuyerType = useRef(false);
 
@@ -49,6 +54,16 @@ function ContactContent() {
   const [contact, setContact] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
+  const [emailStatus, setEmailStatus] = useState<'idle' | 'checking' | 'valid' | 'invalid'>('idle');
+  const [emailFeedback, setEmailFeedback] = useState('');
+  const [emailSuggestion, setEmailSuggestion] = useState('');
+  const lastVerifiedEmailRef = useRef<{
+    email: string;
+    ok: boolean;
+    mxVerified: boolean;
+    error?: string;
+    suggestion?: string;
+  } | null>(null);
   const [deliveryAddress, setDeliveryAddress] = useState('');
   const [city, setCity] = useState('');
   const [stateVal, setStateVal] = useState('');
@@ -80,20 +95,43 @@ function ContactContent() {
   useEffect(() => {
     const param = searchParams.get('channel');
     const productParam = searchParams.get('product')?.trim() || '';
-    if (param === 'retail') {
+    const inferredChannel = getProductChannel(productParam);
+
+    if (inferredChannel === 'horeca') {
+      setDirectOrderType('bulk');
+    } else if (inferredChannel === 'retail') {
+      setDirectOrderType('retail');
+    } else if (param === 'retail') {
       setDirectOrderType('retail');
     } else if (param === 'bulk') {
       setDirectOrderType('bulk');
     }
+
+    setChannelSwitchNotice('');
+    setSelectedProductNote(productParam);
     if (productParam) {
-      setSelectedProductNote(productParam);
-      setMessage((prev) => (prev.trim() ? prev : `Enquiring about: ${productParam}`));
+      setMessage((prev) =>
+        !prev.trim() || prev.trim().startsWith('Enquiring about:')
+          ? `Enquiring about: ${productParam}`
+          : prev
+      );
+    } else {
+      setMessage((prev) => (prev.trim().startsWith('Enquiring about:') ? '' : prev));
     }
   }, [searchParams]);
 
   const effectiveChannel = directOrderType as ChannelSelection;
 
   const isRetailConsumerMode = effectiveChannel === 'retail';
+
+  const lockedChannel: 'retail' | 'bulk' | null = selectedProductNote
+    ? (() => {
+        const inferred = getProductChannel(selectedProductNote);
+        if (inferred === 'retail') return 'retail';
+        if (inferred === 'horeca') return 'bulk';
+        return directOrderType;
+      })()
+    : null;
 
   const activeQuoteItems: CartItem[] = [];
 
@@ -151,6 +189,116 @@ function ContactContent() {
     );
   };
 
+  const handleClearSelectedProduct = () => {
+    const removedName = selectedProductNote;
+    setSelectedProductNote('');
+    setChannelSwitchNotice('');
+    setSubmitError('');
+    if (removedName) {
+      setMessage((prev) =>
+        prev.trim() === `Enquiring about: ${removedName}` ? '' : prev
+      );
+    }
+  };
+
+  const handleSwitchOrderType = (nextType: 'retail' | 'bulk') => {
+    if (lockedChannel && lockedChannel !== nextType) {
+      setChannelSwitchNotice(
+        lockedChannel === 'bulk'
+          ? `"${selectedProductNote}" is a Bulk / HORECA product and can only be enquired through the HORECA form. Click Clear × on the selected product if you want to switch to Retail.`
+          : `"${selectedProductNote}" is a Retail product and can only be enquired through the Retail form. Click Clear × on the selected product if you want to switch to Bulk / HORECA.`
+      );
+      return;
+    }
+
+    setErrors({});
+    setSubmitError('');
+    setChannelSwitchNotice('');
+    setDirectOrderType(nextType);
+  };
+
+  const verifyEmailInput = async (
+    rawEmail: string
+  ): Promise<{ ok: boolean; normalized: string; error?: string; suggestion?: string }> => {
+    const format = validateEmailFormat(rawEmail);
+    if (!format.valid) {
+      setEmailStatus('invalid');
+      setEmailFeedback(format.error || 'Please enter a valid email address.');
+      setEmailSuggestion(format.suggestion || '');
+      return {
+        ok: false,
+        normalized: format.normalized,
+        error: format.error,
+        suggestion: format.suggestion,
+      };
+    }
+
+    const cached = lastVerifiedEmailRef.current;
+    if (cached && cached.email === format.normalized) {
+      setEmailStatus(cached.ok ? 'valid' : 'invalid');
+      setEmailFeedback(
+        cached.ok
+          ? cached.mxVerified
+            ? 'Verified active email domain'
+            : 'Valid email format'
+          : cached.error || 'Please enter a valid email address.'
+      );
+      setEmailSuggestion(cached.suggestion || '');
+      return {
+        ok: cached.ok,
+        normalized: cached.email,
+        error: cached.error,
+        suggestion: cached.suggestion,
+      };
+    }
+
+    setEmailStatus('checking');
+    setEmailFeedback('Verifying email domain...');
+    setEmailSuggestion('');
+
+    try {
+      const res = await fetch('/api/enquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ verifyOnly: true, email: format.normalized }),
+      });
+      const json = await res.json().catch(() => null);
+      if (res.ok && json?.ok) {
+        const result = {
+          email: String(json.normalized || format.normalized),
+          ok: true,
+          mxVerified: Boolean(json.mxVerified),
+        };
+        lastVerifiedEmailRef.current = result;
+        setEmailStatus('valid');
+        setEmailFeedback(
+          result.mxVerified ? 'Verified active email domain' : 'Valid email format'
+        );
+        setEmailSuggestion('');
+        return { ok: true, normalized: result.email };
+      }
+
+      const errMsg =
+        json?.error || 'Could not verify this email domain. Please check for typos.';
+      const suggestion = typeof json?.suggestion === 'string' ? json.suggestion : '';
+      lastVerifiedEmailRef.current = {
+        email: format.normalized,
+        ok: false,
+        mxVerified: false,
+        error: errMsg,
+        suggestion,
+      };
+      setEmailStatus('invalid');
+      setEmailFeedback(errMsg);
+      setEmailSuggestion(suggestion);
+      return { ok: false, normalized: format.normalized, error: errMsg, suggestion };
+    } catch {
+      setEmailStatus('valid');
+      setEmailFeedback('Valid email format');
+      return { ok: true, normalized: format.normalized };
+    }
+  };
+
   const buildMailtoHref = (
     to: string,
     subject: string,
@@ -205,11 +353,12 @@ function ContactContent() {
     e.preventDefault();
     if (isSubmitting) return;
 
+    const emailFormatCheck = validateEmailFormat(email);
     const nextErrors: Record<string, boolean> = isRetailConsumerMode
       ? {
           contact: contact.trim().length < 2,
           phone: !/^[0-9+\s()-]{8,20}$/.test(phone.trim()),
-          email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()),
+          email: !emailFormatCheck.valid,
           deliveryAddress: deliveryAddress.trim().length < 4,
           city: city.trim().length < 2,
           state: stateVal.trim().length < 2,
@@ -218,23 +367,53 @@ function ContactContent() {
           company: company.trim().length < 2,
           contact: contact.trim().length < 2,
           phone: !/^[0-9+\s()-]{8,20}$/.test(phone.trim()),
-          email: !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()),
+          email: !emailFormatCheck.valid,
           city: city.trim().length < 2,
           state: stateVal.trim().length < 2,
         };
 
     setErrors(nextErrors);
     setSubmitError('');
+    if (!emailFormatCheck.valid) {
+      setEmailStatus('invalid');
+      setEmailFeedback(emailFormatCheck.error || 'Please enter a valid email address.');
+      setEmailSuggestion(emailFormatCheck.suggestion || '');
+    }
     if (Object.values(nextErrors).some(Boolean)) return;
 
     setIsSubmitting(true);
+
+    const domainVerification = await verifyEmailInput(email);
+    if (!domainVerification.ok) {
+      setErrors((prev) => ({ ...prev, email: true }));
+      setSubmitError(
+        domainVerification.error || 'Please enter a valid, active email address before submitting.'
+      );
+      setIsSubmitting(false);
+      return;
+    }
+
+    const activeChannelKey = isRetailConsumerMode ? 'retail' : 'horeca';
+    const directProductList = selectedProductNote ? [selectedProductNote] : [];
+    const activeChannelSelections = isRetailConsumerMode
+      ? directProductList
+      : Array.from(new Set([...directProductList, ...selectedProducts]));
+    const conflict = getCrossChannelConflict(activeChannelKey, activeChannelSelections);
+    if (conflict) {
+      setSubmitError(
+        isRetailConsumerMode
+          ? `HORECA / bulk products (${conflict.offending.join(', ')}) cannot be enquired in the Retail form. Please switch to Bulk / HORECA Business (B2B).`
+          : `Retail products (${conflict.offending.join(', ')}) cannot be enquired in the HORECA form. Please switch to Direct Consumer (Retail).`
+      );
+      setIsSubmitting(false);
+      return;
+    }
 
     const submissionUuid =
       typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
         ? crypto.randomUUID()
         : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 
-    const directProductList = selectedProductNote ? [selectedProductNote] : [];
     const noteMessage =
       selectedProductNote && !message.includes(selectedProductNote)
         ? `Product: ${selectedProductNote}${message.trim() ? `\n${message.trim()}` : ''}`
@@ -249,7 +428,7 @@ function ContactContent() {
       company: targetChannel === 'retail' ? 'Direct Consumer' : company.trim(),
       contact: contact.trim(),
       phone: phone.trim(),
-      email: email.trim(),
+      email: domainVerification.normalized || email.trim(),
       deliveryAddress:
         targetChannel === 'retail'
           ? deliveryAddress.trim() || `${company.trim()} — ${city.trim()}, ${stateVal.trim()}`
@@ -368,6 +547,7 @@ function ContactContent() {
   const handleStartAnotherEnquiry = (keepContactDetails = true) => {
     setErrors({});
     setSubmitError('');
+    setChannelSwitchNotice('');
     setMessage('');
     setSelectedProductNote('');
     if (!keepContactDetails) {
@@ -375,6 +555,10 @@ function ContactContent() {
       setContact('');
       setPhone('');
       setEmail('');
+      setEmailStatus('idle');
+      setEmailFeedback('');
+      setEmailSuggestion('');
+      lastVerifiedEmailRef.current = null;
       setDeliveryAddress('');
       setCity('');
       setStateVal('');
@@ -437,26 +621,73 @@ function ContactContent() {
                     <button
                       type="button"
                       suppressHydrationWarning
+                      disabled={lockedChannel === 'bulk'}
+                      title={
+                        lockedChannel === 'bulk'
+                          ? 'Bulk / HORECA products can only be enquired in the HORECA form.'
+                          : undefined
+                      }
                       className={`chip-btn${directOrderType === 'retail' ? ' selected' : ''}`}
-                      onClick={() => {
-                        setErrors({});
-                        setDirectOrderType('retail');
-                      }}
+                      style={
+                        lockedChannel === 'bulk'
+                          ? { opacity: 0.42, cursor: 'not-allowed' }
+                          : undefined
+                      }
+                      onClick={() => handleSwitchOrderType('retail')}
                     >
                       Direct Consumer (Retail)
                     </button>
                     <button
                       type="button"
                       suppressHydrationWarning
+                      disabled={lockedChannel === 'retail'}
+                      title={
+                        lockedChannel === 'retail'
+                          ? 'Retail products can only be enquired in the Retail form.'
+                          : undefined
+                      }
                       className={`chip-btn${directOrderType === 'bulk' ? ' selected' : ''}`}
-                      onClick={() => {
-                        setErrors({});
-                        setDirectOrderType('bulk');
-                      }}
+                      style={
+                        lockedChannel === 'retail'
+                          ? { opacity: 0.42, cursor: 'not-allowed' }
+                          : undefined
+                      }
+                      onClick={() => handleSwitchOrderType('bulk')}
                     >
                       Bulk / HORECA Business (B2B)
                     </button>
                   </div>
+                  {lockedChannel && (
+                    <p
+                      style={{
+                        marginTop: '0.5rem',
+                        fontSize: '0.82rem',
+                        color: 'var(--text-muted)',
+                        fontWeight: 600,
+                      }}
+                    >
+                      {lockedChannel === 'bulk'
+                        ? 'Locked to Bulk / HORECA Business because a HORECA product is selected (click Clear × on the product card to switch).'
+                        : 'Locked to Direct Consumer (Retail) because a Retail product is selected (click Clear × on the product card to switch).'}
+                    </p>
+                  )}
+                  {channelSwitchNotice && (
+                    <div
+                      role="status"
+                      style={{
+                        marginTop: '0.65rem',
+                        padding: '0.7rem 0.9rem',
+                        borderRadius: 'var(--radius)',
+                        background: '#fff8ec',
+                        border: '1px solid #f0c36d',
+                        color: '#6b4200',
+                        fontSize: '0.84rem',
+                        fontWeight: 600,
+                      }}
+                    >
+                      {channelSwitchNotice}
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -568,7 +799,7 @@ function ContactContent() {
                       <button
                         type="button"
                         suppressHydrationWarning
-                        onClick={() => setSelectedProductNote('')}
+                        onClick={handleClearSelectedProduct}
                         aria-label="Clear selected product"
                         style={{
                           background: '#fff',
@@ -645,19 +876,65 @@ function ContactContent() {
                           suppressHydrationWarning
                           id="rfq-email"
                           name="email"
-                          placeholder="e.g. you@example.com"
+                          placeholder="e.g. name@gmail.com"
                           required
                           autoComplete="email"
-                          className={errors.email ? 'error' : undefined}
+                          className={errors.email || emailStatus === 'invalid' ? 'error' : undefined}
                           value={email}
-                          onChange={(e) => setEmail(e.target.value)}
+                          onChange={(e) => {
+                            setEmail(e.target.value);
+                            setEmailStatus('idle');
+                            setEmailFeedback('');
+                            setEmailSuggestion('');
+                            setErrors((prev) => ({ ...prev, email: false }));
+                          }}
+                          onBlur={() => {
+                            if (email.trim()) {
+                              void verifyEmailInput(email);
+                            }
+                          }}
                         />
-                        <span
-                          className={`field-error${errors.email ? ' visible' : ''}`}
-                          id="error-email"
-                        >
-                          Please enter a valid email address.
-                        </span>
+                        {emailStatus === 'checking' && (
+                          <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.25rem', display: 'block' }}>
+                            {emailFeedback}
+                          </span>
+                        )}
+                        {emailStatus === 'valid' && (
+                          <span style={{ fontSize: '0.8rem', color: '#1b7a43', fontWeight: 600, marginTop: '0.25rem', display: 'block' }}>
+                            ✓ {emailFeedback}
+                          </span>
+                        )}
+                        {(errors.email || emailStatus === 'invalid') && (
+                          <span
+                            className="field-error visible"
+                            id="error-email"
+                            style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.45rem' }}
+                          >
+                            <span>{emailFeedback || 'Please enter a valid email address.'}</span>
+                            {emailSuggestion && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setEmail(emailSuggestion);
+                                  setErrors((prev) => ({ ...prev, email: false }));
+                                  void verifyEmailInput(emailSuggestion);
+                                }}
+                                style={{
+                                  background: 'var(--blush)',
+                                  border: '1px solid var(--pink-bright)',
+                                  borderRadius: '999px',
+                                  padding: '0.1rem 0.55rem',
+                                  fontSize: '0.76rem',
+                                  fontWeight: 700,
+                                  color: 'var(--pink-ink)',
+                                  cursor: 'pointer',
+                                }}
+                              >
+                                Use {emailSuggestion}
+                              </button>
+                            )}
+                          </span>
+                        )}
                       </div>
 
                       <div className="form-field full">
@@ -817,16 +1094,62 @@ function ContactContent() {
                           name="email"
                           placeholder="e.g. procurement@company.com"
                           required
-                          className={errors.email ? 'error' : undefined}
+                          className={errors.email || emailStatus === 'invalid' ? 'error' : undefined}
                           value={email}
-                          onChange={(e) => setEmail(e.target.value)}
+                          onChange={(e) => {
+                            setEmail(e.target.value);
+                            setEmailStatus('idle');
+                            setEmailFeedback('');
+                            setEmailSuggestion('');
+                            setErrors((prev) => ({ ...prev, email: false }));
+                          }}
+                          onBlur={() => {
+                            if (email.trim()) {
+                              void verifyEmailInput(email);
+                            }
+                          }}
                         />
-                        <span
-                          className={`field-error${errors.email ? ' visible' : ''}`}
-                          id="error-email"
-                        >
-                          Please enter a valid business email.
-                        </span>
+                        {emailStatus === 'checking' && (
+                          <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginTop: '0.25rem', display: 'block' }}>
+                            {emailFeedback}
+                          </span>
+                        )}
+                        {emailStatus === 'valid' && (
+                          <span style={{ fontSize: '0.8rem', color: '#1b7a43', fontWeight: 600, marginTop: '0.25rem', display: 'block' }}>
+                            ✓ {emailFeedback}
+                          </span>
+                        )}
+                        {(errors.email || emailStatus === 'invalid') && (
+                          <span
+                            className="field-error visible"
+                            id="error-email"
+                            style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '0.45rem' }}
+                          >
+                            <span>{emailFeedback || 'Please enter a valid business email.'}</span>
+                            {emailSuggestion && (
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setEmail(emailSuggestion);
+                                  setErrors((prev) => ({ ...prev, email: false }));
+                                  void verifyEmailInput(emailSuggestion);
+                                }}
+                                style={{
+                                  background: 'var(--blush)',
+                                  border: '1px solid var(--pink-bright)',
+                                  borderRadius: '999px',
+                                  padding: '0.1rem 0.55rem',
+                                  fontSize: '0.76rem',
+                                  fontWeight: 700,
+                                  color: 'var(--pink-ink)',
+                                  cursor: 'pointer',
+                                }}
+                              >
+                                Use {emailSuggestion}
+                              </button>
+                            )}
+                          </span>
+                        )}
                       </div>
 
                       <div className="form-field">
@@ -906,7 +1229,7 @@ function ContactContent() {
 
                       <div className="form-field full">
                         <label style={{ marginBottom: '0.5rem' }}>
-                          Products of Interest (Select All That Apply)
+                          HORECA &amp; Bulk Products of Interest (Select All That Apply)
                         </label>
                         <div
                           className="checkbox-group"
@@ -1185,6 +1508,21 @@ function ContactContent() {
                     <div className="info-val" data-config-address>
                       {CONFIG.address}
                     </div>
+                    <a
+                      href={CONFIG.mapUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        display: 'inline-block',
+                        marginTop: '0.35rem',
+                        fontSize: '0.84rem',
+                        fontWeight: 700,
+                        color: 'var(--pink-ink)',
+                        textDecoration: 'underline',
+                      }}
+                    >
+                      Get Directions on Google Maps &rarr;
+                    </a>
                   </div>
                 </div>
 
@@ -1212,6 +1550,11 @@ function ContactContent() {
                       <a href={`mailto:${CONFIG.email}`} data-config-email>
                         {CONFIG.email}
                       </a>
+                      <div style={{ marginTop: '0.2rem', fontSize: '0.88rem' }}>
+                        <a href={`mailto:${CONFIG.secondaryEmail}`}>
+                          {CONFIG.secondaryEmail}
+                        </a>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -1250,6 +1593,33 @@ function ContactContent() {
                   </a>
                 </div>
               )}
+            </div>
+          </div>
+
+          <div className="contact-location-card" aria-labelledby="location-heading">
+            <div className="contact-location-head">
+              <div>
+                <span className="section-label">Plant Location &amp; Dispatch Hub</span>
+                <h2 id="location-heading">Visit Pink Ice Cream (Baba Food Products)</h2>
+                <p>{CONFIG.address}</p>
+              </div>
+              <a
+                href={CONFIG.mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary"
+              >
+                Open in Google Maps &rarr;
+              </a>
+            </div>
+            <div className="contact-map-frame">
+              <iframe
+                title="Pink Ice Cream — Baba Food Products Hyderabad Location Map"
+                src={`https://maps.google.com/maps?q=${CONFIG.coordinates.lat},${CONFIG.coordinates.lng}&z=16&output=embed`}
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
             </div>
           </div>
         </div>

@@ -2,6 +2,7 @@ import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
   output: 'standalone',
+  serverExternalPackages: ['nodemailer'],
   allowedDevOrigins: [
     '**.run.app',
     '**.asia-east1.run.app',

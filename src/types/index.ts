@@ -19,7 +19,13 @@ export interface SiteConfig {
   tagline: string;
   phone: string;
   email: string;
+  secondaryEmail: string;
   address: string;
+  mapUrl: string;
+  coordinates: {
+    lat: number;
+    lng: number;
+  };
   whatsappNumber: string;
   hours: string;
   capacity: CapacityConfig;

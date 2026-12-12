@@ -338,10 +338,8 @@ export const GROWTH_MILESTONES = [
 export const RFQ_PRODUCT_OPTIONS = [
   { value: 'p-bulk-10l', label: '10L Catering Mega Tubs', defaultChecked: true },
   { value: 'p-bulk-5l', label: '5L HoReCa Scoop Tubs', defaultChecked: true },
-  { value: 'p-tub-1000', label: '1000ml Retail Family Tubs', defaultChecked: false },
-  { value: 'p-pint-500', label: '500ml Artisanal Pints', defaultChecked: false },
-  { value: 'p-cone-crown', label: 'Double-Dip Crown Cones', defaultChecked: false },
-  { value: 'p-cup-100', label: '100ml / 150ml Sealed Cups', defaultChecked: false },
-  { value: 'p-kulfi-malai', label: 'Traditional Kulfi & Matka', defaultChecked: false },
-  { value: 'p-party-box', label: 'Insulated Party Variety Boxes', defaultChecked: false },
+  { value: 'h-pack-signature', label: '1/2 Ltr Signature Reserve Party Packs', defaultChecked: false },
+  { value: 'h-pack-classic', label: '1/2 Ltr Classic Menu Party Packs', defaultChecked: false },
+  { value: 'h-pack-specialty', label: '1/2 Ltr Specialty Flavour Party Packs', defaultChecked: false },
+  { value: 'p-party-dryice', label: 'Dry-Ice Banquet & Event Packs', defaultChecked: false },
 ];

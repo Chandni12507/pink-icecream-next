@@ -20,7 +20,7 @@ import './globals.css';
 
 const ROOT_TITLE = 'Pink Ice Cream — Pure Dairy & Bulk Ice Cream Supplier';
 const ROOT_DESCRIPTION =
-  'Pure dairy retail cups, sticks & cones plus HORECA party packs from Baba Food Products, Hyderabad with -18°C cold-chain supply across India.';
+  'Pink Ice Cream (Baba Food Products, Hyderabad) supplies pure dairy cups, sticks, cones & HORECA party packs with -18°C cold-chain delivery across India.';
 
 export const viewport: Viewport = {
   themeColor: '#E83F78',
@@ -39,15 +39,21 @@ export const metadata: Metadata = {
   category: 'Food & Beverage',
   keywords: [
     'Pink Ice Cream',
+    'Pink Ice Cream Hyderabad',
     'Baba Food Products',
     'Baba Food Products Hyderabad',
     'ice cream manufacturer Hyderabad Telangana',
     'pure dairy ice cream supplier India',
     'HORECA ice cream party packs',
     'bulk ice cream supplier Hyderabad',
+    'wedding catering ice cream Hyderabad Secunderabad',
+    'wholesale ice cream Warangal Karimnagar Nizamabad Khammam',
+    'ice cream distributor Nalgonda Mahabubnagar Medchal Sangareddy',
+    'bulk ice cream Vijayawada Guntur Visakhapatnam Kurnool Tirupati',
     'cold chain ice cream delivery',
     'retail ice cream cups sticks cones',
     'commercial ice cream distributor',
+    'kulfi family pack ice cream manufacturer',
   ],
   authors: [{ name: 'Baba Food Products — Pink Ice Cream' }],
   creator: 'Baba Food Products',

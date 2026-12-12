@@ -2,16 +2,18 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { ClientLogos } from '@/components/ClientLogos';
 import { CountUpStat } from '@/components/CountUpStat';
-import { Lightbox, type LightboxImage } from '@/components/Lightbox';
+// Temporarily hidden gallery: preserving Lightbox & gallery data imports for later restore
+// import { Lightbox, type LightboxImage } from '@/components/Lightbox';
 // Temporary cart hide: preserving EnquiryContext import for later restore
 // import { useEnquiry } from '@/context/EnquiryContext';
 import { CONFIG } from '@/data/config';
 import {
   BUYER_CATEGORIES,
   FAQS,
-  GALLERY_ROW_LEFT,
-  GALLERY_ROW_RIGHT,
+  // GALLERY_ROW_LEFT,
+  // GALLERY_ROW_RIGHT,
   INDUSTRY_CARDS,
   SUPPLY_STEPS,
   TESTIMONIALS,
@@ -28,7 +30,8 @@ export function HomeClient() {
   const [activeTab, setActiveTab] = useState<string>('all');
   // const [addedIds, setAddedIds] = useState<Record<string, boolean>>({});
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
-  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  // Temporarily hidden gallery: preserving lightbox state for later restore
+  // const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [timelineActive, setTimelineActive] = useState(false);
   const [timelineStepsRevealed, setTimelineStepsRevealed] = useState<number>(0);
   const timelineRef = useRef<HTMLDivElement | null>(null);
@@ -77,11 +80,13 @@ export function HomeClient() {
     [activeTab]
   );
 
+  /* Temporarily hidden gallery: preserving lightbox image list for later restore
   const allGalleryImages: LightboxImage[] = useMemo(() => {
     const left = GALLERY_ROW_LEFT.map((g) => ({ src: g.img, alt: g.alt }));
     const right = GALLERY_ROW_RIGHT.map((g) => ({ src: g.img, alt: g.alt }));
     return [...left, ...left, ...right, ...right];
   }, []);
+  */
 
   /* Temporary cart hide: preserving handleAddQuote for later restore
   const handleAddQuote = (product: (typeof HOME_PRODUCTS)[number]) => {
@@ -107,7 +112,7 @@ export function HomeClient() {
           <div className="hero-layout">
             <div className="hero-content">
               <p className="hero-kicker">
-                Pure Dairy Creamery · 100% Real Milkfat · Zero Palm Oil
+                Pink Ice Cream · 100% Pure Dairy · Zero Palm Oil
               </p>
               <h1>
                 Pure dairy ice cream,
@@ -115,9 +120,9 @@ export function HomeClient() {
                 crafted to serve <span className="playful-word">cold.</span>
               </h1>
               <p className="hero-sub">
-                Velvety strawberry, Belgian chocolate, and classic Indian flavours churned fresh in
-                our ISO 22000 dairy plant—available in crisp cones, family 1L tubs, and 5L/10L
-                -18°C cold-chain bulk supply across India.
+                Pink Ice Cream churns velvety strawberry, Belgian chocolate, and classic Indian
+                flavours fresh in our ISO 22000 Hyderabad dairy plant—available in crisp cones,
+                family 1L tubs, and 5L/10L -18°C cold-chain bulk supply across India.
               </p>
 
               <div className="hero-actions">
@@ -581,6 +586,11 @@ export function HomeClient() {
       </section>
 
       <div className="wave-divider bg-cocoa" aria-hidden="true">
+        <img src="/assets/svg/wave-divider-cream-pink.svg" width={1440} height={40} alt="" />
+      </div>
+
+      {/* Temporarily hidden gallery section ("Factory floor to field dispatch") — preserved for later restore
+      <div className="wave-divider bg-cocoa" aria-hidden="true">
         <img src="/assets/svg/wave-divider-blush-cream.svg" width={1440} height={40} alt="" />
       </div>
 
@@ -669,20 +679,12 @@ export function HomeClient() {
             })}
           </div>
         </div>
-
-        <div className="container text-center mt-3">
-          <div className="gallery-hint-bar">
-            <span className="gallery-hint-desktop">✨ Hover over any photo to pause movement</span>
-            <span className="gallery-hint-mobile">✨ Tap any photo to enlarge</span>
-            <span className="gallery-hint-sep" aria-hidden="true">•</span>
-            <span className="gallery-hint-desktop">Click to enlarge in full-screen view</span>
-          </div>
-        </div>
       </section>
 
       <div className="wave-divider bg-cream" aria-hidden="true">
         <img src="/assets/svg/wave-divider-cream-pink.svg" width={1440} height={40} alt="" />
       </div>
+      */}
 
       <section className="section-pad bg-blush" aria-labelledby="testimonials-heading">
         <div className="container">
@@ -693,6 +695,8 @@ export function HomeClient() {
               Procurement feedback from our regional distribution networks and hospitality accounts.
             </p>
           </div>
+
+          <ClientLogos variant="embedded" />
 
           <div className="testimonials-track reveal">
             {TESTIMONIALS.map((t) => (
@@ -765,8 +769,10 @@ export function HomeClient() {
             We&apos;ll tell you what&apos;s possible.
           </h2>
           <p>
-            Whether you require 2,000 Litres for a weekend festival or 100,000 Litres monthly across
-            5 states, our operations team will structure an SLA within 24 hours.
+            Whether you require 2,000 Litres for a weekend event or 100,000 Litres monthly across
+            Hyderabad, Secunderabad, Warangal, Karimnagar, Nizamabad, Khammam, Nalgonda,
+            Mahabubnagar, Vijayawada, Guntur, Visakhapatnam, and pan-India routes, our operations
+            team will structure an SLA within 24 hours.
           </p>
           <div className="btn-actions">
             <Link href="/contact?channel=bulk#rfq-form" className="btn btn-primary btn-lg">
@@ -781,12 +787,14 @@ export function HomeClient() {
         </div>
       </section>
 
+      {/* Temporarily hidden gallery lightbox: preserved for later restore
       <Lightbox
         images={allGalleryImages}
         activeIndex={lightboxIdx}
         onClose={() => setLightboxIdx(null)}
         onChangeIndex={(idx) => setLightboxIdx(idx)}
       />
+      */}
     </>
   );
 }

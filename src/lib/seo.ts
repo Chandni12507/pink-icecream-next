@@ -57,19 +57,42 @@ export function buildOrganizationSchema() {
       postalCode: '500076',
       addressCountry: 'IN',
     },
+    hasMap: CONFIG.mapUrl,
+    geo: {
+      '@type': 'GeoCoordinates',
+      latitude: CONFIG.coordinates.lat,
+      longitude: CONFIG.coordinates.lng,
+    },
     areaServed: [
       {
         '@type': 'Country',
         name: 'India',
       },
       {
-        '@type': 'City',
-        name: 'Hyderabad',
-      },
-      {
         '@type': 'State',
         name: 'Telangana',
       },
+      {
+        '@type': 'State',
+        name: 'Andhra Pradesh',
+      },
+      { '@type': 'City', name: 'Hyderabad' },
+      { '@type': 'City', name: 'Secunderabad' },
+      { '@type': 'City', name: 'Medchal' },
+      { '@type': 'City', name: 'Sangareddy' },
+      { '@type': 'City', name: 'Warangal' },
+      { '@type': 'City', name: 'Karimnagar' },
+      { '@type': 'City', name: 'Nizamabad' },
+      { '@type': 'City', name: 'Khammam' },
+      { '@type': 'City', name: 'Nalgonda' },
+      { '@type': 'City', name: 'Suryapet' },
+      { '@type': 'City', name: 'Mahabubnagar' },
+      { '@type': 'City', name: 'Siddipet' },
+      { '@type': 'City', name: 'Vijayawada' },
+      { '@type': 'City', name: 'Guntur' },
+      { '@type': 'City', name: 'Visakhapatnam' },
+      { '@type': 'City', name: 'Kurnool' },
+      { '@type': 'City', name: 'Tirupati' },
     ],
     contactPoint: [
       {

@@ -2,6 +2,7 @@
 
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect, useState } from 'react';
+import { ClientLogos } from '@/components/ClientLogos';
 import {
   HorecaCatalogSection,
   type HorecaTierFilter,
@@ -27,6 +28,8 @@ function HorecaContent() {
   return (
     <>
       <HorecaCatalogSection activeTier={activeTier} onTierChange={setActiveTier} />
+
+      <ClientLogos variant="section" />
 
       <section
         id="volume-calculator"
